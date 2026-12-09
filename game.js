@@ -165,21 +165,16 @@ function selecionarGenero(genero) {
 }
 
 function confirmarNome() {
-    if (!nomeDigitado) {
-        falar('Toque nas letras para escrever seu nome!');
-        var display = document.getElementById('name-display');
-        if (display) {
-            display.classList.add('error');
-            setTimeout(function() { display.classList.remove('error'); }, 600);
-        }
-        return;
-    }
     if (!generoSelecionado) {
-        falar('Você é menino ou menina? Escolha uma figura!');
+        falar('Toque na sua figura! Você é menino ou menina?');
         var genderMsg = document.querySelector('.gender-msg');
         if (genderMsg) genderMsg.classList.add('error');
+        var botoes = document.querySelector('.gender-buttons');
+        if (botoes) { botoes.classList.remove('balanca'); void botoes.offsetWidth; botoes.classList.add('balanca'); }
         return;
     }
+    // O nome é opcional: criança pequena ainda não escreve
+    if (!nomeDigitado) nomeDigitado = generoSelecionado === 'feminino' ? 'Amiguinha' : 'Amiguinho';
     estado.nome = nomeDigitado;
     estado.genero = generoSelecionado;
     salvarEstado();
