@@ -1,32 +1,26 @@
 // TTS - Voz do jogo Meu Amigo Jesus
-// Ordem: áudio gravado em assets/audio (se existir) -> voz do aparelho (Web Speech).
-// Nunca chama servidores externos e nunca deixa a tela travada: toda fala tem um
-// "cronômetro de segurança" e a criança (ou o adulto) pode tocar na tela para pular a fala.
+// Cada fala é dividida em frases (frases.js). Para cada frase:
+//   1) toca a gravação em assets/audio (feita pelo robô das vozes), se existir;
+//   2) senão, usa a voz do aparelho (Web Speech).
+// Nunca chama servidores externos e nunca trava a tela: toda frase tem um cronômetro
+// de segurança, e tocar na tela pula a fala inteira.
 
 var falando = false;
 var filaFalas = [];
 var falaEmAndamento = false;
-var aoTerminarFalaAtual = null;
+var itemAtual = null;
 var idFalaAtual = 0;
+var grupoFala = 0;
 var timerSeguranca = null;
 var audioAtual = null;
-
-// Mapa texto -> arquivo de áudio gravado (gerado por scripts/gerar-vozes.py, opcional)
 var MAPA_AUDIO = null;
+
 (function carregarMapaAudio() {
     try {
-        fetch('assets/audio/mapa.json').then(function(r) {
-            return r.ok ? r.json() : null;
-        }).then(function(m) { MAPA_AUDIO = m; }).catch(function() {});
+        fetch('assets/audio/mapa.json').then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(m) { MAPA_AUDIO = m; }).catch(function() {});
     } catch (e) {}
 })();
-
-function chaveAudio(texto) {
-    // hash simples e estável (djb2) do texto
-    var h = 5381;
-    for (var i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) >>> 0;
-    return h.toString(36);
-}
 
 function bloquearInteracao() {
     falando = true;
@@ -34,55 +28,59 @@ function bloquearInteracao() {
     if (overlay) overlay.classList.add('active');
 }
 
-function liberarInteracao(id) {
-    // ignora avisos atrasados de falas que já foram encerradas
-    if (id !== undefined && id !== idFalaAtual) return;
+function terminarFrase(id) {
+    if (id !== idFalaAtual) return;          // aviso atrasado de uma frase já encerrada
     clearTimeout(timerSeguranca);
     timerSeguranca = null;
-    falando = false;
+    audioAtual = null;
     falaEmAndamento = false;
-    var overlay = document.getElementById('tts-overlay');
-    if (overlay) overlay.classList.remove('active');
-    var cb = aoTerminarFalaAtual;
-    aoTerminarFalaAtual = null;
-    if (typeof cb === 'function') cb();
+    var item = itemAtual;
+    itemAtual = null;
+    if (!filaFalas.length) {
+        falando = false;
+        var overlay = document.getElementById('tts-overlay');
+        if (overlay) overlay.classList.remove('active');
+    }
+    if (item && typeof item.aoTerminar === 'function') item.aoTerminar();
     processarProximaFala();
 }
 
-// Toque na tela durante a fala = pular a fala (útil para criança impaciente ou adulto)
+// Toque na tela durante a fala = pular a fala inteira (todas as frases dela)
 function pularFala() {
-    if (!falaEmAndamento) return;
+    if (!falaEmAndamento || !itemAtual) return;
+    var grupo = itemAtual.grupo;
+    var cb = itemAtual.aoTerminar;
+    filaFalas = filaFalas.filter(function(f) {
+        if (f.grupo !== grupo) return true;
+        if (f.aoTerminar) cb = f.aoTerminar;
+        return false;
+    });
+    itemAtual.aoTerminar = cb;
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-    if (audioAtual) { try { audioAtual.pause(); } catch (e) {} audioAtual = null; }
-    liberarInteracao(idFalaAtual);
+    if (audioAtual) { try { audioAtual.pause(); } catch (e) {} }
+    terminarFrase(idFalaAtual);
 }
 
 function selecionarVozPTBR() {
     if (!('speechSynthesis' in window)) return null;
     var voices = window.speechSynthesis.getVoices();
     return voices.find(function(v) { return v.lang.toLowerCase().replace('_', '-') === 'pt-br'; }) ||
-           voices.find(function(v) { return v.lang.toLowerCase().indexOf('pt') === 0; }) ||
-           null;
-}
-
-function prepararTextoFalado(texto) {
-    return texto.replace(/(\d+)\s*:\s*(\d+)/g, 'capítulo $1, versículo $2');
+           voices.find(function(v) { return v.lang.toLowerCase().indexOf('pt') === 0; }) || null;
 }
 
 function armarSeguranca(id, texto, extra) {
-    // duração estimada: ~75 ms por caractere + folga. Se nada avisar o fim, libera.
-    var ms = Math.max(2500, texto.length * 75) + (extra || 1500);
+    var ms = Math.max(2500, texto.length * 80) + (extra || 1500);
     clearTimeout(timerSeguranca);
     timerSeguranca = setTimeout(function() {
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-        liberarInteracao(id);
+        if (audioAtual) { try { audioAtual.pause(); } catch (e) {} }
+        terminarFrase(id);
     }, ms);
 }
 
 function falarWeb(texto, id) {
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-        // sem voz no aparelho: dá um tempinho para ler e segue
-        timerSeguranca = setTimeout(function() { liberarInteracao(id); }, Math.min(4000, 800 + texto.length * 30));
+        timerSeguranca = setTimeout(function() { terminarFrase(id); }, Math.min(4000, 800 + texto.length * 40));
         return;
     }
     try {
@@ -91,52 +89,52 @@ function falarWeb(texto, id) {
         var voz = selecionarVozPTBR();
         if (voz) msg.voice = voz;
         msg.lang = 'pt-BR';
-        msg.rate = 0.88;
-        msg.pitch = 1.1;
-        msg.onend = function() { liberarInteracao(id); };
-        msg.onerror = function() { liberarInteracao(id); };
+        msg.rate = 0.9;
+        msg.pitch = 1.0;
+        msg.onend = function() { terminarFrase(id); };
+        msg.onerror = function() { terminarFrase(id); };
         armarSeguranca(id, texto);
         window.speechSynthesis.speak(msg);
     } catch (e) {
-        liberarInteracao(id);
+        terminarFrase(id);
     }
 }
 
-function tocarAudioGravado(url, texto, id) {
-    var audio = new Audio(url);
+function tocarAudioGravado(arquivo, texto, id) {
+    var audio = new Audio('assets/audio/' + arquivo);
     audioAtual = audio;
-    audio.onended = function() { audioAtual = null; liberarInteracao(id); };
-    audio.onerror = function() { audioAtual = null; falarWeb(texto, id); };
-    armarSeguranca(id, texto, 6000);
+    var trocou = false;
+    function usarVozDoAparelho() { if (trocou || id !== idFalaAtual) return; trocou = true; audioAtual = null; falarWeb(texto, id); }
+    audio.onended = function() { terminarFrase(id); };
+    audio.onerror = usarVozDoAparelho;
+    armarSeguranca(id, texto, 8000);
     var p = audio.play();
-    if (p && p.catch) p.catch(function() { audioAtual = null; falarWeb(texto, id); });
+    if (p && p.catch) p.catch(usarVozDoAparelho);
 }
 
+// falar(texto, aoTerminar): aoTerminar roda quando a ÚLTIMA frase termina (ou quando a fala é pulada)
 function falar(texto, aoTerminar) {
-    if (!texto) return;
-    filaFalas.push({ texto: prepararTextoFalado(texto), aoTerminar: aoTerminar || null });
+    var frases = dividirFrases(texto);
+    if (!frases.length) { if (typeof aoTerminar === 'function') aoTerminar(); return; }
+    var grupo = ++grupoFala;
+    frases.forEach(function(f, i) {
+        filaFalas.push({ texto: f, grupo: grupo, aoTerminar: i === frases.length - 1 ? (aoTerminar || null) : null });
+    });
     processarProximaFala();
 }
 
 function processarProximaFala() {
     if (falaEmAndamento || !filaFalas.length) return;
-
     falaEmAndamento = true;
     bloquearInteracao();
-    var fala = filaFalas.shift();
-    var texto = fala.texto;
-    aoTerminarFalaAtual = fala.aoTerminar;
+    itemAtual = filaFalas.shift();
     var id = ++idFalaAtual;
-
-    var arquivo = MAPA_AUDIO && MAPA_AUDIO[chaveAudio(texto)];
-    if (arquivo) tocarAudioGravado('assets/audio/' + arquivo, texto, id);
-    else falarWeb(texto, id);
+    var arquivo = MAPA_AUDIO && MAPA_AUDIO[itemAtual.texto];
+    if (arquivo) tocarAudioGravado(arquivo, itemAtual.texto, id);
+    else falarWeb(itemAtual.texto, id);
 }
 
-// Carregar vozes quando disponíveis
-if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = selecionarVozPTBR;
-}
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = selecionarVozPTBR;
 
 document.addEventListener('DOMContentLoaded', function() {
     var overlay = document.getElementById('tts-overlay');

@@ -1,0 +1,15 @@
+{
+  "name": "Meu Amigo Jesus",
+  "short_name": "Amigo Jesus",
+  "description": "Joguinho para crianças a partir de 3 anos: a vida de Jesus em 28 histórias.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1A237E",
+  "theme_color": "#1A237E",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/personagens/jesus-guia.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
