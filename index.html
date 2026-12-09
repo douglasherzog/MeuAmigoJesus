@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Amigo Jesus</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ui-v2.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝️</text></svg>">
 </head>
 <body>
@@ -26,24 +27,11 @@
             <!-- Tela de nome -->
             <div class="name-screen" id="name-screen" style="display:none;">
                 <div class="name-emoji">✝️</div>
-                <h2>Qual é o seu nome?</h2>
-                <p class="name-msg">Toque nas letras para escrever seu nome!</p>
-
-                <!-- Display do nome sendo digitado -->
-                <div class="name-display" id="name-display"></div>
-
-                <!-- Teclado virtual -->
-                <div class="virtual-keyboard" id="virtual-keyboard"></div>
-
-                <!-- Botões: apagar e espaço -->
-                <div class="kb-action-row">
-                    <button class="kb-action-btn" id="kb-backspace" type="button">⬅️ APAGAR</button>
-                    <button class="kb-action-btn" id="kb-clear" type="button">🧹 LIMPAR</button>
-                </div>
+                <h2>Quem vai brincar?</h2>
 
                 <!-- Seleção de gênero com figuras grandes -->
                 <div class="gender-select">
-                    <p class="gender-msg">Você é menino ou menina?</p>
+                    <p class="gender-msg">Toque na sua figura!</p>
                     <div class="gender-buttons">
                         <button class="gender-figure-btn" id="gender-boy" type="button">
                             <span class="gender-figure">👦</span>
@@ -58,8 +46,27 @@
 
                 <button class="big-btn name-btn" id="btn-confirm-name">
                     <span class="btn-emoji">👼</span>
-                    <span class="btn-text">SOU AMIGO DE JESUS!</span>
+                    <span class="btn-text">VAMOS COMEÇAR!</span>
                 </button>
+
+                <details class="nome-opcional">
+                    <summary>✏️ Escrever meu nome <small>(opcional — um adulto pode ajudar)</small></summary>
+
+
+                <!-- Display do nome sendo digitado -->
+                <div class="name-display" id="name-display"></div>
+
+                <!-- Teclado virtual -->
+                <div class="virtual-keyboard" id="virtual-keyboard"></div>
+
+                <!-- Botões: apagar e espaço -->
+                <div class="kb-action-row">
+                    <button class="kb-action-btn" id="kb-backspace" type="button">⬅️ APAGAR</button>
+                    <button class="kb-action-btn" id="kb-clear" type="button">🧹 LIMPAR</button>
+                </div>
+
+                                </details>
+
             </div>
 
             <!-- Tela inicial -->
@@ -167,6 +174,7 @@
     <script src="phases.js"></script>
     <script src="interactions.js"></script>
     <script src="game.js"></script>
+    <script src="ui-v2.js"></script>
 
     <!-- Overlay para bloquear cliques durante TTS -->
     <div class="tts-overlay" id="tts-overlay"></div>

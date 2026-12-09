@@ -120,7 +120,7 @@ function renderObjeto(content, chave, configFase, classeExtra, id) {
 function ocultarCamadasLegadas(content, fase) {
     if (!usarImagensGeradas) return;
 
-    var preservar = '.interactive-element, .draggable, .quiz-container, .escolha-container, .completar-container';
+    var preservar = '.interactive-element, .draggable, .drop-alvo, .sprite-decoracao, .quiz-container, .escolha-container, .completar-container';
     Array.prototype.forEach.call(content.children, function(el) {
         if (!el.matches(preservar) && !el.querySelector('.interactive-element, .draggable, button, input')) {
             el.classList.add('cenario-legado-oculto');
@@ -131,23 +131,61 @@ function ocultarCamadasLegadas(content, fase) {
     for (var chave in mapa) {
         if (!mapa.hasOwnProperty(chave)) continue;
         var el = document.getElementById(chave) || content.querySelector('.' + chave);
-        if (el && !el.classList.contains('interactive-element') && !el.classList.contains('draggable')) {
+        if (el && !el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo')) {
             el.classList.add('cenario-legado-oculto');
         }
     }
+}
+
+// Escala dos desenhos conforme o tamanho do cenário (celular x notebook)
+function escalaCena(content) {
+    var w = (content && content.clientWidth) || 650;
+    return Math.max(0.6, Math.min(1.25, w / 650));
+}
+var alturaCenaAtual = 300;
+function tamanhoEscalado(config, esc) {
+    var w = parseInt(config.width, 10) || 100;
+    // nunca maior que ~metade da altura do cenário (senão sai do quadro)
+    return Math.round(Math.max(52, Math.min(w * esc, alturaCenaAtual * 0.52))) + 'px';
+}
+
+// Personagens que não são para tocar: aparecem como parte da cena (sem bloquear toques)
+function desenharDecoracao(content, chave, config, esc) {
+    var cfg = {};
+    for (var k in config) if (config.hasOwnProperty(k)) cfg[k] = config[k];
+    cfg.width = tamanhoEscalado(config, esc);
+    delete cfg.titulo;
+    var el = criarElementoImagem(cfg, 'personagem-imagem decoracao-cena', 'deco-' + chave);
+    el.classList.add('sprite-decoracao');
+    if (config.depois) el.classList.add('depois');
+    el.style.pointerEvents = 'none';
+    var img = el.querySelector('img');
+    if (img) { img.style.objectFit = 'contain'; img.alt = config.titulo || chave; }
+    content.insertBefore(el, content.firstChild);
 }
 
 function aplicarImagens(content, fase) {
     if (!usarImagensGeradas) return;
 
     var mapa = (fase.imagens && fase.imagens.mapa) ? fase.imagens.mapa : {};
+    var esc = escalaCena(content);
+    alturaCenaAtual = content.clientHeight || 300;
+    content.querySelectorAll('.sprite-decoracao').forEach(function(d) { d.remove(); });
     for (var chave in mapa) {
         if (!mapa.hasOwnProperty(chave)) continue;
         var config = mapa[chave];
         if (!config || !config.src) continue;
         var el = document.getElementById(chave) || content.querySelector('.' + chave);
-        if (!el) continue;
-        if (!el.classList.contains('interactive-element') && !el.classList.contains('draggable')) continue;
+        if (!el || (!el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo'))) {
+            desenharDecoracao(content, chave, config, esc);
+            continue;
+        }
+        config = Object.assign({}, config, { width: tamanhoEscalado(config, esc) });
+        // elementos que ficavam empilhados no meio: posiciona onde a fase manda
+        if (el.parentElement === content && getComputedStyle(el).position === 'static' &&
+            (config.top !== undefined || config.bottom !== undefined || config.left !== undefined || config.right !== undefined)) {
+            el.style.position = 'absolute';
+        }
 
         el.innerHTML = '';
         el.classList.add('imagem-overlay-container');
@@ -157,6 +195,11 @@ function aplicarImagens(content, fase) {
         if (config.top !== undefined) el.style.top = config.top;
         if (config.left !== undefined) el.style.left = config.left;
         if (config.right !== undefined) el.style.right = config.right;
+        // evita conflito com a posição antiga do CSS (ex.: left do estilo + right da fase)
+        if (config.right !== undefined && config.left === undefined) el.style.left = 'auto';
+        if (config.left !== undefined && config.right === undefined) el.style.right = 'auto';
+        if (config.top !== undefined && config.bottom === undefined) el.style.bottom = 'auto';
+        if (config.bottom !== undefined && config.top === undefined) el.style.top = 'auto';
         if (config.left === '50%' && !el.style.transform) {
             var w = parseInt(config.width, 10) || 0;
             el.style.marginLeft = (-w / 2) + 'px';
@@ -165,6 +208,7 @@ function aplicarImagens(content, fase) {
         var img = document.createElement('img');
         img.src = config.src;
         img.className = 'cenario-imagem-overlay entrada-cena';
+        img.draggable = false;
         img.alt = config.titulo || chave;
         if (config.titulo) img.title = config.titulo;
         img.onerror = function() { img.style.display = 'none'; };
@@ -196,6 +240,7 @@ function renderizarCenario(fase) {
     content.classList.add('scene-fade-in');
 
     content.innerHTML = '';
+    content.classList.remove('fase-concluida');
     estadoInteracao = { completo: false, progresso: 0, total: 0, sequenciaIdx: 0 };
 
     var renderer = CENARIO_RENDERERS[fase.cenario];
@@ -659,6 +704,8 @@ function bindSequencia(sequencia, fase) {
 
 // Arrastar - drag and drop
 function bindArrastar(alvos, destinoId, fase) {
+    var destinoEl = document.getElementById(destinoId);
+    if (destinoEl) destinoEl.classList.add('drop-alvo');
     estadoInteracao.total = alvos.length;
     estadoInteracao.progresso = 0;
     setTimeout(function() {
@@ -673,26 +720,27 @@ function bindArrastar(alvos, destinoId, fase) {
             var isDragging = false;
             var offsetX = 0, offsetY = 0;
 
+            var inicioX = 0, inicioY = 0;
             function startDrag(e) {
                 if (falando) return;
                 if (el.classList.contains('dropped')) return;
                 e.preventDefault();
                 isDragging = true;
+                el._cssOriginal = el.style.cssText;
                 el.classList.add('dragging');
-                var rect = el.getBoundingClientRect();
                 var point = e.touches ? e.touches[0] : e;
-                offsetX = point.clientX - rect.left;
-                offsetY = point.clientY - rect.top;
+                inicioX = point.clientX; inicioY = point.clientY;
+                el.style.zIndex = '100';
+                el.style.animation = 'none';
+                el.style.transition = 'none';
             }
 
+            // move com translate: acompanha o dedo exatamente, mesmo com animações na cena
             function doDrag(e) {
                 if (!isDragging) return;
                 e.preventDefault();
                 var point = e.touches ? e.touches[0] : e;
-                el.style.position = 'fixed';
-                el.style.left = (point.clientX - offsetX) + 'px';
-                el.style.top = (point.clientY - offsetY) + 'px';
-                el.style.zIndex = '100';
+                el.style.transform = 'translate(' + (point.clientX - inicioX) + 'px,' + (point.clientY - inicioY) + 'px) scale(1.1)';
             }
 
             function endDrag(e) {
@@ -705,8 +753,9 @@ function bindArrastar(alvos, destinoId, fase) {
                 var centerX = elRect.left + elRect.width / 2;
                 var centerY = elRect.top + elRect.height / 2;
 
-                if (centerX > destRect.left && centerX < destRect.right &&
-                    centerY > destRect.top && centerY < destRect.bottom) {
+                var folga = 45; // dedinhos pequenos não são precisos
+                if (centerX > destRect.left - folga && centerX < destRect.right + folga &&
+                    centerY > destRect.top - folga && centerY < destRect.bottom + folga) {
                     el.classList.add('dropped');
                     estadoInteracao.progresso++;
                     animarArrastarOk(el, destino);
@@ -715,10 +764,8 @@ function bindArrastar(alvos, destinoId, fase) {
                         executarInteracao(fase);
                     }
                 } else {
-                    el.style.position = '';
-                    el.style.left = '';
-                    el.style.top = '';
-                    el.style.zIndex = '';
+                    // volta para o lugar de onde saiu
+                    el.style.cssText = el._cssOriginal || '';
                 }
             }
 
@@ -871,6 +918,8 @@ function renderContar(content, fase) {
 // EXECUTAR INTERAÇÃO - animações de conclusão
 // ============================================
 function executarInteracao(fase) {
+    var sc = document.getElementById('scene-content');
+    if (sc) sc.classList.add('fase-concluida');
     if (estadoInteracao.completo) return;
     estadoInteracao.completo = true;
 
@@ -1169,6 +1218,9 @@ function animarSequenciaErrada(el) {
 
 function animarArrastarOk(el, destino) {
     el.style.position = 'absolute';
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+    el.style.marginLeft = '0';
     var destRect = destino.getBoundingClientRect();
     var parentRect = destino.parentElement.getBoundingClientRect();
     el.style.left = (destRect.left - parentRect.left + Math.random() * 30) + 'px';
