@@ -86,3 +86,12 @@ Acesse `http://localhost:8080`
 - CSS3 (animações, gradientes, responsivo, drag-and-drop)
 - JavaScript puro (sem dependências)
 - Web Speech API + servidor TTS local (opcional)
+
+## Voz, modo sem internet e publicação (dez/2026)
+
+- **Voz gravada:** `scripts/coletar-frases.js` junta todas as frases do jogo (menino e menina) e o robô
+  `.github/workflows/gerar-vozes.yml` grava cada uma com o Piper (voz `pt_BR-faber-medium`) em `assets/audio`.
+  O robô roda sozinho em qualquer ramo que não seja o `main` quando os textos mudam. Frase sem gravação usa a voz do aparelho.
+- **Personagens:** `node scripts/gerar-personagens.js` gera os desenhos de `assets/personagens`.
+- **Sem internet:** `sw.js` guarda o jogo no aparelho na primeira visita. Ao mudar arquivos, aumente `VERSAO` no `sw.js`.
+- **Publicação:** `.github/workflows/pages.yml` publica no GitHub Pages a cada atualização do `main`.

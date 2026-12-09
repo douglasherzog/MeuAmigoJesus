@@ -1,0 +1,67 @@
+name: Gravar vozes (Piper)
+
+# Robô que grava a voz do jogo:
+# 1. junta todas as frases do jogo (scripts/coletar-frases.js)
+# 2. grava cada frase nova com o Piper, voz pt_BR (scripts/gerar-vozes.py)
+# 3. guarda os mp3 e o mapa.json em assets/audio no próprio ramo
+# Não roda no main: o main só recebe as vozes quando o Doug aprova o PR.
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'phases.js'
+      - 'game.js'
+      - 'interactions.js'
+      - 'frases.js'
+      - 'scripts/coletar-frases.js'
+      - 'scripts/gerar-vozes.py'
+      - '.github/workflows/gerar-vozes.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vozes-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VOZ: pt_BR-faber-medium
+  VOZES_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR
+
+jobs:
+  vozes:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sox ffmpeg
+          pip install -q piper-tts==1.9.0
+      - name: Baixar a voz
+        run: |
+          mkdir -p /tmp/vozes
+          curl -sSfL -o /tmp/vozes/$VOZ.onnx      "$VOZES_URL/faber/medium/$VOZ.onnx"
+          curl -sSfL -o /tmp/vozes/$VOZ.onnx.json "$VOZES_URL/faber/medium/$VOZ.onnx.json"
+      - name: Juntar as frases do jogo
+        run: node scripts/coletar-frases.js
+      - name: Gravar as frases novas
+        run: python scripts/gerar-vozes.py --modelo /tmp/vozes/$VOZ.onnx
+      - name: Guardar as vozes no ramo
+        run: |
+          git config user.name "Robô das vozes"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -q -m "Vozes gravadas com o Piper ($VOZ)"
+          git push

@@ -428,6 +428,8 @@ function iniciarJogo(reiniciar) {
 // ATUALIZAR TELA
 // ============================================
 function atualizarTela() {
+    document.body.classList.remove('etapa-licao');
+    if (typeof cancelarFalas === 'function') cancelarFalas();
     var fase = FASES[estado.faseIndex];
     if (!fase) return;
 
@@ -465,6 +467,8 @@ function atualizarIndicadorEtapa(etapa) {
 }
 
 function mostrarEtapa(fase) {
+    document.body.classList.toggle('etapa-licao', estado.etapa === 3);
+    if (typeof cancelarFalas === 'function') cancelarFalas();
     if (estado.etapa === 1) mostrarEtapaHistoria(fase);
     else if (estado.etapa === 2) mostrarEtapaInteracao(fase);
     else if (estado.etapa === 3) mostrarEtapaLicao(fase);
@@ -505,7 +509,7 @@ function mostrarEtapaHistoria(fase) {
     btn.className = 'big-btn next-btn disabled';
     btn.disabled = true;
     btn.innerHTML = '<span class="btn-emoji">▶️</span><span class="btn-text">CONTINUAR</span>';
-    btn.addEventListener('click', function() { if (!falando) avancarEtapa(fase); });
+    btn.addEventListener('click', function() { if (falando) calarTudo(); avancarEtapa(fase); });
     container.appendChild(btn);
 
     falar(historia, function() {
@@ -622,7 +626,7 @@ function mostrarLicao(fase) {
     });
     var btnPrayer = document.getElementById('btn-prayer');
     if (btnPrayer) btnPrayer.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         if (rezou) return;
         var prayerEl = document.getElementById('prayer-text');
         if (prayerEl) {
@@ -631,6 +635,9 @@ function mostrarLicao(fase) {
         }
         falar(oracao, function() {
             rezou = true;
+            // depois da oração já pode seguir; o versículo da semana é um desafio opcional
+            var btnSeguir = document.querySelector('#phase-buttons .next-btn');
+            if (btnSeguir) { btnSeguir.style.display = ''; btnSeguir.classList.add('pulsar-seguir'); }
             btnPrayer.classList.add('done');
             btnPrayer.disabled = true;
             var btnRep = document.getElementById('btn-verse-repeat');
@@ -645,7 +652,7 @@ function mostrarLicao(fase) {
     });
     var btnRepeat = document.getElementById('btn-verse-repeat');
     if (btnRepeat) btnRepeat.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         if (!rezou) return;
         falar(versiculo, function() {
             ouviuVersiculo = true;
@@ -664,7 +671,7 @@ function mostrarLicao(fase) {
     });
     var btnMemorized = document.getElementById('btn-verse-memorized');
     if (btnMemorized) btnMemorized.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         if (!ouviuVersiculo) return;
         if (!estado.versiculosMemorizados) estado.versiculosMemorizados = [];
         if (!estado.versiculosMemorizados.includes(fase.id)) {
@@ -702,7 +709,7 @@ function atualizarBotoesConclusao(fase) {
     var nome = estado.nome || '';
     var amigo = estado.genero === 'feminino' ? 'amiga' : 'amigo';
     setTimeout(function() {
-        guideCelebrar('Muito bem, ' + nome + '! Você é um(a) ' + amigo + ' especial!');
+        guideCelebrar('Muito bem' + (nome ? ', ' + nome : '') + '! Você é ' + (estado.genero === 'feminino' ? 'uma ' : 'um ') + amigo + ' especial!');
     }, 1500);
 
     var container = document.getElementById('phase-buttons');
@@ -711,7 +718,7 @@ function atualizarBotoesConclusao(fase) {
     var btn = document.createElement('button');
     btn.className = 'big-btn next-btn';
     btn.innerHTML = '<span class="btn-emoji">▶️</span><span class="btn-text">PRÓXIMO</span>';
-    btn.addEventListener('click', function() { if (!falando) avancarFase(); });
+    btn.addEventListener('click', function() { if (falando) calarTudo(); avancarFase(); });
     container.appendChild(btn);
 }
 
@@ -726,7 +733,7 @@ function atualizarBotoes(fase) {
     hint.className = 'big-btn hint-btn';
     hint.innerHTML = '<span class="btn-emoji">💡</span><span class="btn-text">AJUDA</span>';
     hint.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         var inst = fase.instrucao;
         if (estado.nome) {
             inst = inst.replace(/\{nome\}/g, estado.nome);

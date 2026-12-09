@@ -140,3 +140,18 @@ body.em-jogo .scene-content .quiz-container > .quiz-question { flex: 1 0 100%; }
 body.em-jogo .scene-content .quiz-option { flex: 1 1 150px; margin: 0 !important; min-height: 56px; font-size: 1.15rem; }
 .draggable.dropped { pointer-events: none; }
 .sprite-decoracao, .sprite-decoracao * { pointer-events: none !important; }
+/* a camada da fala não bloqueia mais os toques (tocar num alvo cala a voz e faz a ação) */
+.tts-overlay, .tts-overlay.active { pointer-events: none !important; }
+
+/* ---- Etapa da lição: o cartão ocupa a tela (sem espremer o cenário) ---- */
+body.em-jogo.etapa-licao .scene-card,
+body.em-jogo.etapa-licao .speech-bubble,
+body.em-jogo.etapa-licao .phase-area { display: none !important; }
+body.em-jogo.etapa-licao .lesson-area { flex: 1 1 auto; overflow-y: auto; margin-bottom: 6px; display: flex !important; align-items: center; justify-content: center; }
+body.em-jogo.etapa-licao .lesson-card { width: min(100%, 760px); margin: auto; padding: 14px 18px; }
+body.em-jogo.etapa-licao .lesson-licao { font-size: clamp(1.2rem, 2.6vh + .5rem, 1.7rem); font-weight: bold; }
+body.em-jogo.etapa-licao .lesson-versiculo { font-size: 1rem; }
+body.em-jogo.etapa-licao .prayer-btn:not(.disabled):not(.done) { animation: alvo-pulsar-btn 1.4s ease-in-out infinite; }
+body.em-jogo.etapa-licao .verse-challenge { transform: scale(.9); margin-top: 6px; }
+.pulsar-seguir { animation: alvo-pulsar-btn 1.4s ease-in-out infinite; }
+@keyframes alvo-pulsar-btn { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,193,7,.0); } 50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(255,193,7,.35); } }

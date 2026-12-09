@@ -35,3 +35,33 @@
     }
     atualizarModo();
 })();
+
+// Modo sem internet: registra o service worker e, com calma, guarda todas as imagens e vozes
+(function() {
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('sw.js').then(function() {
+            setTimeout(guardarTudo, 8000);
+        }).catch(function() {});
+    });
+    function guardarTudo() {
+        var urls = [];
+        (window.FASES || (typeof FASES !== 'undefined' ? FASES : [])).forEach(function(f) {
+            if (f.imagens && f.imagens.fundo) urls.push(f.imagens.fundo);
+            var m = (f.imagens && f.imagens.mapa) || {};
+            Object.keys(m).forEach(function(k) { if (m[k] && m[k].src) urls.push(m[k].src); });
+        });
+        var esperarMapa = 0;
+        (function quandoMapa() {
+            if (typeof MAPA_AUDIO !== 'undefined' && MAPA_AUDIO) {
+                Object.keys(MAPA_AUDIO).forEach(function(k) { urls.push('assets/audio/' + MAPA_AUDIO[k]); });
+            } else if (esperarMapa++ < 10) { return setTimeout(quandoMapa, 1000); }
+            urls = urls.filter(function(u, i) { return urls.indexOf(u) === i; });
+            var i = 0;
+            (function proximo() {
+                if (i >= urls.length) return;
+                fetch(urls[i++]).catch(function() {}).then(function() { setTimeout(proximo, 60); });
+            })();
+        })();
+    }
+})();
