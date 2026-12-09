@@ -15,9 +15,9 @@ const FASES = [
         oracao: 'Querido Deus, ajuda-me a confiar em Ti como Maria confiou. Amém.',
         som: 'Alegria no céu!',
         imagens: { fundo: 'assets/backgrounds/anunciacao-bg.webp', fundoHistoria: null, mapa: {
-            'mary-kneeling': {src:'assets/sprites/mary-kneeling.png',width:"120px",height:"120px",bottom:"10%",left:"15%",titulo:"Maria"},
-            'anjo-gabriel': {src:'assets/sprites/anjo-gabriel.png',width:"130px",height:"130px",top:"20%",right:"20%",titulo:"Anjo Gabriel"},
-            'lily-flower': {src:'assets/sprites/lily-flower.png',width:"70px",height:"70px",bottom:"8%",left:"45%",titulo:"Flor de lírio"}
+            'mary-kneeling': {src:'assets/personagens/mary-kneeling.svg',width:"120px",height:"120px",bottom:"10%",left:"15%",titulo:"Maria"},
+            'anjo-gabriel': {src:'assets/personagens/anjo-gabriel.svg',width:"130px",height:"130px",top:"20%",right:"20%",titulo:"Anjo Gabriel"},
+            'lily-flower': {src:'assets/personagens/lily-flower.svg',width:"70px",height:"70px",bottom:"8%",left:"45%",titulo:"Flor de lírio"}
         } }
     },
     {
@@ -33,11 +33,10 @@ const FASES = [
         oracao: 'Obrigado, Jesus, por nascer por nós. Ensina-me a ser humilde. Amém.',
         som: 'Brilha, brilha estrelinha!',
         imagens: { fundo: 'assets/backgrounds/nascimento-bg.webp', fundoHistoria: null, mapa: {
-            'star-bethlehem': {src:'assets/sprites/star-bethlehem.png',width:"100px",height:"100px",top:"15%",right:"20%",titulo:"Estrela de Belém"},
-            'angel': {src:'assets/sprites/angel.png',width:"120px",height:"120px",top:"18%",left:"15%",titulo:"Anjo"},
-            'stable': {src:'assets/sprites/stable.png',width:"220px",height:"180px",bottom:"12%",left:"50%",titulo:"Estábulo"},
-            'baby-jesus': {src:'assets/sprites/baby-jesus.png',width:"90px",height:"90px",bottom:"12%",left:"50%",titulo:"Menino Jesus"},
-            'mary-jose': {src:'assets/sprites/mary-jose.png',width:"160px",height:"130px",bottom:"10%",right:"15%",titulo:"Maria e José"}
+            'star-bethlehem': {src:'assets/personagens/star-bethlehem.svg',width:"100px",height:"100px",top:"15%",right:"20%",titulo:"Estrela de Belém"},
+            'angel': {src:'assets/personagens/angel.svg',width:"120px",height:"120px",top:"18%",left:"15%",titulo:"Anjo"},
+            'baby-jesus': {src:'assets/personagens/baby-jesus.svg',width:"90px",height:"90px",bottom:"12%",left:"50%",titulo:"Menino Jesus"},
+            'mary-jose': {src:'assets/personagens/mary-jose.svg',width:"160px",height:"130px",bottom:"10%",right:"15%",titulo:"Maria e José"}
         } }
     },
     {
@@ -53,9 +52,9 @@ const FASES = [
         oracao: 'Pai, ajuda-me a ter um coração humilde como os pastores. Amém.',
         som: 'Glória a Deus nas alturas!',
         imagens: { fundo: 'assets/backgrounds/pastores-bg.webp', fundoHistoria: null, mapa: {
-            'pastor1': {src:'assets/sprites/pastor1.png',width:"100px",height:"100px",top:"35%",left:"15%",titulo:"Pastor 1"},
-            'pastor2': {src:'assets/sprites/pastor2.png',width:"100px",height:"100px",top:"40%",right:"20%",titulo:"Pastor 2"},
-            'pastor3': {src:'assets/sprites/pastor3.png',width:"100px",height:"100px",top:"30%",left:"50%",titulo:"Pastor 3"}
+            'pastor1': {src:'assets/personagens/pastor1.svg',width:"100px",height:"100px",top:"35%",left:"15%",titulo:"Pastor 1"},
+            'pastor2': {src:'assets/personagens/pastor2.svg',width:"100px",height:"100px",top:"40%",right:"20%",titulo:"Pastor 2"},
+            'pastor3': {src:'assets/personagens/pastor3.svg',width:"100px",height:"100px",top:"30%",left:"50%",titulo:"Pastor 3"}
         } }
     },
     {
@@ -71,11 +70,11 @@ const FASES = [
         oracao: 'Jesus, ofereço meu coração para Ti, como os reis magos ofereceram presentes. Amém.',
         som: 'Vamos seguir a estrela!',
         imagens: { fundo: 'assets/backgrounds/reismagos-bg.webp', fundoHistoria: null, mapa: {
-            'estrela1': {src:'assets/sprites/estrela1.png',width:"70px",height:"70px",top:"20%",left:"15%",titulo:"Estrela 1"},
-            'estrela2': {src:'assets/sprites/estrela2.png',width:"70px",height:"70px",top:"30%",left:"35%",titulo:"Estrela 2"},
-            'estrela3': {src:'assets/sprites/estrela3.png',width:"70px",height:"70px",top:"25%",left:"55%",titulo:"Estrela 3"},
-            'estrela4': {src:'assets/sprites/estrela4.png',width:"70px",height:"70px",top:"35%",left:"75%",titulo:"Estrela 4"},
-            'big-star': {src:'assets/sprites/big-star.png',width:"90px",height:"90px",top:"10%",left:"50%",titulo:"Estrela guia"}
+            'estrela1': {src:'assets/personagens/estrela1.svg',width:"70px",height:"70px",top:"20%",left:"15%",titulo:"Estrela 1"},
+            'estrela2': {src:'assets/personagens/estrela2.svg',width:"70px",height:"70px",top:"30%",left:"35%",titulo:"Estrela 2"},
+            'estrela3': {src:'assets/personagens/estrela3.svg',width:"70px",height:"70px",top:"25%",left:"55%",titulo:"Estrela 3"},
+            'estrela4': {src:'assets/personagens/estrela4.svg',width:"70px",height:"70px",top:"35%",left:"75%",titulo:"Estrela 4"},
+            'big-star': {src:'assets/personagens/big-star.svg',width:"90px",height:"90px",top:"10%",left:"50%",titulo:"Estrela guia"}
         } }
     },
     {
@@ -95,9 +94,9 @@ const FASES = [
         oracao: 'Deus, ensina-me a ter paciência e nunca perder a esperança. Amém.',
         som: 'Agora posso descansar em paz!',
         imagens: { fundo: 'assets/backgrounds/templosimeao-bg.webp', fundoHistoria: null, mapa: {
-            'simeao-old': {src:'assets/sprites/simeao-old.png',width:"130px",height:"130px",bottom:"15%",right:"20%",titulo:"Simeão"},
-            'baby-in-arms': {src:'assets/sprites/baby-in-arms.png',width:"90px",height:"90px",bottom:"18%",left:"50%",titulo:"Jesus no colo"},
-            'mary-jose-temple': {src:'assets/sprites/mary-jose-temple.png',width:"160px",height:"130px",bottom:"10%",left:"15%",titulo:"Maria e José"}
+            'simeao-old': {src:'assets/personagens/simeao-old.svg',width:"130px",height:"130px",bottom:"15%",right:"20%",titulo:"Simeão"},
+            'baby-in-arms': {src:'assets/personagens/baby-in-arms.svg',width:"90px",height:"90px",bottom:"18%",left:"50%",titulo:"Jesus no colo"},
+            'mary-jose-temple': {src:'assets/personagens/mary-jose-temple.svg',width:"160px",height:"130px",bottom:"10%",left:"15%",titulo:"Maria e José"}
         } }
     },
     {
@@ -117,9 +116,9 @@ const FASES = [
         oracao: 'Jesus, ajuda-me a amar aprender sobre Ti e sobre o Pai. Amém.',
         som: 'Eu amo aprender!',
         imagens: { fundo: 'assets/backgrounds/templo12-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-boy': {src:'assets/sprites/jesus-boy.png',width:"120px",height:"120px",bottom:"15%",left:"25%",titulo:"Jesus menino"},
-            'teachers': {src:'assets/sprites/teachers.png',width:"180px",height:"120px",bottom:"15%",right:"20%",titulo:"Mestres"},
-            'scroll': {src:'assets/sprites/scroll.png',width:"90px",height:"70px",top:"30%",left:"50%",titulo:"Rolos de Torah"}
+            'jesus-boy': {src:'assets/personagens/jesus-boy.svg',width:"120px",height:"120px",bottom:"15%",left:"25%",titulo:"Jesus menino"},
+            'teachers': {src:'assets/personagens/teachers.svg',width:"180px",height:"120px",bottom:"15%",right:"20%",titulo:"Mestres"},
+            'scroll': {src:'assets/personagens/scroll.svg',width:"90px",height:"70px",top:"30%",left:"50%",titulo:"Rolos de Torah"}
         } }
     },
     {
@@ -135,9 +134,9 @@ const FASES = [
         oracao: 'Pai, quero ser obediente a Ti como Jesus foi no batismo. Amém.',
         som: 'Eis o Cordeiro de Deus!',
         imagens: { fundo: 'assets/backgrounds/batismo-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-river': {src:'assets/sprites/jesus-river.png',width:"140px",height:"140px",bottom:"18%",left:"50%",titulo:"Jesus no rio"},
-            'dove': {src:'assets/sprites/dove.png',width:"90px",height:"90px",top:"15%",left:"50%",titulo:"Pomba do Espírito Santo"},
-            'joao-batista': {src:'assets/sprites/joao-batista.png',width:"120px",height:"120px",bottom:"20%",left:"20%",titulo:"João Batista"}
+            'jesus-river': {src:'assets/personagens/jesus-river.svg',width:"140px",height:"140px",bottom:"18%",left:"50%",titulo:"Jesus no rio"},
+            'dove': {src:'assets/personagens/dove.svg',width:"90px",height:"90px",top:"15%",left:"50%",titulo:"Pomba do Espírito Santo"},
+            'joao-batista': {src:'assets/personagens/joao-batista.svg',width:"120px",height:"120px",bottom:"20%",left:"20%",titulo:"João Batista"}
         } }
     },
     {
@@ -156,9 +155,9 @@ const FASES = [
         oracao: 'Deus, ajuda-me a escolher a Tua Palavra sempre, mesmo quando é difícil. Amém.',
         som: 'Eu escolho Deus!',
         imagens: { fundo: 'assets/backgrounds/deserto-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-in-desert': {src:'assets/sprites/jesus-in-desert.png',width:"140px",height:"140px",bottom:"18%",left:"40%",titulo:"Jesus no deserto"},
-            'food-temptation': {src:'assets/sprites/food-temptation.png',width:"90px",height:"90px",bottom:"25%",right:"15%",titulo:"Comida"},
-            'bible': {src:'assets/sprites/bible.png',width:"90px",height:"90px",bottom:"25%",left:"15%",titulo:"Palavra de Deus"}
+            'jesus-in-desert': {src:'assets/personagens/jesus-in-desert.svg',width:"140px",height:"140px",bottom:"18%",left:"40%",titulo:"Jesus no deserto"},
+            'food-temptation': {src:'assets/personagens/food-temptation.svg',width:"90px",height:"90px",bottom:"25%",right:"15%",titulo:"Comida"},
+            'bible': {src:'assets/personagens/bible.svg',width:"90px",height:"90px",bottom:"25%",left:"15%",titulo:"Palavra de Deus"}
         } }
     },
     {
@@ -174,11 +173,10 @@ const FASES = [
         oracao: 'Jesus, eu quero Te seguir como os discípulos. Mostra o caminho. Amém.',
         som: 'Vamos seguir Jesus!',
         imagens: { fundo: 'assets/backgrounds/discipulos-bg.webp', fundoHistoria: null, mapa: {
-            'p1': {src:'assets/sprites/p1.png',width:"100px",height:"100px",bottom:"20%",left:"25%",titulo:"Pescador 1"},
-            'p2': {src:'assets/sprites/p2.png',width:"100px",height:"100px",bottom:"20%",right:"25%",titulo:"Pescador 2"},
-            'p3': {src:'assets/sprites/p3.png',width:"100px",height:"100px",bottom:"50%",left:"40%",titulo:"Pescador 3"},
-            'p4': {src:'assets/sprites/p4.png',width:"100px",height:"100px",bottom:"50%",right:"40%",titulo:"Pescador 4"},
-            'boat': {src:'assets/sprites/boat.png',width:"200px",height:"120px",top:"30%",left:"50%",titulo:"Barco"}
+            'p1': {src:'assets/personagens/p1.svg',width:"100px",height:"100px",bottom:"6%",left:"4%",titulo:"Pescador 1"},
+            'p2': {src:'assets/personagens/p2.svg',width:"100px",height:"100px",bottom:"42%",left:"26%",titulo:"Pescador 2"},
+            'p3': {src:'assets/personagens/p3.svg',width:"100px",height:"100px",bottom:"6%",left:"48%",titulo:"Pescador 3"},
+            'p4': {src:'assets/personagens/p4.svg',width:"100px",height:"100px",bottom:"42%",right:"4%",titulo:"Pescador 4"}
         } }
     },
     {
@@ -194,11 +192,10 @@ const FASES = [
         oracao: 'Jesus, obrigado por cuidares de mim e das coisas pequenas da minha vida. Amém.',
         som: 'Jesus faz milagres!',
         imagens: { fundo: 'assets/backgrounds/cana-bg.webp', fundoHistoria: null, mapa: {
-            'jarra1': {src:'assets/sprites/jarra1.png',width:"80px",height:"100px",top:"25%",left:"20%",titulo:"Jarra 1"},
-            'jarra2': {src:'assets/sprites/jarra2.png',width:"80px",height:"100px",top:"30%",left:"35%",titulo:"Jarra 2"},
-            'jarra3': {src:'assets/sprites/jarra3.png',width:"80px",height:"100px",top:"25%",left:"50%",titulo:"Jarra 3"},
-            'jesus-cana': {src:'assets/sprites/jesus-cana.png',width:"120px",height:"120px",bottom:"15%",right:"15%",titulo:"Jesus em Caná"},
-            'wedding-table': {src:'assets/sprites/wedding-table.png',width:"200px",height:"100px",bottom:"10%",left:"20%",titulo:"Mesa do casamento"}
+            'jarra1': {src:'assets/personagens/jarra1.svg',width:"80px",height:"100px",top:"25%",left:"20%",titulo:"Jarra 1"},
+            'jarra2': {src:'assets/personagens/jarra2.svg',width:"80px",height:"100px",top:"30%",left:"35%",titulo:"Jarra 2"},
+            'jarra3': {src:'assets/personagens/jarra3.svg',width:"80px",height:"100px",top:"25%",left:"50%",titulo:"Jarra 3"},
+            'jesus-cana': {src:'assets/personagens/jesus-cana.svg',width:"120px",height:"120px",bottom:"15%",right:"15%",titulo:"Jesus em Caná"}
         } }
     },
     {
@@ -218,10 +215,10 @@ const FASES = [
         oracao: 'Jesus, ajuda-me a ser humilde e a amar a Deus e ao próximo. Amém.',
         som: 'Eu sou feliz com Jesus!',
         imagens: { fundo: 'assets/backgrounds/bemaventurancas-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-on-mountain': {src:'assets/sprites/jesus-on-mountain.png',width:"130px",height:"130px",top:"25%",left:"50%",titulo:"Jesus no monte"},
-            'c1': {src:'assets/sprites/c1.png',width:"80px",height:"80px",top:"45%",left:"38%",titulo:"Criança 1"},
-            'c2': {src:'assets/sprites/c2.png',width:"80px",height:"80px",top:"45%",left:"48%",titulo:"Criança 2"},
-            'c3': {src:'assets/sprites/c3.png',width:"80px",height:"80px",top:"45%",left:"58%",titulo:"Criança 3"}
+            'jesus-on-mountain': {src:'assets/personagens/jesus-on-mountain.svg',width:"130px",height:"130px",top:"25%",left:"50%",titulo:"Jesus no monte"},
+            'c1': {src:'assets/personagens/c1.svg',width:"80px",height:"80px",top:"45%",left:"38%",titulo:"Criança 1"},
+            'c2': {src:'assets/personagens/c2.svg',width:"80px",height:"80px",top:"45%",left:"48%",titulo:"Criança 2"},
+            'c3': {src:'assets/personagens/c3.svg',width:"80px",height:"80px",top:"45%",left:"58%",titulo:"Criança 3"}
         } }
     },
     {
@@ -237,10 +234,10 @@ const FASES = [
         oracao: 'Jesus, traz luz para a minha vida como trouxeste para o cego. Amém.',
         som: 'Agora eu vejo!',
         imagens: { fundo: 'assets/backgrounds/curaciego-bg.webp', fundoHistoria: null, mapa: {
-            'blind-man': {src:'assets/sprites/blind-man.png',width:"120px",height:"120px",bottom:"15%",left:"55%",titulo:"Cego"},
-            'jesus-healer': {src:'assets/sprites/jesus-healer.png',width:"130px",height:"130px",bottom:"15%",left:"20%",titulo:"Jesus"},
-            'mud': {src:'assets/sprites/mud.png',width:"70px",height:"70px",bottom:"18%",left:"42%",titulo:"Lama"},
-            'healed-eyes': {src:'assets/sprites/healed-eyes.png',width:"80px",height:"70px",top:"20%",right:"20%",titulo:"Olhos curados"}
+            'blind-man': {src:'assets/personagens/blind-man.svg',width:"120px",height:"120px",bottom:"15%",left:"55%",titulo:"Cego"},
+            'jesus-healer': {src:'assets/personagens/jesus-healer.svg',width:"130px",height:"130px",bottom:"15%",left:"20%",titulo:"Jesus"},
+            'mud': {src:'assets/personagens/mud.svg',width:"70px",height:"70px",bottom:"18%",left:"42%",titulo:"Lama"},
+            'healed-eyes': {src:'assets/personagens/healed-eyes.svg',width:"80px",height:"70px",top:"20%",right:"20%",titulo:"Olhos curados",depois:true}
         } }
     },
     {
@@ -260,9 +257,9 @@ const FASES = [
         oracao: 'Deus, ensina-me a compartilhar com amor o que eu tenho. Amém.',
         som: 'Obrigado, Jesus!',
         imagens: { fundo: 'assets/backgrounds/paes-bg.webp', fundoHistoria: null, mapa: {
-            'basket': {src:'assets/sprites/basket.png',width:"100px",height:"100px",bottom:"20%",left:"35%",titulo:"Cesta"},
-            'food-items': {src:'assets/sprites/food-items.png',width:"120px",height:"90px",bottom:"30%",left:"50%",titulo:"Pães e peixes"},
-            'jesus-bread': {src:'assets/sprites/jesus-bread.png',width:"130px",height:"130px",bottom:"15%",right:"15%",titulo:"Jesus"}
+            'basket': {src:'assets/personagens/basket.svg',width:"100px",height:"100px",bottom:"20%",left:"35%",titulo:"Cesta"},
+            'food-items': {src:'assets/personagens/food-items.svg',width:"120px",height:"90px",bottom:"30%",left:"50%",titulo:"Pães e peixes"},
+            'jesus-bread': {src:'assets/personagens/jesus-bread.svg',width:"130px",height:"130px",bottom:"15%",right:"15%",titulo:"Jesus"}
         } }
     },
     {
@@ -278,9 +275,9 @@ const FASES = [
         oracao: 'Jesus, ajuda-me a não ter medo. Com Tu ao meu lado, estou em paz. Amém.',
         som: 'Jesus tem poder!',
         imagens: { fundo: 'assets/backgrounds/aguas-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-walking': {src:'assets/sprites/jesus-walking.png',width:"130px",height:"130px",top:"45%",left:"55%",titulo:"Jesus sobre a água"},
-            'boat-storm': {src:'assets/sprites/boat-storm.png',width:"180px",height:"120px",top:"40%",left:"20%",titulo:"Barco na tempestade"},
-            'disciples-scared': {src:'assets/sprites/disciples-scared.png',width:"140px",height:"90px",top:"50%",left:"20%",titulo:"Discípulos"}
+            'jesus-walking': {src:'assets/personagens/jesus-walking.svg',width:"130px",height:"130px",top:"45%",left:"55%",titulo:"Jesus sobre a água"},
+            'boat-storm': {src:'assets/personagens/boat-storm.svg',width:"180px",height:"120px",top:"40%",left:"20%",titulo:"Barco na tempestade"},
+            'disciples-scared': {src:'assets/personagens/disciples-scared.svg',width:"140px",height:"90px",top:"50%",left:"20%",titulo:"Discípulos"}
         } }
     },
     {
@@ -296,11 +293,11 @@ const FASES = [
         oracao: 'Jesus, faz do meu coração uma boa terra para a Tua Palavra crescer. Amém.',
         som: 'A Palavra de Deus cresce em mim!',
         imagens: { fundo: 'assets/backgrounds/semeador-bg.webp', fundoHistoria: null, mapa: {
-            'semente1': {src:'assets/sprites/semente1.png',width:"70px",height:"70px",top:"40%",left:"20%",titulo:"Semente 1"},
-            'semente2': {src:'assets/sprites/semente2.png',width:"70px",height:"70px",top:"45%",left:"50%",titulo:"Semente 2"},
-            'semente3': {src:'assets/sprites/semente3.png',width:"70px",height:"70px",top:"42%",left:"75%",titulo:"Semente 3"},
-            'boa-terra': {src:'assets/sprites/boa-terra.png',width:"100px",height:"100px",bottom:"15%",left:"50%",titulo:"Boa terra"},
-            'farmer': {src:'assets/sprites/farmer.png',width:"130px",height:"130px",bottom:"10%",right:"15%",titulo:"Semeador"}
+            'semente1': {src:'assets/personagens/semente1.svg',width:"70px",height:"70px",top:"8%",left:"8%",titulo:"Semente 1"},
+            'semente2': {src:'assets/personagens/semente2.svg',width:"70px",height:"70px",top:"8%",left:"36%",titulo:"Semente 2"},
+            'semente3': {src:'assets/personagens/semente3.svg',width:"70px",height:"70px",top:"8%",left:"64%",titulo:"Semente 3"},
+            'boa-terra': {src:'assets/personagens/boa-terra.svg',width:"100px",height:"100px",bottom:"4%",left:"38%",titulo:"Boa terra"},
+            'farmer': {src:'assets/personagens/farmer.svg',width:"130px",height:"130px",bottom:"4%",right:"4%",titulo:"Semeador"}
         } }
     },
     {
@@ -316,9 +313,9 @@ const FASES = [
         oracao: 'Jesus, obrigado por me aceitar e me dar sempre uma nova chance. Amém.',
         som: 'Jesus vem na minha casa!',
         imagens: { fundo: 'assets/backgrounds/zaqueu-bg.webp', fundoHistoria: null, mapa: {
-            'tree': {src:'assets/sprites/tree.png',width:"160px",height:"220px",bottom:"10%",left:"50%",titulo:"Árvore de Zaqueu"},
-            'zaqueu': {src:'assets/sprites/zaqueu.png',width:"100px",height:"100px",bottom:"30%",left:"55%",titulo:"Zaqueu"},
-            'jesus-looks-up': {src:'assets/sprites/jesus-looks-up.png',width:"120px",height:"120px",bottom:"10%",left:"25%",titulo:"Jesus"}
+            'tree': {src:'assets/personagens/tree.svg',width:"160px",height:"220px",bottom:"10%",left:"50%",titulo:"Árvore de Zaqueu"},
+            'zaqueu': {src:'assets/personagens/zaqueu.svg',width:"100px",height:"100px",top:"6%",left:"50%",titulo:"Zaqueu"},
+            'jesus-looks-up': {src:'assets/personagens/jesus-looks-up.svg',width:"120px",height:"120px",bottom:"10%",left:"25%",titulo:"Jesus"}
         } }
     },
     {
@@ -334,10 +331,10 @@ const FASES = [
         oracao: 'Deus, ajuda-me a ser bom para todos que precisam de ajuda. Amém.',
         som: 'Vou ajudar meu próximo!',
         imagens: { fundo: 'assets/backgrounds/bomsamaritano-bg.webp', fundoHistoria: null, mapa: {
-            'cena-ferido': {src:'assets/sprites/cena-ferido.png',width:"100px",height:"100px",bottom:"15%",left:"10%",titulo:"Homem ferido"},
-            'cena-sacerdote': {src:'assets/sprites/cena-sacerdote.png',width:"100px",height:"100px",bottom:"15%",left:"35%",titulo:"Sacerdote"},
-            'cena-samaritano': {src:'assets/sprites/cena-samaritano.png',width:"100px",height:"100px",bottom:"15%",left:"60%",titulo:"Samaritano"},
-            'cena-cuidado': {src:'assets/sprites/cena-cuidado.png',width:"100px",height:"100px",bottom:"15%",right:"10%",titulo:"Cuidado"}
+            'cena-ferido': {src:'assets/personagens/cena-ferido.svg',width:"100px",height:"100px",bottom:"15%",left:"10%",titulo:"Homem ferido"},
+            'cena-sacerdote': {src:'assets/personagens/cena-sacerdote.svg',width:"100px",height:"100px",bottom:"15%",left:"35%",titulo:"Sacerdote"},
+            'cena-samaritano': {src:'assets/personagens/cena-samaritano.svg',width:"100px",height:"100px",bottom:"15%",left:"60%",titulo:"Samaritano"},
+            'cena-cuidado': {src:'assets/personagens/cena-cuidado.svg',width:"100px",height:"100px",bottom:"15%",right:"10%",titulo:"Cuidado"}
         } }
     },
     {
@@ -353,11 +350,11 @@ const FASES = [
         oracao: 'Jesus, eu Te recebo com alegria no meu coração. Hosana! Amém.',
         som: 'Hosana! Hosana!',
         imagens: { fundo: 'assets/backgrounds/jerusalem-bg.webp', fundoHistoria: null, mapa: {
-            'palm1': {src:'assets/sprites/palm1.png',width:"80px",height:"80px",top:"35%",left:"20%",titulo:"Ramo 1"},
-            'palm2': {src:'assets/sprites/palm2.png',width:"80px",height:"80px",top:"40%",left:"35%",titulo:"Ramo 2"},
-            'palm3': {src:'assets/sprites/palm3.png',width:"80px",height:"80px",top:"38%",right:"35%",titulo:"Ramo 3"},
-            'palm4': {src:'assets/sprites/palm4.png',width:"80px",height:"80px",top:"35%",right:"20%",titulo:"Ramo 4"},
-            'jesus-on-donkey': {src:'assets/sprites/jesus-on-donkey.png',width:"150px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus no jumento"}
+            'palm1': {src:'assets/personagens/palm1.svg',width:"80px",height:"80px",top:"35%",left:"20%",titulo:"Ramo 1"},
+            'palm2': {src:'assets/personagens/palm2.svg',width:"80px",height:"80px",top:"40%",left:"35%",titulo:"Ramo 2"},
+            'palm3': {src:'assets/personagens/palm3.svg',width:"80px",height:"80px",top:"38%",right:"35%",titulo:"Ramo 3"},
+            'palm4': {src:'assets/personagens/palm4.svg',width:"80px",height:"80px",top:"35%",right:"20%",titulo:"Ramo 4"},
+            'jesus-on-donkey': {src:'assets/personagens/jesus-on-donkey.svg',width:"150px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus no jumento"}
         } }
     },
     {
@@ -373,10 +370,9 @@ const FASES = [
         oracao: 'Jesus, eu sempre me lembrarei do Teu amor por mim. Amém.',
         som: 'Eu me lembro de você, Jesus!',
         imagens: { fundo: 'assets/backgrounds/ceia-bg.webp', fundoHistoria: null, mapa: {
-            'last-bread': {src:'assets/sprites/last-bread.png',width:"90px",height:"90px",bottom:"25%",left:"30%",titulo:"Pão"},
-            'last-wine': {src:'assets/sprites/last-wine.png',width:"90px",height:"90px",bottom:"25%",right:"30%",titulo:"Vinho"},
-            'disciples-table': {src:'assets/sprites/disciples-table.png',width:"200px",height:"100px",top:"35%",left:"50%",titulo:"Discípulos"},
-            'jesus-at-table': {src:'assets/sprites/jesus-at-table.png',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus"}
+            'last-bread': {src:'assets/personagens/last-bread.svg',width:"90px",height:"90px",bottom:"25%",left:"30%",titulo:"Pão"},
+            'last-wine': {src:'assets/personagens/last-wine.svg',width:"90px",height:"90px",bottom:"25%",right:"30%",titulo:"Vinho"},
+            'jesus-at-table': {src:'assets/personagens/jesus-at-table.svg',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus"}
         } }
     },
     {
@@ -392,12 +388,12 @@ const FASES = [
         oracao: 'Pai, nas horas difíceis, ajuda-me a confiar em Ti como Jesus confiou. Amém.',
         som: 'Pai, seja feita a tua vontade!',
         imagens: { fundo: 'assets/backgrounds/getsemani-bg.webp', fundoHistoria: null, mapa: {
-            'gota1': {src:'assets/sprites/gota1.png',width:"60px",height:"60px",top:"30%",left:"25%",titulo:"Oração 1"},
-            'gota2': {src:'assets/sprites/gota2.png',width:"60px",height:"60px",top:"45%",left:"40%",titulo:"Oração 2"},
-            'gota3': {src:'assets/sprites/gota3.png',width:"60px",height:"60px",top:"25%",left:"55%",titulo:"Oração 3"},
-            'gota4': {src:'assets/sprites/gota4.png',width:"60px",height:"60px",top:"50%",left:"65%",titulo:"Oração 4"},
-            'gota5': {src:'assets/sprites/gota5.png',width:"60px",height:"60px",top:"55%",left:"35%",titulo:"Oração 5"},
-            'jesus-praying': {src:'assets/sprites/jesus-praying.png',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus orando"}
+            'gota1': {src:'assets/personagens/gota1.svg',width:"60px",height:"60px",top:"8%",left:"6%",titulo:"Oração 1"},
+            'gota2': {src:'assets/personagens/gota2.svg',width:"60px",height:"60px",top:"54%",left:"18%",titulo:"Oração 2"},
+            'gota3': {src:'assets/personagens/gota3.svg',width:"60px",height:"60px",top:"8%",left:"42%",titulo:"Oração 3"},
+            'gota4': {src:'assets/personagens/gota4.svg',width:"60px",height:"60px",top:"54%",right:"18%",titulo:"Oração 4"},
+            'gota5': {src:'assets/personagens/gota5.svg',width:"60px",height:"60px",top:"8%",right:"6%",titulo:"Oração 5"},
+            'jesus-praying': {src:'assets/personagens/jesus-praying.svg',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus orando"}
         } }
     },
     {
@@ -413,9 +409,9 @@ const FASES = [
         oracao: 'Jesus, obrigado por me amar tanto. Eu também Te amo. Amém.',
         som: 'Jesus me ama!',
         imagens: { fundo: 'assets/backgrounds/cruz-bg.webp', fundoHistoria: null, mapa: {
-            'love-heart': {src:'assets/sprites/love-heart.png',width:"120px",height:"120px",top:"45%",left:"50%",titulo:"Coração do amor"},
-            'cross-gentle': {src:'assets/sprites/cross-gentle.png',width:"110px",height:"180px",top:"25%",left:"50%",titulo:"Cruz"},
-            'child-prays': {src:'assets/sprites/child-prays.png',width:"100px",height:"100px",bottom:"12%",right:"15%",titulo:"Criança orando"}
+            'love-heart': {src:'assets/personagens/love-heart.svg',width:"120px",height:"120px",top:"45%",left:"50%",titulo:"Coração do amor"},
+            'cross-gentle': {src:'assets/personagens/cross-gentle.svg',width:"110px",height:"180px",top:"25%",left:"50%",titulo:"Cruz"},
+            'child-prays': {src:'assets/personagens/child-prays.svg',width:"100px",height:"100px",bottom:"12%",right:"15%",titulo:"Criança orando"}
         } }
     },
     {
@@ -431,9 +427,8 @@ const FASES = [
         oracao: 'Jesus ressuscitado, obrigado por me dar a vida eterna. Aleluia! Amém.',
         som: 'Jesus vive! Aleluia!',
         imagens: { fundo: 'assets/backgrounds/ressurreicao-bg.webp', fundoHistoria: null, mapa: {
-            'stone': {src:'assets/sprites/stone.png',width:"100px",height:"90px",bottom:"15%",left:"40%",titulo:"Pedra da tumba"},
-            'tomb': {src:'assets/sprites/tomb.png',width:"180px",height:"150px",bottom:"10%",left:"50%",titulo:"Tumba"},
-            'jesus-risen': {src:'assets/sprites/jesus-risen.png',width:"130px",height:"130px",top:"30%",right:"20%",titulo:"Jesus ressuscitado"}
+            'stone': {src:'assets/personagens/stone.svg',width:"100px",height:"90px",bottom:"15%",left:"40%",titulo:"Pedra da tumba"},
+            'jesus-risen': {src:'assets/personagens/jesus-risen.svg',width:"130px",height:"130px",top:"30%",right:"20%",titulo:"Jesus ressuscitado",depois:true}
         } }
     },
     {
@@ -449,8 +444,8 @@ const FASES = [
         oracao: 'Jesus, obrigado por estar sempre comigo. Ajuda-me a contar o Teu amor a todos. Amém.',
         som: 'Jesus está sempre comigo!',
         imagens: { fundo: 'assets/backgrounds/ascensao-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-ascend': {src:'assets/sprites/jesus-ascend.png',width:"130px",height:"130px",top:"35%",left:"50%",titulo:"Jesus ascende"},
-            'disciples-watching': {src:'assets/sprites/disciples-watching.png',width:"200px",height:"120px",bottom:"10%",left:"50%",titulo:"Discípulos"}
+            'jesus-ascend': {src:'assets/personagens/jesus-ascend.svg',width:"130px",height:"130px",top:"4%",left:"50%",titulo:"Jesus ascende"},
+            'disciples-watching': {src:'assets/personagens/disciples-watching.svg',width:"200px",height:"120px",bottom:"0%",left:"6%",titulo:"Discípulos"}
         } }
     },
     {
@@ -466,7 +461,7 @@ const FASES = [
         oracao: 'Jesus, obrigado por prometer o Espírito Santo. Ajude-me a confiar na Tua promessa. Amém.',
         som: 'Jesus cumpre suas promessas!',
         imagens: { fundo: 'assets/backgrounds/promessa-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-promessa': {src:'assets/sprites/jesus-promessa.png',width:"130px",height:"130px",top:"40%",left:"50%",titulo:"Jesus"}
+            'jesus-promessa': {src:'assets/personagens/jesus-promessa.svg',width:"130px",height:"130px",top:"40%",left:"50%",titulo:"Jesus"}
         } }
     },
     {
@@ -482,10 +477,10 @@ const FASES = [
         oracao: 'Querido Deus, ajude-me a orar e esperar com fé, como os amigos de Jesus. Amém.',
         som: 'A oração prepara o coração!' ,
         imagens: { fundo: 'assets/backgrounds/espera-bg.webp', fundoHistoria: null, mapa: {
-            'amigo1': {src:'assets/sprites/amigo1.png',width:"90px",height:"90px",bottom:"15%",left:"15%",titulo:"Amigo orando 1"},
-            'amigo2': {src:'assets/sprites/amigo2.png',width:"90px",height:"90px",bottom:"20%",left:"35%",titulo:"Amigo orando 2"},
-            'amigo3': {src:'assets/sprites/amigo3.png',width:"90px",height:"90px",bottom:"20%",right:"35%",titulo:"Amigo orando 3"},
-            'amigo4': {src:'assets/sprites/amigo4.png',width:"90px",height:"90px",bottom:"15%",right:"15%",titulo:"Amigo orando 4"}
+            'amigo1': {src:'assets/personagens/amigo1.svg',width:"90px",height:"90px",bottom:"15%",left:"15%",titulo:"Amigo orando 1"},
+            'amigo2': {src:'assets/personagens/amigo2.svg',width:"90px",height:"90px",bottom:"20%",left:"35%",titulo:"Amigo orando 2"},
+            'amigo3': {src:'assets/personagens/amigo3.svg',width:"90px",height:"90px",bottom:"20%",right:"35%",titulo:"Amigo orando 3"},
+            'amigo4': {src:'assets/personagens/amigo4.svg',width:"90px",height:"90px",bottom:"15%",right:"15%",titulo:"Amigo orando 4"}
         } }
     },
     {
@@ -501,11 +496,11 @@ const FASES = [
         oracao: 'Espírito Santo, encha o meu coração com o amor de Deus, como em Pentecostes. Amém.',
         som: 'O Espírito Santo desceu!' ,
         imagens: { fundo: 'assets/backgrounds/pentecostes-bg.webp', fundoHistoria: null, mapa: {
-            'fogo1': {src:'assets/sprites/fogo1.png',width:"70px",height:"80px",top:"20%",left:"15%",titulo:"Fogo 1"},
-            'fogo2': {src:'assets/sprites/fogo2.png',width:"70px",height:"80px",top:"15%",left:"35%",titulo:"Fogo 2"},
-            'fogo3': {src:'assets/sprites/fogo3.png',width:"70px",height:"80px",top:"25%",left:"50%",titulo:"Fogo 3"},
-            'fogo4': {src:'assets/sprites/fogo4.png',width:"70px",height:"80px",top:"18%",right:"35%",titulo:"Fogo 4"},
-            'fogo5': {src:'assets/sprites/fogo5.png',width:"70px",height:"80px",top:"22%",right:"15%",titulo:"Fogo 5"}
+            'fogo1': {src:'assets/personagens/fogo1.svg',width:"70px",height:"80px",top:"8%",left:"4%",titulo:"Fogo 1"},
+            'fogo2': {src:'assets/personagens/fogo2.svg',width:"70px",height:"80px",top:"48%",left:"22%",titulo:"Fogo 2"},
+            'fogo3': {src:'assets/personagens/fogo3.svg',width:"70px",height:"80px",top:"8%",left:"41%",titulo:"Fogo 3"},
+            'fogo4': {src:'assets/personagens/fogo4.svg',width:"70px",height:"80px",top:"48%",right:"22%",titulo:"Fogo 4"},
+            'fogo5': {src:'assets/personagens/fogo5.svg',width:"70px",height:"80px",top:"8%",right:"4%",titulo:"Fogo 5"}
         } }
     },
     {
@@ -521,7 +516,7 @@ const FASES = [
         oracao: 'Espírito Santo, obrigado por viver no meu coração. Ensine-me e console-me sempre. Amém.',
         som: 'O Consolador vive em mim!',
         imagens: { fundo: 'assets/backgrounds/consolador-bg.webp', fundoHistoria: null, mapa: {
-            'coracao-consolador': {src:'assets/sprites/coracao-consolador.png',width:"160px",height:"160px",top:"30%",left:"50%",titulo:"Coração com o Consolador"}
+            'coracao-consolador': {src:'assets/personagens/coracao-consolador.svg',width:"160px",height:"160px",top:"30%",left:"50%",titulo:"Coração com o Consolador"}
         } }
     },
     {
@@ -537,12 +532,12 @@ const FASES = [
         oracao: 'Espírito Santo, produza em mim os Teus frutos: amor, alegria e paz. Amém.',
         som: 'Os frutos do Espírito!',
         imagens: { fundo: 'assets/backgrounds/frutos-bg.webp', fundoHistoria: null, mapa: {
-            'fruto1': {src:'assets/sprites/fruto1.png',width:"70px",height:"70px",top:"25%",left:"25%",titulo:"Fruto 1"},
-            'fruto2': {src:'assets/sprites/fruto2.png',width:"70px",height:"70px",top:"18%",left:"40%",titulo:"Fruto 2"},
-            'fruto3': {src:'assets/sprites/fruto3.png',width:"70px",height:"70px",top:"22%",left:"55%",titulo:"Fruto 3"},
-            'fruto4': {src:'assets/sprites/fruto4.png',width:"70px",height:"70px",top:"30%",right:"35%",titulo:"Fruto 4"},
-            'fruto5': {src:'assets/sprites/fruto5.png',width:"70px",height:"70px",top:"25%",right:"20%",titulo:"Fruto 5"},
-            'fruto6': {src:'assets/sprites/fruto6.png',width:"70px",height:"70px",top:"35%",left:"35%",titulo:"Fruto 6"}
+            'fruto1': {src:'assets/personagens/fruto1.svg',width:"70px",height:"70px",top:"18%",left:"6%",titulo:"Fruto 1"},
+            'fruto2': {src:'assets/personagens/fruto2.svg',width:"70px",height:"70px",top:"46%",left:"22%",titulo:"Fruto 2"},
+            'fruto3': {src:'assets/personagens/fruto3.svg',width:"70px",height:"70px",top:"18%",left:"38%",titulo:"Fruto 3"},
+            'fruto4': {src:'assets/personagens/fruto4.svg',width:"70px",height:"70px",top:"46%",left:"54%",titulo:"Fruto 4"},
+            'fruto5': {src:'assets/personagens/fruto5.svg',width:"70px",height:"70px",top:"18%",left:"70%",titulo:"Fruto 5"},
+            'fruto6': {src:'assets/personagens/fruto6.svg',width:"70px",height:"70px",top:"46%",right:"4%",titulo:"Fruto 6"}
         } }
     }
 ];
