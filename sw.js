@@ -1,6 +1,6 @@
 // Modo sem internet: guarda o jogo no aparelho na primeira visita.
 // Ao mudar arquivos do jogo, aumente a VERSAO para os aparelhos baixarem a versão nova.
-var VERSAO = 'maj-v4';
+var VERSAO = 'maj-v7';
 var BASE = ['./', 'index.html', 'style.css', 'ui-v2.css', 'frases.js', 'tts.js', 'music.js', 'phases.js',
             'interactions.js', 'game.js', 'ui-v2.js', 'manifest.webmanifest', 'assets/audio/mapa.json',
             'assets/personagens/jesus-guia.svg'];

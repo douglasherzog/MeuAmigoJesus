@@ -625,7 +625,7 @@ var CENARIO_RENDERERS = {
 function bindClick(elementId, fase) {
     setTimeout(function() {
         var el = document.getElementById(elementId);
-        if (el) el.addEventListener('click', function() { if (falando) return; executarInteracao(fase); });
+        if (el) el.addEventListener('click', function() { if (falando) calarTudo(); executarInteracao(fase); });
     }, 100);
 }
 
@@ -637,7 +637,7 @@ function bindClicarMulti(alvos, fase) {
         alvos.forEach(function(id) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('click', function() {
-                if (falando) return;
+                if (falando) calarTudo();
                 if (el.classList.contains('done')) return;
                 el.classList.add('done');
                 estadoInteracao.progresso++;
@@ -659,7 +659,7 @@ function bindEncontrar(alvos, fase) {
         alvos.forEach(function(id) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('click', function() {
-                if (falando) return;
+                if (falando) calarTudo();
                 if (el.classList.contains('found')) return;
                 el.classList.add('found');
                 estadoInteracao.progresso++;
@@ -682,7 +682,7 @@ function bindSequencia(sequencia, fase) {
         sequencia.forEach(function(id, idx) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('click', function() {
-                if (falando) return;
+                if (falando) calarTudo();
                 if (el.classList.contains('done')) return;
                 if (idx === estadoInteracao.sequenciaIdx) {
                     el.classList.add('done');
@@ -722,7 +722,7 @@ function bindArrastar(alvos, destinoId, fase) {
 
             var inicioX = 0, inicioY = 0;
             function startDrag(e) {
-                if (falando) return;
+                if (falando) calarTudo();
                 if (el.classList.contains('dropped')) return;
                 e.preventDefault();
                 isDragging = true;
@@ -787,7 +787,7 @@ function bindOrar(alvos, fase) {
         alvos.forEach(function(id) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('click', function() {
-                if (falando) return;
+                if (falando) calarTudo();
                 if (el.classList.contains('prayed')) return;
                 el.classList.add('prayed');
                 estadoInteracao.progresso++;
@@ -815,7 +815,7 @@ function renderQuiz(content, fase) {
         btn.className = 'quiz-option';
         btn.innerHTML = '<span class="quiz-letter">' + String.fromCharCode(65 + idx) + '</span> ' + opcao;
         btn.addEventListener('click', function() {
-            if (falando) return;
+            if (falando) calarTudo();
             if (idx === dados.correta) {
                 btn.classList.add('correct');
                 div.querySelectorAll('.quiz-option').forEach(function(b) { b.disabled = true; });
@@ -841,7 +841,7 @@ function renderEscolha(content, fase) {
     btnYes.className = 'big-btn choice-btn yes';
     btnYes.innerHTML = '<span class="btn-emoji">' + dados.opcaoCerta.emoji + '</span><span class="btn-text">' + dados.opcaoCerta.texto + '</span>';
     btnYes.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         executarInteracao(fase);
     });
     div.appendChild(btnYes);
@@ -850,7 +850,7 @@ function renderEscolha(content, fase) {
     btnNo.className = 'big-btn choice-btn no';
     btnNo.innerHTML = '<span class="btn-emoji">' + dados.opcaoErrada.emoji + '</span><span class="btn-text">' + dados.opcaoErrada.texto + '</span>';
     btnNo.addEventListener('click', function() {
-        if (falando) return;
+        if (falando) calarTudo();
         btnNo.style.animation = 'shake 0.5s';
         document.getElementById('speech-bubble').textContent = 'Jesus escolheu obedecer a Deus! Tente de novo! 📖';
         falar('Tente de novo! Escolha a Palavra de Deus!');
@@ -870,7 +870,7 @@ function renderCompletar(content, fase) {
         btn.className = 'completar-option';
         btn.textContent = opcao;
         btn.addEventListener('click', function() {
-            if (falando) return;
+            if (falando) calarTudo();
             if (idx === dados.correta) {
                 btn.classList.add('correct');
                 div.querySelectorAll('.completar-option').forEach(function(b) { b.disabled = true; });
@@ -898,7 +898,7 @@ function renderContar(content, fase) {
         btn.className = 'quiz-option';
         btn.innerHTML = '<span class="quiz-letter">' + String.fromCharCode(65 + idx) + '</span> ' + opcao;
         btn.addEventListener('click', function() {
-            if (falando) return;
+            if (falando) calarTudo();
             if (idx === dados.correta) {
                 btn.classList.add('correct');
                 div.querySelectorAll('.quiz-option').forEach(function(b) { b.disabled = true; });
@@ -934,16 +934,15 @@ function executarInteracao(fase) {
     }
 
     // Som de conclusão
+    // só avança se a criança ainda estiver nesta mesma fase e etapa
+    var aindaAqui = function() { return FASES[estado.faseIndex] === fase && estado.etapa === 2; };
     if (fase.som) {
         setTimeout(function() {
-            falar(fase.som, function() {
-                avancarEtapa(fase);
-            });
+            if (!aindaAqui()) return;
+            falar(fase.som, function() { if (aindaAqui()) avancarEtapa(fase); });
         }, 500);
     } else {
-        setTimeout(function() {
-            avancarEtapa(fase);
-        }, 1500);
+        setTimeout(function() { if (aindaAqui()) avancarEtapa(fase); }, 1500);
     }
 }
 

@@ -61,6 +61,30 @@ function pularFala() {
     terminarFrase(idFalaAtual);
 }
 
+// Troca de fase/etapa: descarta as falas antigas SEM rodar o que elas fariam ao terminar
+function cancelarFalas() {
+    filaFalas = [];
+    if (itemAtual) itemAtual.aoTerminar = null;
+    calarTudo();
+}
+
+// Criança tocou num alvo durante a fala: cala tudo (rodando os "ao terminar" pendentes) e segue
+function calarTudo() {
+    var cbs = [];
+    if (itemAtual && itemAtual.aoTerminar) cbs.push(itemAtual.aoTerminar);
+    filaFalas.forEach(function(f) { if (f.aoTerminar) cbs.push(f.aoTerminar); });
+    filaFalas = [];
+    if (itemAtual) itemAtual.aoTerminar = null;
+    idFalaAtual++;
+    clearTimeout(timerSeguranca); timerSeguranca = null;
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    if (audioAtual) { try { audioAtual.pause(); } catch (e) {} audioAtual = null; }
+    itemAtual = null; falaEmAndamento = false; falando = false;
+    var overlay = document.getElementById('tts-overlay');
+    if (overlay) overlay.classList.remove('active');
+    cbs.forEach(function(cb) { try { cb(); } catch (e) {} });
+}
+
 function selecionarVozPTBR() {
     if (!('speechSynthesis' in window)) return null;
     var voices = window.speechSynthesis.getVoices();
@@ -136,7 +160,10 @@ function processarProximaFala() {
 
 if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = selecionarVozPTBR;
 
-document.addEventListener('DOMContentLoaded', function() {
-    var overlay = document.getElementById('tts-overlay');
-    if (overlay) overlay.addEventListener('click', pularFala);
-});
+// Tocar fora dos alvos durante a fala pula a fala; tocar num alvo é tratado pelo próprio alvo
+var SELETOR_ALVOS = '.interactive-element, .draggable, button, .quiz-option, .completar-option, .choice-btn, .story-dot, a, input, summary';
+document.addEventListener('pointerdown', function(e) {
+    if (!falando) return;
+    if (e.target && e.target.closest && e.target.closest(SELETOR_ALVOS)) return;
+    pularFala();
+}, true);
