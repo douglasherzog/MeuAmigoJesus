@@ -95,3 +95,5 @@ Acesse `http://localhost:8080`
 - **Personagens:** `node scripts/gerar-personagens.js` gera os desenhos de `assets/personagens`.
 - **Sem internet:** `sw.js` guarda o jogo no aparelho na primeira visita. Ao mudar arquivos, aumente `VERSAO` no `sw.js`.
 - **Publicação:** o GitHub Pages publica sozinho o ramo `main` (configuração do repositório: implantar a partir do ramo `main`, pasta raiz).
+- **Páginas para colorir:** `python scripts/gerar-paginas-colorir.py` gera `assets/colorir/paginas-para-colorir.pdf` (capa + 28 páginas A4).
+- **Perfis:** cada criança tem seu progresso (`perfis.js`). O modo professor tem progresso separado, libera todas as histórias e aceita teclado (→ avança, espaço repete, M abre o mapa).
