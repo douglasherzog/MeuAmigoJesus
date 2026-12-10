@@ -287,6 +287,13 @@ D['curativo'] = `<circle cx="100" cy="100" r="78" fill="#FFF9C4" opacity=".6"/><
 D['ferido-curado'] = pessoa({ pele: PELES[1], tunica: '#BDBDBD', cabelo: '#5D4037', pose: 'abraco', faixaCabeca: '#FFF3E0' });
 D['cruz-luz'] = [0,1,2,3,4,5,6,7].map(i => `<path d="M100 100 L${100 + 96 * Math.cos(i * Math.PI / 4)} ${100 + 96 * Math.sin(i * Math.PI / 4)}" stroke="#FFE082" stroke-width="10" stroke-linecap="round" opacity=".8"/>`).join('') + cruz() + coracao('#EC407A').replace('<circle cx="100" cy="104" r="84" fill="#F8BBD0" opacity=".35"/>', '').replace(/<path d="M100 172/, '<path transform="translate(70 40) scale(.3)" d="M100 172');
 D['agua-odre'] = jarra('#90CAF9');
+[0, 1, 2].forEach(i => {
+    const base = { pele: PELES[(i * 2 + 1) % 5], tunica: ['#5C6BC0', '#26A69A', '#EF6C00'][i], cabelo: ['#3E2723', '#212121', '#6D4C41'][i], cinto: '#5D4037' };
+    D['amigo-triste' + (i + 1)] = pessoa({ ...base, boca: 'triste' });
+    D['amigo-feliz' + (i + 1)] = pessoa({ ...base, pose: 'abraco' });
+});
+D['cesto-vazio'] = cesto('');
+D['nuvem-alta'] = nuvem();
 D['pao-peixe'] = g(pao(), 0, -10, .6) + peixe(10, 50, '#64B5F6');
 
 let n = 0;
