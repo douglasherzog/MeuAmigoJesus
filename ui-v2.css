@@ -277,3 +277,39 @@ body.etapa-licao #jesus-narrador, body.quiz-revisao #jesus-narrador { display: n
 .festa-figurinhas img { width: calc(100% / 7 - 4px); max-width: 60px; }
 .festa-figurinhas .festa-jesus { width: 22%; max-width: 100px; flex-basis: auto; margin: 0 39% 2px; }
 body.em-jogo .festa-figurinhas img { min-width: 0 !important; min-height: 0 !important; }
+
+/* ================= Brincadeiras ================= */
+.brincar-btn { background: linear-gradient(135deg, #EC407A, #AB47BC) !important; }
+.brincar-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding: 16px 4px; }
+.brincar-opcao { background: #fff; border: 5px solid #FFD54F; border-radius: 24px; padding: 18px 10px; font-size: 1.3rem; font-weight: bold; color: #4E342E;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.brincar-opcao span { font-size: 3.4rem; }
+.brincar-opcao:active { transform: scale(.95); }
+.brincar-barra { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+.brincar-barra button { background: #fff; border: 3px solid #FFD54F; border-radius: 16px; padding: 10px 14px; font-size: 1.05rem; font-weight: bold; color: #4E342E; cursor: pointer; }
+.memoria-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 0 auto; padding: 4px; }
+.carta { aspect-ratio: 3 / 4; perspective: 600px; background: none; border: none; padding: 0; cursor: pointer; }
+.carta-dentro { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.carta.virada .carta-dentro { transform: rotateY(180deg); }
+.carta-costas, .carta-frente { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center; border: 4px solid #FFD54F; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.carta-costas { background: linear-gradient(135deg, #7E57C2, #3949AB); font-size: 2.4rem; }
+.carta-frente { background: #fff; transform: rotateY(180deg); }
+.carta-frente img { width: 86%; height: 86%; object-fit: contain; }
+.carta.par .carta-frente { border-color: #43A047; animation: figura-certa .6s; }
+.quebra-area { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.quebra-modelo { width: 120px; aspect-ratio: 16 / 9; background-size: cover; border-radius: 10px; border: 3px solid #fff; opacity: .9; }
+.quebra-grade { display: grid; gap: 4px; width: min(560px, 94vw); aspect-ratio: 16 / 9; background: rgba(255,255,255,.3); padding: 4px; border-radius: 14px; }
+.peca { border: 3px solid #fff; border-radius: 8px; cursor: pointer; padding: 0; background-repeat: no-repeat; }
+.peca.escolhida { border-color: #FFD54F; box-shadow: 0 0 0 4px #FFD54F; transform: scale(.94); }
+.quebra-grade.montado { gap: 0; }
+.quebra-grade.montado .peca { border-color: transparent; border-radius: 0; }
+.colorir-area { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.colorir-desenho { width: min(420px, 90vw); aspect-ratio: 1; background: #fff; border-radius: 24px; border: 5px solid #FFD54F; padding: 10px; }
+.colorir-desenho svg { width: 100%; height: 100%; }
+.colorir-desenho .pintavel { cursor: pointer; transition: fill .2s; }
+.colorir-paleta { display: grid; grid-template-columns: repeat(5, 54px); gap: 10px; }
+.cor { width: 54px; height: 54px; border-radius: 50%; border: 4px solid #fff; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.cor.ativa { transform: scale(1.18); border-color: #1A237E; }
+body.em-tela-extra .game-header h1, body.em-tela-extra .game-header .subtitle, body.em-tela-extra footer { display: none !important; }
+body.em-tela-extra .header-controls { margin-bottom: 0; }

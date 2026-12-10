@@ -39,10 +39,12 @@ function telaJornada(id, titulo) {
         });
         document.querySelector('.container').appendChild(tela);
     }
+    document.body.classList.add('em-tela-extra');
     return tela;
 }
 
 function esconderTelas() {
+    document.body.classList.remove('em-tela-extra');
     ['name-screen', 'start-screen', 'game-screen', 'review-screen', 'mapa-screen', 'album-screen'].forEach(function(id) {
         var e = document.getElementById(id); if (e) e.style.display = 'none';
     });
@@ -179,6 +181,13 @@ function mostrarNovaFigurinha(fase) {
         var casa = document.getElementById('btn-home');
         topo.insertBefore(b, casa ? casa.nextSibling : topo.firstChild);
     }
+
+    var inicialOriginal = window.mostrarTelaInicial;
+    window.mostrarTelaInicial = function() {
+        document.body.classList.remove('em-tela-extra');
+        ['mapa-screen', 'album-screen', 'brincar-screen'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });
+        return inicialOriginal.apply(this, arguments);
+    };
 
     // Continuar a viagem sempre leva à primeira história ainda não feita
     var iniciarOriginal = window.iniciarJogo;
