@@ -7,6 +7,7 @@ function renderMinijogo(content, fase) {
     var d = fase.dados || {};
     var mapa = (fase.imagens && fase.imagens.mapa) || {};
     var alvos = d.alvos || d.sequencia || (d.alvo ? [d.alvo] : []);
+    if (fase.interacao === 'escolher') alvos = [d.certo].concat(d.errados || []);
     var html = '';
     Object.keys(mapa).forEach(function(id) {
         var cls = null;
@@ -25,9 +26,134 @@ function renderMinijogo(content, fase) {
     else if (fase.interacao === 'encontrar') bindEncontrar(d.alvos, fase);
     else if (fase.interacao === 'clicar-multi') bindClicarMulti(d.alvos, fase);
     else if (fase.interacao === 'clicar') bindClick(d.alvo, fase);
+    else if (fase.interacao === 'escolher') bindEscolher(d, fase);
+    else if (fase.interacao === 'repetir') bindRepetir(d, fase);
 }
 
-['anunciacao', 'nascimento', 'reismagos', 'templo', 'templo12', 'batismo'].forEach(function(c) {
+function faseAtual() { return FASES[estado.faseIndex]; }
+function elDaCena(id) { return document.getElementById(id) || document.getElementById('deco-' + id); }
+
+// Troca o desenho de um personagem (ex.: criança triste -> feliz, água -> vinho)
+function virarDesenho(el) {
+    var d = (faseAtual() || {}).dados || {};
+    var novo = d.virar && d.virar[el.id];
+    var img = novo && el.querySelector('img');
+    if (!img) return;
+    img.classList.add('virando');
+    setTimeout(function() { img.src = 'assets/personagens/' + novo + '.svg'; }, 180);
+    setTimeout(function() { img.classList.remove('virando'); }, 420);
+}
+
+// Escolher: só a figura certa completa; a errada balança e Jesus dá a dica
+function bindEscolher(d, fase) {
+    setTimeout(function() {
+        var certo = document.getElementById(d.certo);
+        if (certo) certo.addEventListener('click', function() {
+            if (falando) calarTudo();
+            if (certo.classList.contains('done')) return;
+            certo.classList.add('done');
+            virarDesenho(certo);
+            executarInteracao(fase);
+        });
+        (d.errados || []).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('click', function() {
+                if (falando) calarTudo();
+                el.classList.remove('balanca-nao'); void el.offsetWidth; el.classList.add('balanca-nao');
+                if (d.dica) falar(d.dica);
+            });
+        });
+    }, 100);
+}
+
+// Repetir: tocar várias vezes no mesmo alvo (com contagem e efeitos)
+var NUMEROS_FALADOS = ['Um!', 'Dois!', 'Três!', 'Quatro!', 'Cinco!', 'Seis!'];
+function bindRepetir(d, fase) {
+    estadoInteracao.total = d.vezes;
+    estadoInteracao.progresso = 0;
+    setTimeout(function() {
+        var el = document.getElementById(d.alvo);
+        if (!el) return;
+        el.addEventListener('click', function() {
+            if (estadoInteracao.progresso >= d.vezes) return;
+            if (falando) calarTudo();
+            estadoInteracao.progresso++;
+            el.classList.remove('toque-pulo'); void el.offsetWidth; el.classList.add('toque-pulo');
+            el.style.setProperty('--progresso', estadoInteracao.progresso / d.vezes);
+            if (d.efeito === 'voar') voarComida(el, d);
+            atualizarProgressoInteracao();
+            if (estadoInteracao.progresso >= d.vezes) {
+                virarDesenho(el);
+                el.classList.add('done');
+                executarInteracao(fase);
+            } else if (d.contar) {
+                falar(NUMEROS_FALADOS[estadoInteracao.progresso - 1]);
+            }
+        });
+    }, 100);
+}
+
+// Comida que sai do cesto e voa até o povo
+function voarComida(origem, d) {
+    var content = document.getElementById('scene-content');
+    var destinos = (d.voarPara || []).map(elDaCena).filter(Boolean);
+    if (!content || !destinos.length) return;
+    var c = content.getBoundingClientRect(), o = origem.getBoundingClientRect();
+    var alvo = destinos[estadoInteracao.progresso % destinos.length].getBoundingClientRect();
+    for (var i = 0; i < 2; i++) {
+        var img = document.createElement('img');
+        img.src = 'assets/personagens/' + (d.voarImg || 'last-bread') + '.svg';
+        img.className = 'comida-voando';
+        img.style.left = (o.left - c.left + o.width / 2 - 30) + 'px';
+        img.style.top = (o.top - c.top + o.height / 3) + 'px';
+        content.appendChild(img);
+        (function(img, k) {
+            requestAnimationFrame(function() { requestAnimationFrame(function() {
+                img.style.left = (alvo.left - c.left + alvo.width * (0.3 + 0.4 * Math.random()) - 30) + 'px';
+                img.style.top = (alvo.top - c.top + alvo.height * 0.2 + k * 10) + 'px';
+                img.style.transform = 'scale(.6) rotate(' + (k ? 200 : -160) + 'deg)';
+                img.style.opacity = '0.2';
+            }); });
+            setTimeout(function() { img.remove(); }, 1400);
+        })(img, i);
+    }
+}
+
+// Juntar: quem é tocado vai para perto de outro personagem (ex.: pescadores seguem Jesus)
+function juntarPerto(el) {
+    var d = (faseAtual() || {}).dados || {};
+    var destino = d.juntarEm && elDaCena(d.juntarEm);
+    var content = document.getElementById('scene-content');
+    if (!destino || !content) return;
+    var n = content.querySelectorAll('.juntou').length;
+    el.classList.add('juntou');
+    var c = content.getBoundingClientRect(), t = destino.getBoundingClientRect(), e = el.getBoundingClientRect();
+    var x = t.right - c.left - e.width * 0.35 + n * e.width * 0.45;
+    x = Math.min(c.width - e.width, x);
+    el.style.transition = 'left 1s ease-in-out, top 1s ease-in-out, transform .3s';
+    el.style.right = 'auto'; el.style.marginLeft = '0'; el.style.bottom = 'auto';
+    el.style.left = x + 'px';
+    el.style.top = (t.bottom - c.top - e.height) + 'px';
+    el.classList.remove('andando'); void el.offsetWidth; el.classList.add('andando');
+}
+
+(function() {
+    var multiOriginal = window.animarClicarMulti;
+    window.animarClicarMulti = function(el) {
+        var d = (faseAtual() || {}).dados || {};
+        if (d.juntarEm) juntarPerto(el);
+        else if (typeof multiOriginal === 'function') multiOriginal(el);
+        virarDesenho(el);
+    };
+    var arrastarOriginal = window.animarArrastarOk;
+    window.animarArrastarOk = function(el, destino) {
+        if (typeof arrastarOriginal === 'function') arrastarOriginal(el, destino);
+        virarDesenho(el);
+    };
+})();
+
+['anunciacao', 'nascimento', 'reismagos', 'templo', 'templo12', 'batismo',
+ 'deserto', 'pescadores', 'cana', 'monte', 'curaciego', 'paes', 'aguas'].forEach(function(c) {
     CENARIO_RENDERERS[c] = renderMinijogo;
 });
 

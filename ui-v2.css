@@ -222,3 +222,15 @@ body.etapa-licao #jesus-narrador, body.quiz-revisao #jesus-narrador { display: n
     background: transparent !important; box-shadow: none !important; border: none !important; opacity: 1 !important; filter: none !important; }
 .imagem-overlay-container.done img, .imagem-overlay-container.found img {
     filter: drop-shadow(0 0 6px #FFF59D) drop-shadow(0 0 14px #FFD54F) !important; animation: none !important; }
+
+/* ---- Mecânicas do lote 2 ---- */
+.balanca-nao { animation: balanca-v2 .5s; }
+.toque-pulo img { animation: toque-pulo .35s ease-out !important; }
+@keyframes toque-pulo { 0% { transform: scale(1); } 40% { transform: scale(1.15) translateY(-8px); } 100% { transform: scale(1); } }
+.cenario-imagem-overlay.virando, .virando { animation: virar .42s ease-in-out !important; }
+@keyframes virar { 0% { transform: scaleX(1); } 45% { transform: scaleX(0) scaleY(1.1); } 100% { transform: scaleX(1); } }
+.comida-voando { position: absolute; width: 60px; height: 60px; z-index: 8; pointer-events: none;
+    transition: left 1.1s cubic-bezier(.3,-0.4,.6,1), top 1.1s cubic-bezier(.3,-0.4,.6,1), transform 1.1s, opacity 1.2s ease-in;
+    filter: drop-shadow(0 0 3px #fff); }
+/* o homem cego vai "clareando" a cada toque */
+#blind-man img { filter: drop-shadow(0 0 calc(var(--progresso, 0) * 18px) #FFF59D) !important; }
