@@ -313,3 +313,32 @@ body.em-jogo .festa-figurinhas img { min-width: 0 !important; min-height: 0 !imp
 .cor.ativa { transform: scale(1.18); border-color: #1A237E; }
 body.em-tela-extra .game-header h1, body.em-tela-extra .game-header .subtitle, body.em-tela-extra footer { display: none !important; }
 body.em-tela-extra .header-controls { margin-bottom: 0; }
+
+/* ================= Perfis e modo professor ================= */
+.quem-joga { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: bold; color: #4E342E; }
+.quem-joga button { background: #fff; border: 3px solid #7E57C2; border-radius: 14px; padding: 8px 12px; font-weight: bold; color: #4527A0; cursor: pointer; }
+.perfis-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 10px 4px; }
+.perfil-cartao { position: relative; }
+.perfil-escolher, .perfil-novo { width: 100%; background: #fff; border: 5px solid #FFD54F; border-radius: 22px; padding: 12px 6px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 5px 14px rgba(0,0,0,.3); color: #4E342E; font-size: 1.15rem; }
+.perfil-escolher img { width: 100px; height: 100px; object-fit: contain; }
+.perfil-escolher small { color: #EF6C00; font-weight: bold; }
+.perfil-cartao.ativo .perfil-escolher { border-color: #43A047; }
+.perfil-novo { border-style: dashed; justify-content: center; min-height: 170px; }
+.perfil-novo span { font-size: 3rem; }
+.perfil-apagar { position: absolute; top: -8px; right: -8px; background: #fff; border: 2px solid #E57373; border-radius: 14px; padding: 4px 8px; cursor: pointer; font-size: .9rem; }
+.perfil-apagar.confirmar { background: #E53935; color: #fff; font-weight: bold; }
+.area-adultos { margin-top: 18px; background: rgba(255,255,255,.6); border-radius: 16px; padding: 8px 12px; text-align: left; }
+.area-adultos summary { cursor: pointer; font-weight: bold; color: #4E342E; font-size: 1.05rem; padding: 6px; }
+.area-adultos-botoes { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.area-adultos-botoes button, .area-adultos-botoes a { background: #fff; border: 3px solid #90A4AE; border-radius: 14px; padding: 10px 12px; font-size: 1rem; font-weight: bold;
+    color: #37474F; cursor: pointer; text-decoration: none; text-align: left; }
+#btn-sair-professor { display: none; }
+body.modo-professor #btn-sair-professor { display: block; border-color: #E57373; }
+body.modo-professor #btn-professor { display: none; }
+/* modo professor: tudo maior para projetar, sem a ovelhinha */
+body.modo-professor .guide-lamb, body.modo-professor #guide-lamb, body.modo-professor .guide-bubble { display: none !important; }
+body.modo-professor.em-jogo .speech-bubble { font-size: clamp(1.2rem, 2.6vh + .6rem, 1.9rem); max-height: 24vh; }
+body.modo-professor.em-jogo .phase-instruction { font-size: clamp(1.1rem, 2.2vh + .5rem, 1.6rem); }
+body.modo-professor.em-jogo .container { max-width: 1400px; }
+#jesus-narrador { min-width: 56px; } #jesus-narrador img { min-width: 56px; }

@@ -49,7 +49,7 @@ ctx.MEDALHAS.forEach(m => { add(m.nome); add('Nova medalha: ' + m.nome); });
 (ctx.CONQUISTAS_EXTRAS || []).forEach(c => add(c.nome + '! ' + c.desc));
 
 // frases fixas: falar('...') escritas direto no código
-for (const arq of ['game.js', 'interactions.js', 'minijogos.js', 'jornada.js', 'brincadeiras.js']) {
+for (const arq of ['game.js', 'interactions.js', 'minijogos.js', 'jornada.js', 'brincadeiras.js', 'perfis.js']) {
     for (const m of ler(arq).matchAll(/falar\('((?:[^'\\]|\\.)*)'\)/g)) add(m[1].replace(/\\'/g, "'"));
 }
 
