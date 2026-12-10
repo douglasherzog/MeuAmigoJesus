@@ -234,3 +234,7 @@ body.etapa-licao #jesus-narrador, body.quiz-revisao #jesus-narrador { display: n
     filter: drop-shadow(0 0 3px #fff); }
 /* o homem cego vai "clareando" a cada toque */
 #blind-man img { filter: drop-shadow(0 0 calc(var(--progresso, 0) * 18px) #FFF59D) !important; }
+/* pedra rola a cada toque */
+#stone img { transform: rotate(calc(var(--progresso, 0) * 300deg)) !important; transition: transform .7s ease-in-out; }
+/* frutos pequenos dentro da cesta */
+.juntou img { transition: transform .5s; }

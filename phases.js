@@ -439,9 +439,9 @@ const FASES = [
         id: 'ressurreicao', numero: 22, emoji: '🌅', titulo: 'JESUS RESSUSCITOU',
         historia: 'Três dias depois, a pedra do túmulo saiu do lugar. O túmulo estava vazio. Jesus está vivo!',
         fala: 'Eu estou vivo! Eu venci a morte! E eu vivo para sempre. Aleluia!',
-        instrucao: 'Toque na pedra!',
-        cenario: 'ressurreicao', interacao: 'clicar',
-        dados: { alvo: 'stone', emoji: '🪨' },
+        instrucao: 'Toque na pedra para ela rolar!',
+        cenario: 'ressurreicao', interacao: 'repetir',
+        dados: { alvo: 'stone', vezes: 3, aproximarDe: 'lily-flower' },
         medalha: 'ressurreicao',
         versiculo: 'Mateus 28:6 - "Ele não está aqui! Ressuscitou, como tinha dito!"',
         licao: 'Jesus está vivo para sempre!',
@@ -449,17 +449,18 @@ const FASES = [
         som: 'Jesus vive! Aleluia!',
         revisao: [{"pergunta": "Jesus está vivo?", "opcoes": [{"img": "jesus-risen", "texto": "Sim, Jesus vive!"}, {"img": "stone", "texto": "Não"}]}, {"pergunta": "O que saiu da frente do túmulo?", "opcoes": [{"img": "stone", "texto": "A pedra"}, {"img": "tree", "texto": "A árvore"}, {"img": "boat", "texto": "O barco"}]}],
         imagens: { fundo: 'assets/backgrounds/ressurreicao-bg.webp', fundoHistoria: null, mapa: {
-            'stone': {src:'assets/personagens/stone.svg',width:"100px",height:"90px",bottom:"15%",left:"40%",titulo:"Pedra da tumba"},
-            'jesus-risen': {src:'assets/personagens/jesus-risen.svg',width:"130px",height:"130px",top:"30%",right:"20%",titulo:"Jesus ressuscitado",depois:true}
+            'stone': {src:'assets/personagens/stone.svg',width:"130px",height:"130px",bottom:"6%",left:"34%",titulo:"Pedra"},
+            'lily-flower': {src:'assets/personagens/lily-flower.svg',width:"80px",height:"80px",bottom:"2%",right:"4%",titulo:"Flores"},
+            'jesus-risen': {src:'assets/personagens/jesus-risen.svg',width:"160px",height:"160px",bottom:"2%",left:"8%",titulo:"Jesus ressuscitado",depois:true}
         } }
     },
     {
         id: 'ascensao', numero: 23, emoji: '☁️', titulo: 'A ASCENSÃO AO CÉU',
         historia: 'Jesus subiu para o céu, e os seus amigos olharam. Ele prometeu: "Eu estou com vocês todos os dias!"',
         fala: 'Eu subi para o céu. Mas eu estou com você todos os dias! Conte para todo mundo que eu te amo.',
-        instrucao: 'Toque em Jesus!',
-        cenario: 'ascensao', interacao: 'clicar',
-        dados: { alvo: 'jesus-ascend', emoji: '🙏' },
+        instrucao: 'Toque em Jesus para ele subir ao céu!',
+        cenario: 'ascensao', interacao: 'repetir',
+        dados: { alvo: 'jesus-ascend', vezes: 3, aproximarDe: 'nuvem-alta' },
         medalha: 'ascensao',
         versiculo: 'Mateus 28:20 - "Eu estarei com vocês todos os dias, até o fim dos tempos!"',
         licao: 'Jesus está sempre comigo!',
@@ -467,17 +468,19 @@ const FASES = [
         som: 'Jesus está sempre comigo!',
         revisao: [{"pergunta": "Para onde Jesus subiu?", "opcoes": [{"img": "jesus-ascend", "texto": "Para o céu"}, {"img": "tree", "texto": "Para a árvore"}, {"img": "boat", "texto": "Para o barco"}]}, {"pergunta": "Jesus está com a gente quando?", "opcoes": [{"img": "jesus-guia", "texto": "Todos os dias"}, {"img": "stone", "texto": "Nunca"}, {"img": "cena-ferido", "texto": "Só de noite"}]}],
         imagens: { fundo: 'assets/backgrounds/ascensao-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-ascend': {src:'assets/personagens/jesus-ascend.svg',width:"130px",height:"130px",top:"4%",left:"50%",titulo:"Jesus ascende"},
-            'disciples-watching': {src:'assets/personagens/disciples-watching.svg',width:"200px",height:"120px",bottom:"0%",left:"6%",titulo:"Discípulos"}
+            'nuvem-alta': {src:'assets/personagens/nuvem-alta.svg',width:"150px",height:"150px",top:"0%",left:"40%",titulo:"Nuvem"},
+            'jesus-ascend': {src:'assets/personagens/jesus-ascend.svg',width:"130px",height:"130px",bottom:"8%",left:"42%",titulo:"Jesus"},
+            'disciples-watching': {src:'assets/personagens/disciples-watching.svg',width:"150px",height:"150px",bottom:"0%",left:"4%",titulo:"Discípulos"},
+            'amigo-c': {src:'assets/personagens/p3.svg',width:"100px",height:"100px",bottom:"2%",right:"6%",titulo:"Amigo"}
         } }
     },
     {
         id: 'promessa', numero: 24, emoji: '🕊️', titulo: 'A PROMESSA DO CONSOLADOR',
         historia: 'Jesus prometeu aos seus amigos: "Não fiquem tristes! Eu vou mandar o Espírito Santo para ficar com vocês."',
         fala: 'Eu prometi mandar o Espírito Santo. Ele é o Consolador, um amigo que mora no coração. Você nunca fica sozinho!',
-        instrucao: 'Toque em Jesus!',
-        cenario: 'promessa', interacao: 'clicar',
-        dados: { alvo: 'jesus-promessa', emoji: '🕊️' },
+        instrucao: 'Toque nos amigos tristes para Jesus consolar!',
+        cenario: 'promessa', interacao: 'clicar-multi',
+        dados: { alvos: ['triste1', 'triste2', 'triste3'], virar: { triste1: 'amigo-feliz1', triste2: 'amigo-feliz2', triste3: 'amigo-feliz3' } },
         medalha: 'promessa',
         versiculo: 'João 14:16 - "Eu pedirei ao Pai, e Ele dará a vocês outro Consolador, para estar com vocês para sempre."',
         licao: 'Jesus cumpre o que promete!',
@@ -485,16 +488,19 @@ const FASES = [
         som: 'Jesus cumpre as promessas!',
         revisao: [{"pergunta": "Quem Jesus prometeu mandar?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "jumento", "texto": "Um jumentinho"}, {"img": "pastor1", "texto": "Um pastor"}]}, {"pergunta": "Jesus cumpre o que promete?", "opcoes": [{"img": "jesus-promessa", "texto": "Sim, sempre!"}, {"img": "stone", "texto": "Não"}]}],
         imagens: { fundo: 'assets/backgrounds/promessa-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-promessa': {src:'assets/personagens/jesus-promessa.svg',width:"130px",height:"130px",top:"40%",left:"50%",titulo:"Jesus"}
+            'jesus-promessa': {src:'assets/personagens/jesus-promessa.svg',width:"150px",height:"150px",bottom:"2%",left:"38%",titulo:"Jesus"},
+            'triste1': {src:'assets/personagens/amigo-triste1.svg',width:"110px",height:"110px",bottom:"2%",left:"4%",titulo:"Amigo triste"},
+            'triste2': {src:'assets/personagens/amigo-triste2.svg',width:"110px",height:"110px",bottom:"34%",left:"20%",titulo:"Amigo triste"},
+            'triste3': {src:'assets/personagens/amigo-triste3.svg',width:"110px",height:"110px",bottom:"2%",right:"6%",titulo:"Amigo triste"}
         } }
     },
     {
         id: 'espera', numero: 25, emoji: '🙏', titulo: 'ESPERANDO EM ORAÇÃO',
         historia: 'Os amigos de Jesus ficaram juntinhos, orando e esperando o Espírito Santo.',
         fala: 'Os meus amigos oravam juntos, todos os dias. Eles sabiam que eu cumpro as minhas promessas!',
-        instrucao: 'Toque nos amigos que estão orando!',
+        instrucao: 'Toque nos amigos para eles orarem juntos!',
         cenario: 'espera', interacao: 'clicar-multi',
-        dados: { alvos: ['amigo1', 'amigo2', 'amigo3', 'amigo4'], emoji: '🙏' },
+        dados: { alvos: ['amigo1', 'amigo3', 'amigo4'], juntarEm: 'amigo2' },
         medalha: 'espera',
         versiculo: 'Atos 1:14 - "Todos eles se reuniam sempre em oração, junto com as mulheres."',
         licao: 'É bom orar junto com os amigos!',
@@ -502,19 +508,19 @@ const FASES = [
         som: 'Vamos orar juntos!',
         revisao: [{"pergunta": "O que os amigos de Jesus faziam juntos?", "opcoes": [{"img": "amigo1", "texto": "Oravam"}, {"img": "cena-ferido", "texto": "Dormiam"}, {"img": "disciples-scared", "texto": "Brigavam"}]}, {"pergunta": "É bom orar com quem?", "opcoes": [{"img": "amigo2", "texto": "Com os amigos"}, {"img": "stone", "texto": "Com a pedra"}, {"img": "boat", "texto": "Com o barco"}]}],
         imagens: { fundo: 'assets/backgrounds/espera-bg.webp', fundoHistoria: null, mapa: {
-            'amigo1': {src:'assets/personagens/amigo1.svg',width:"90px",height:"90px",bottom:"15%",left:"15%",titulo:"Amigo orando 1"},
-            'amigo2': {src:'assets/personagens/amigo2.svg',width:"90px",height:"90px",bottom:"20%",left:"35%",titulo:"Amigo orando 2"},
-            'amigo3': {src:'assets/personagens/amigo3.svg',width:"90px",height:"90px",bottom:"20%",right:"35%",titulo:"Amigo orando 3"},
-            'amigo4': {src:'assets/personagens/amigo4.svg',width:"90px",height:"90px",bottom:"15%",right:"15%",titulo:"Amigo orando 4"}
+            'amigo2': {src:'assets/personagens/amigo2.svg',width:"110px",height:"110px",bottom:"2%",left:"8%",titulo:"Maria"},
+            'amigo1': {src:'assets/personagens/amigo1.svg',width:"100px",height:"100px",bottom:"36%",left:"40%",titulo:"Amigo"},
+            'amigo3': {src:'assets/personagens/amigo3.svg',width:"100px",height:"100px",bottom:"2%",left:"58%",titulo:"Amigo"},
+            'amigo4': {src:'assets/personagens/amigo4.svg',width:"100px",height:"100px",bottom:"36%",right:"4%",titulo:"Amigo"}
         } }
     },
     {
         id: 'pentecostes', numero: 26, emoji: '🔥', titulo: 'PENTECOSTES - O ESPÍRITO DESCE!',
         historia: 'Veio um barulho do céu, como um vento forte. Apareceram chamas de fogo. E todos ficaram cheios do Espírito Santo!',
         fala: 'O Espírito Santo chegou, como vento e fogo! Todos ficaram muito felizes, e contaram as maravilhas de Deus!',
-        instrucao: 'Toque nas chamas de fogo!',
+        instrucao: 'Toque nas chamas para o Espírito Santo descer!',
         cenario: 'pentecostes', interacao: 'clicar-multi',
-        dados: { alvos: ['fogo1', 'fogo2', 'fogo3', 'fogo4', 'fogo5'], emoji: '🔥' },
+        dados: { alvos: ['fogo1', 'fogo2', 'fogo3', 'fogo4'], pousarEm: ['cabeca1', 'cabeca2', 'cabeca3', 'cabeca4'] },
         medalha: 'pentecostes',
         versiculo: 'Atos 2:4 - "Todos ficaram cheios do Espírito Santo e começaram a falar."',
         licao: 'O Espírito Santo enche o coração de alegria!',
@@ -522,20 +528,23 @@ const FASES = [
         som: 'O Espírito Santo chegou!',
         revisao: [{"pergunta": "O que apareceu sobre os amigos de Jesus?", "opcoes": [{"img": "fogo1", "texto": "Chamas de fogo"}, {"img": "fruto2", "texto": "Uvas"}, {"img": "star-bethlehem", "texto": "Estrelas"}]}, {"pergunta": "Quem chegou no Pentecostes?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "jumento", "texto": "Um jumentinho"}, {"img": "pastor2", "texto": "Um pastor"}]}],
         imagens: { fundo: 'assets/backgrounds/pentecostes-bg.webp', fundoHistoria: null, mapa: {
-            'fogo1': {src:'assets/personagens/fogo1.svg',width:"70px",height:"80px",top:"8%",left:"4%",titulo:"Fogo 1"},
-            'fogo2': {src:'assets/personagens/fogo2.svg',width:"70px",height:"80px",top:"48%",left:"22%",titulo:"Fogo 2"},
-            'fogo3': {src:'assets/personagens/fogo3.svg',width:"70px",height:"80px",top:"8%",left:"41%",titulo:"Fogo 3"},
-            'fogo4': {src:'assets/personagens/fogo4.svg',width:"70px",height:"80px",top:"48%",right:"22%",titulo:"Fogo 4"},
-            'fogo5': {src:'assets/personagens/fogo5.svg',width:"70px",height:"80px",top:"8%",right:"4%",titulo:"Fogo 5"}
+            'cabeca1': {src:'assets/personagens/amigo-feliz1.svg',width:"100px",height:"100px",bottom:"2%",left:"4%",titulo:"Amigo"},
+            'cabeca2': {src:'assets/personagens/amigo-feliz2.svg',width:"100px",height:"100px",bottom:"2%",left:"28%",titulo:"Amigo"},
+            'cabeca3': {src:'assets/personagens/amigo-feliz3.svg',width:"100px",height:"100px",bottom:"2%",right:"28%",titulo:"Amigo"},
+            'cabeca4': {src:'assets/personagens/amigo2.svg',width:"100px",height:"100px",bottom:"2%",right:"4%",titulo:"Maria"},
+            'fogo1': {src:'assets/personagens/fogo1.svg',width:"70px",height:"70px",top:"6%",left:"6%",titulo:"Chama"},
+            'fogo2': {src:'assets/personagens/fogo2.svg',width:"70px",height:"70px",top:"6%",left:"32%",titulo:"Chama"},
+            'fogo3': {src:'assets/personagens/fogo3.svg',width:"70px",height:"70px",top:"6%",right:"30%",titulo:"Chama"},
+            'fogo4': {src:'assets/personagens/fogo4.svg',width:"70px",height:"70px",top:"6%",right:"6%",titulo:"Chama"}
         } }
     },
     {
         id: 'consolador', numero: 27, emoji: '💜', titulo: 'O CONSOLADOR NO CORAÇÃO',
         historia: 'O Espírito Santo mora no nosso coração. Ele ensina, ajuda e consola quando a gente está triste.',
         fala: 'O Espírito Santo mora no seu coração! Quando você estiver triste, Ele consola você. Você pode falar com Ele sempre!',
-        instrucao: 'Toque no coração!',
-        cenario: 'consolador', interacao: 'clicar',
-        dados: { alvo: 'coracao-consolador', emoji: '💜' },
+        instrucao: 'Leve a pomba até o coração da criança!',
+        cenario: 'consolador', interacao: 'arrastar',
+        dados: { alvos: ['dove'], destino: 'crianca-ora', virarNoFim: { 'crianca-ora': 'c1' } },
         medalha: 'consolador',
         versiculo: 'João 14:26 - "O Consolador, o Espírito Santo, ensinará a vocês todas as coisas."',
         licao: 'O Espírito Santo mora no meu coração!',
@@ -543,16 +552,18 @@ const FASES = [
         som: 'Ele mora em mim!',
         revisao: [{"pergunta": "Onde o Espírito Santo mora?", "opcoes": [{"img": "coracao-consolador", "texto": "No meu coração"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "Quando estou triste, quem me consola?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "stone", "texto": "A pedra"}, {"img": "jarra1", "texto": "A jarra"}]}],
         imagens: { fundo: 'assets/backgrounds/consolador-bg.webp', fundoHistoria: null, mapa: {
-            'coracao-consolador': {src:'assets/personagens/coracao-consolador.svg',width:"160px",height:"160px",top:"30%",left:"50%",titulo:"Coração com o Consolador"}
+            'dove': {src:'assets/personagens/dove.svg',width:"90px",height:"90px",top:"6%",left:"8%",titulo:"Espírito Santo"},
+            'crianca-ora': {src:'assets/personagens/child-prays.svg',width:"170px",height:"170px",bottom:"2%",left:"42%",titulo:"Criança"},
+            'coracao-consolador': {src:'assets/personagens/coracao-consolador.svg',width:"80px",height:"80px",top:"8%",right:"8%",titulo:"Coração"}
         } }
     },
     {
         id: 'frutos', numero: 28, emoji: '🌳', titulo: 'OS FRUTOS DO ESPÍRITO',
         historia: 'Quando o Espírito Santo mora em nós, crescem frutos bonitos: amor, alegria, paz e bondade!',
         fala: 'Uma árvore boa dá frutos bons. E o Espírito Santo faz crescer em você amor, alegria, paz e bondade!',
-        instrucao: 'Toque nos frutos!',
+        instrucao: 'Toque nos frutos para colher na cesta!',
         cenario: 'frutos', interacao: 'clicar-multi',
-        dados: { alvos: ['fruto1', 'fruto2', 'fruto3', 'fruto4', 'fruto5', 'fruto6'], emoji: '🌳' },
+        dados: { alvos: ['fruto1', 'fruto2', 'fruto3', 'fruto4', 'fruto5', 'fruto6'], juntarEm: 'cesto-vazio', juntarCentro: true },
         medalha: 'frutos',
         versiculo: 'Gálatas 5:22 - "O fruto do Espírito é amor, alegria, paz, paciência, bondade, fidelidade."',
         licao: 'O Espírito Santo faz crescer amor e alegria em mim!',
@@ -560,12 +571,13 @@ const FASES = [
         som: 'Que frutos bonitos!',
         revisao: [{"pergunta": "Qual destes é um fruto do Espírito?", "opcoes": [{"img": "love-heart", "texto": "Amor"}, {"img": "stone", "texto": "Briga"}, {"img": "mud", "texto": "Preguiça"}]}, {"pergunta": "O Espírito Santo faz crescer em mim…", "opcoes": [{"img": "fruto1", "texto": "Alegria"}, {"img": "disciples-scared", "texto": "Medo"}, {"img": "cena-ferido", "texto": "Tristeza"}]}],
         imagens: { fundo: 'assets/backgrounds/frutos-bg.webp', fundoHistoria: null, mapa: {
-            'fruto1': {src:'assets/personagens/fruto1.svg',width:"70px",height:"70px",top:"18%",left:"6%",titulo:"Fruto 1"},
-            'fruto2': {src:'assets/personagens/fruto2.svg',width:"70px",height:"70px",top:"46%",left:"22%",titulo:"Fruto 2"},
-            'fruto3': {src:'assets/personagens/fruto3.svg',width:"70px",height:"70px",top:"18%",left:"38%",titulo:"Fruto 3"},
-            'fruto4': {src:'assets/personagens/fruto4.svg',width:"70px",height:"70px",top:"46%",left:"54%",titulo:"Fruto 4"},
-            'fruto5': {src:'assets/personagens/fruto5.svg',width:"70px",height:"70px",top:"18%",left:"70%",titulo:"Fruto 5"},
-            'fruto6': {src:'assets/personagens/fruto6.svg',width:"70px",height:"70px",top:"46%",right:"4%",titulo:"Fruto 6"}
+            'fruto1': {src:'assets/personagens/fruto1.svg',width:"70px",height:"70px",top:"8%",left:"6%",titulo:"Amor"},
+            'fruto2': {src:'assets/personagens/fruto2.svg',width:"70px",height:"70px",top:"8%",left:"24%",titulo:"Alegria"},
+            'fruto3': {src:'assets/personagens/fruto3.svg',width:"70px",height:"70px",top:"8%",left:"42%",titulo:"Paz"},
+            'fruto4': {src:'assets/personagens/fruto4.svg',width:"70px",height:"70px",top:"36%",left:"14%",titulo:"Paciência"},
+            'fruto5': {src:'assets/personagens/fruto5.svg',width:"70px",height:"70px",top:"36%",left:"32%",titulo:"Bondade"},
+            'fruto6': {src:'assets/personagens/fruto6.svg',width:"70px",height:"70px",top:"8%",right:"28%",titulo:"Fidelidade"},
+            'cesto-vazio': {src:'assets/personagens/cesto-vazio.svg',width:"130px",height:"130px",bottom:"2%",right:"6%",titulo:"Cesta"}
         } }
     }
 ];

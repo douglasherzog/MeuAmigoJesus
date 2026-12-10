@@ -108,6 +108,21 @@ function aproximar(el, destinoId, fracao) {
     el.style.top = Math.max(0, Math.min(c.height - e.height, y - c.top)) + 'px';
 }
 
+// Pousar: cada alvo tocado desce sobre a cabeça de um personagem (ex.: chamas do Pentecostes)
+function pousarSobre(el, ids) {
+    var content = document.getElementById('scene-content');
+    var n = content ? content.querySelectorAll('.pousou').length : 0;
+    var destino = elDaCena(ids[n % ids.length]);
+    if (!destino || !content) return;
+    el.classList.add('pousou');
+    var c = content.getBoundingClientRect(), t = destino.getBoundingClientRect(), e = el.getBoundingClientRect();
+    el.style.transition = 'left 1s ease-in-out, top 1s ease-in-out, transform .4s';
+    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.marginLeft = '0';
+    el.style.left = Math.max(0, t.left - c.left + t.width / 2 - e.width / 2) + 'px';
+    el.style.top = Math.max(0, t.top - c.top - e.height * 0.55) + 'px';
+    el.style.transform = 'scale(.7)';
+}
+
 // Comida que sai do cesto e voa até o povo
 function voarComida(origem, d) {
     var content = document.getElementById('scene-content');
@@ -161,7 +176,8 @@ function juntarPerto(el) {
     var multiOriginal = window.animarClicarMulti;
     window.animarClicarMulti = function(el) {
         var d = (faseAtual() || {}).dados || {};
-        if (d.juntarEm) juntarPerto(el);
+        if (d.pousarEm) pousarSobre(el, d.pousarEm);
+        else if (d.juntarEm) juntarPerto(el);
         else if (d.seguidor) moverSeguidor(el);
         else if (typeof multiOriginal === 'function') multiOriginal(el);
         virarDesenho(el);
@@ -175,7 +191,8 @@ function juntarPerto(el) {
 
 ['anunciacao', 'nascimento', 'reismagos', 'templo', 'templo12', 'batismo',
  'deserto', 'pescadores', 'cana', 'monte', 'curaciego', 'paes', 'aguas',
- 'semeador', 'zaqueu', 'bomsamaritano', 'jerusalem', 'ceia', 'getsemani', 'cruz'].forEach(function(c) {
+ 'semeador', 'zaqueu', 'bomsamaritano', 'jerusalem', 'ceia', 'getsemani', 'cruz',
+ 'ressurreicao', 'ascensao', 'promessa', 'espera', 'pentecostes', 'consolador', 'frutos'].forEach(function(c) {
     CENARIO_RENDERERS[c] = renderMinijogo;
 });
 
