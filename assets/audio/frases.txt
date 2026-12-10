@@ -170,13 +170,7 @@ A resposta certa é: 50 pães
 A resposta certa é: 500 pães
 A resposta certa é: fortes
 A resposta certa é: humildes
-A resposta certa é: Na praia
-A resposta certa é: No mercado
-A resposta certa é: No templo
 A resposta certa é: ricos
-A resposta certa é: Simeão
-A resposta certa é: Um rei
-A resposta certa é: Um soldado
 A semente cresceu!
 A TENTAÇÃO
 A ÚLTIMA CEIA
@@ -272,6 +266,7 @@ Eles foram os primeiros a me visitar!
 Eles sabiam que eu cumpro as minhas promessas!
 Eles trouxeram presentes para Jesus.
 Em que bichinho Jesus entrou na cidade?
+Encontre Jesus!
 Encontre os 3 pastores!
 ENTRADA EM JERUSALÉM
 Escolha a Palavra de Deus!
@@ -400,8 +395,11 @@ Jogou 3 dias seguidos!
 Jogou 7 dias seguidos!
 Juntou 10 estrelas!
 Juntou 5 estrelas!
+Leve a estrela até o menino Jesus!
+Leve a pomba até Jesus!
 Leve as jarras até Jesus!
 Leve as sementes para a terra boa!
+Leve o bebê Jesus até o colo de Simeão!
 Limpou!
 Lucas capítulo 1, versículo 38.
 Lucas capítulo 10, versículo 37.
@@ -414,6 +412,7 @@ Lucas capítulo 22, versículo 19.
 Lucas capítulo 22, versículo 42.
 Maria confiou em Deus.
 Maria e José levaram o bebê Jesus ao templo.
+Maria e José procuram Jesus.
 Mas escolheu obedecer a Deus.
 Mas eu escolhi a Palavra de Deus.
 Mas eu estou com você todos os dias!
@@ -441,11 +440,8 @@ Muita gente estava com fome.
 Muita gente passou e não ajudou.
 Muito bem!
 MULTIPLICAÇÃO DOS PÃES
-Na praia
 Não tenham medo!"
 No deserto, eu tive muita fome.
-No mercado
-No templo
 Nova medalha: ABENÇOADA
 Nova medalha: AMIGO
 Nova medalha: AMIGO JESUS
@@ -529,7 +525,6 @@ Onde Jesus dormiu?
 Onde Jesus ensinou o povo?
 Onde Jesus ficou com fome?
 Onde Jesus foi batizado?
-Onde Maria e José acharam Jesus?
 Onde o Espírito Santo mora?
 Onde os pescadores trabalhavam?
 Onde Zaqueu subiu?
@@ -588,7 +583,6 @@ Quem Jesus chamou para seguir com ele?
 Quem Jesus perdoou?
 Quem Jesus prometeu mandar?
 Quem parou para ajudar?
-Quem pegou Jesus no colo?
 Quem pegou o bebê Jesus no colo?
 Quem visitou Maria?
 Querido Deus, eu confio em você.
@@ -601,7 +595,6 @@ ricos
 Sabe qual é o presente que eu mais gosto?
 SABEDORIA
 SEMEADOR
-Simeão
 SIMEÃO
 Simeão esperou a vida toda para me ver.
 SIMEÃO NO TEMPLO
@@ -611,22 +604,20 @@ Tente na ordem certa!
 Todo mundo comeu, e ainda sobrou!
 Todos ficaram admirados!
 Todos ficaram muito felizes, e contaram as maravilhas de Deus!
-Toque em Jesus no rio!
 Toque em Jesus!
 Toque na árvore!
-Toque na estrela!
 Toque na pedra!
 Toque na sua figura!
 Toque nas cenas, na ordem da história!
 Toque nas chamas de fogo!
-Toque nas estrelas, uma de cada vez!
+Toque nas estrelas para guiar os reis magos!
 Toque nas gotinhas para orar com Jesus!
-Toque no anjo Gabriel!
 Toque no coração!
 Toque no homem para Jesus curar!
 Toque no pão e no cálice!
 Toque nos 4 pescadores!
 Toque nos amigos que estão orando!
+Toque nos brilhos para levar o anjo até Maria!
 Toque nos frutos!
 Toque nos ramos para dizer Hosana!
 Três dias depois, a pedra do túmulo saiu do lugar.
@@ -635,8 +626,6 @@ Um homem não conseguia enxergar.
 Um homem plantou sementes.
 Um homem se machucou na estrada.
 Um menino tinha 5 pães e 2 peixinhos.
-Um rei
-Um soldado
 Uma árvore boa dá frutos bons.
 Uma estrela brilhou no céu!
 Uma pomba desceu do céu.

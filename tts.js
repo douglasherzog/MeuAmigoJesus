@@ -24,6 +24,7 @@ var MAPA_AUDIO = null;
 
 function bloquearInteracao() {
     falando = true;
+    document.body.classList.add('tts-falando');
     var overlay = document.getElementById('tts-overlay');
     if (overlay) overlay.classList.add('active');
 }
@@ -38,6 +39,7 @@ function terminarFrase(id) {
     itemAtual = null;
     if (!filaFalas.length) {
         falando = false;
+        document.body.classList.remove('tts-falando');
         var overlay = document.getElementById('tts-overlay');
         if (overlay) overlay.classList.remove('active');
     }
@@ -80,6 +82,7 @@ function calarTudo() {
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     if (audioAtual) { try { audioAtual.pause(); } catch (e) {} audioAtual = null; }
     itemAtual = null; falaEmAndamento = false; falando = false;
+    document.body.classList.remove('tts-falando');
     var overlay = document.getElementById('tts-overlay');
     if (overlay) overlay.classList.remove('active');
     cbs.forEach(function(cb) { try { cb(); } catch (e) {} });

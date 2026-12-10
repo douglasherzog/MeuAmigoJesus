@@ -120,7 +120,7 @@ function renderObjeto(content, chave, configFase, classeExtra, id) {
 function ocultarCamadasLegadas(content, fase) {
     if (!usarImagensGeradas) return;
 
-    var preservar = '.interactive-element, .draggable, .drop-alvo, .sprite-decoracao, .quiz-container, .escolha-container, .completar-container';
+    var preservar = '.interactive-element, .draggable, .drop-alvo, .ator, .sprite-decoracao, .quiz-container, .escolha-container, .completar-container';
     Array.prototype.forEach.call(content.children, function(el) {
         if (!el.matches(preservar) && !el.querySelector('.interactive-element, .draggable, button, input')) {
             el.classList.add('cenario-legado-oculto');
@@ -131,7 +131,7 @@ function ocultarCamadasLegadas(content, fase) {
     for (var chave in mapa) {
         if (!mapa.hasOwnProperty(chave)) continue;
         var el = document.getElementById(chave) || content.querySelector('.' + chave);
-        if (el && !el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo')) {
+        if (el && !el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo') && !el.classList.contains('ator')) {
             el.classList.add('cenario-legado-oculto');
         }
     }
@@ -176,7 +176,7 @@ function aplicarImagens(content, fase) {
         var config = mapa[chave];
         if (!config || !config.src) continue;
         var el = document.getElementById(chave) || content.querySelector('.' + chave);
-        if (!el || (!el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo'))) {
+        if (!el || (!el.classList.contains('interactive-element') && !el.classList.contains('draggable') && !el.classList.contains('drop-alvo') && !el.classList.contains('ator'))) {
             desenharDecoracao(content, chave, config, esc);
             continue;
         }
