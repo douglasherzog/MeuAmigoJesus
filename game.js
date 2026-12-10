@@ -746,7 +746,7 @@ function mostrarTelaFinal() {
     var msg = 'Parabéns, ' + nome + '! Você acompanhou toda a jornada de Jesus! '
         + 'Ele nasceu, cresceu, ensinou, amou, curou, morreu por nós e ressuscitou! '
         + 'Subiu ao céu e enviou o Espírito Santo, o Consolador, em Pentecostes! '
-        + 'O Espírito de Jesus vive no seu coração, ' + nome + '! Jesus é seu ' + amigo + ' para sempre! ✨🌅💜';
+        + 'O Espírito de Jesus vive no seu coração, ' + nome + '! Jesus é seu amigo para sempre! ✨🌅💜';
     falar(msg);
     document.getElementById('speech-bubble').textContent = msg;
 
