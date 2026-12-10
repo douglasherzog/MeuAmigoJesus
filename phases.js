@@ -294,7 +294,7 @@ const FASES = [
         fala: 'A Palavra de Deus é como uma semente. Quando a gente escuta e obedece, ela cresce no coração!',
         instrucao: 'Leve as sementes para a terra boa!',
         cenario: 'semeador', interacao: 'arrastar',
-        dados: { alvos: ['semente1', 'semente2', 'semente3'], destino: 'boa-terra' },
+        dados: { alvos: ['semente1', 'semente2', 'semente3'], destino: 'boa-terra', virar: { semente1: 'broto', semente2: 'broto', semente3: 'broto' } },
         medalha: 'semeador',
         versiculo: 'Mateus 13:23 - "A semente em boa terra são os que ouvem e compreendem."',
         licao: 'Eu escuto a Palavra de Deus, e ela cresce em mim!',
@@ -305,7 +305,7 @@ const FASES = [
             'semente1': {src:'assets/personagens/semente1.svg',width:"70px",height:"70px",top:"8%",left:"8%",titulo:"Semente 1"},
             'semente2': {src:'assets/personagens/semente2.svg',width:"70px",height:"70px",top:"8%",left:"36%",titulo:"Semente 2"},
             'semente3': {src:'assets/personagens/semente3.svg',width:"70px",height:"70px",top:"8%",left:"64%",titulo:"Semente 3"},
-            'boa-terra': {src:'assets/personagens/boa-terra.svg',width:"100px",height:"100px",bottom:"4%",left:"38%",titulo:"Boa terra"},
+            'boa-terra': {src:'assets/personagens/boa-terra.svg',width:"120px",height:"120px",bottom:"4%",left:"36%",titulo:"Boa terra"},
             'farmer': {src:'assets/personagens/farmer.svg',width:"130px",height:"130px",bottom:"4%",right:"4%",titulo:"Semeador"}
         } }
     },
@@ -313,9 +313,9 @@ const FASES = [
         id: 'zaqueu', numero: 16, emoji: '🌳', titulo: 'ZAQUEU NA ÁRVORE',
         historia: 'Zaqueu era baixinho. Ele subiu numa árvore para ver Jesus. Jesus disse: "Zaqueu, hoje eu vou na sua casa!"',
         fala: 'Zaqueu tinha feito coisas erradas. Mas eu fui na casa dele, e ele mudou! Eu sempre dou uma nova chance.',
-        instrucao: 'Toque na árvore!',
-        cenario: 'zaqueu', interacao: 'clicar',
-        dados: { alvo: 'tree', emoji: '🌳' },
+        instrucao: 'Toque no Zaqueu para ele descer da árvore!',
+        cenario: 'zaqueu', interacao: 'repetir',
+        dados: { alvo: 'zaqueu', vezes: 3, aproximarDe: 'jesus-looks-up' },
         medalha: 'amigo',
         versiculo: 'Lucas 19:5 - "Zaqueu, desce depressa. Hoje vou ficar na sua casa!"',
         licao: 'Jesus sempre me dá uma nova chance!',
@@ -323,18 +323,17 @@ const FASES = [
         som: 'Jesus vem na minha casa!',
         revisao: [{"pergunta": "Onde Zaqueu subiu?", "opcoes": [{"img": "tree", "texto": "Na árvore"}, {"img": "boat", "texto": "No barco"}, {"img": "jumento", "texto": "No jumentinho"}]}, {"pergunta": "Jesus foi na casa de quem?", "opcoes": [{"img": "zaqueu", "texto": "Do Zaqueu"}, {"img": "simeao-old", "texto": "Do Simeão"}, {"img": "farmer", "texto": "Do semeador"}]}],
         imagens: { fundo: 'assets/backgrounds/zaqueu-bg.webp', fundoHistoria: null, mapa: {
-            'tree': {src:'assets/personagens/tree.svg',width:"160px",height:"220px",bottom:"10%",left:"50%",titulo:"Árvore de Zaqueu"},
-            'zaqueu': {src:'assets/personagens/zaqueu.svg',width:"100px",height:"100px",top:"6%",left:"50%",titulo:"Zaqueu"},
-            'jesus-looks-up': {src:'assets/personagens/jesus-looks-up.svg',width:"120px",height:"120px",bottom:"10%",left:"25%",titulo:"Jesus"}
+            'jesus-looks-up': {src:'assets/personagens/jesus-looks-up.svg',width:"140px",height:"140px",bottom:"2%",left:"8%",titulo:"Jesus"},
+            'zaqueu': {src:'assets/personagens/zaqueu.svg',width:"100px",height:"100px",top:"6%",right:"24%",titulo:"Zaqueu"}
         } }
     },
     {
         id: 'bomsamaritano', numero: 17, emoji: '❤️', titulo: 'O BOM SAMARITANO',
         historia: 'Jesus contou uma história. Um homem se machucou na estrada. Um homem bom parou e cuidou dele.',
         fala: 'Muita gente passou e não ajudou. Mas o samaritano parou e cuidou do homem. Faça como ele: ajude quem precisa!',
-        instrucao: 'Toque nas cenas, na ordem da história!',
-        cenario: 'bomsamaritano', interacao: 'sequencia',
-        dados: { sequencia: ['cena-ferido', 'cena-sacerdote', 'cena-samaritano', 'cena-cuidado'] },
+        instrucao: 'Toque na água, no curativo e no jumentinho para ajudar o homem!',
+        cenario: 'bomsamaritano', interacao: 'clicar-multi',
+        dados: { alvos: ['agua-odre', 'curativo', 'jumento'], juntarEm: 'cena-ferido', virarNoFim: { 'cena-ferido': 'ferido-curado' } },
         medalha: 'samaritano',
         versiculo: 'Lucas 10:37 - "Vai e faz o mesmo."',
         licao: 'Eu posso ajudar quem precisa!',
@@ -342,10 +341,11 @@ const FASES = [
         som: 'Eu vou ajudar!',
         revisao: [{"pergunta": "Quem parou para ajudar?", "opcoes": [{"img": "cena-samaritano", "texto": "O samaritano"}, {"img": "cena-sacerdote", "texto": "O sacerdote"}, {"img": "pastor2", "texto": "Ninguém"}]}, {"pergunta": "O que eu posso fazer?", "opcoes": [{"img": "cena-cuidado", "texto": "Ajudar quem precisa"}, {"img": "cena-sacerdote", "texto": "Passar longe"}, {"img": "cena-ferido", "texto": "Dormir"}]}],
         imagens: { fundo: 'assets/backgrounds/bomsamaritano-bg.webp', fundoHistoria: null, mapa: {
-            'cena-ferido': {src:'assets/personagens/cena-ferido.svg',width:"100px",height:"100px",bottom:"15%",left:"10%",titulo:"Homem ferido"},
-            'cena-sacerdote': {src:'assets/personagens/cena-sacerdote.svg',width:"100px",height:"100px",bottom:"15%",left:"35%",titulo:"Sacerdote"},
-            'cena-samaritano': {src:'assets/personagens/cena-samaritano.svg',width:"100px",height:"100px",bottom:"15%",left:"60%",titulo:"Samaritano"},
-            'cena-cuidado': {src:'assets/personagens/cena-cuidado.svg',width:"100px",height:"100px",bottom:"15%",right:"10%",titulo:"Cuidado"}
+            'cena-ferido': {src:'assets/personagens/cena-ferido.svg',width:"120px",height:"120px",bottom:"2%",left:"6%",titulo:"Homem machucado"},
+            'cena-samaritano': {src:'assets/personagens/cena-samaritano.svg',width:"130px",height:"130px",bottom:"2%",left:"30%",titulo:"Bom samaritano"},
+            'agua-odre': {src:'assets/personagens/agua-odre.svg',width:"80px",height:"80px",top:"10%",left:"52%",titulo:"Água"},
+            'curativo': {src:'assets/personagens/curativo.svg',width:"80px",height:"80px",top:"8%",right:"6%",titulo:"Curativo"},
+            'jumento': {src:'assets/personagens/jumento.svg',width:"110px",height:"110px",bottom:"2%",right:"4%",titulo:"Jumentinho"}
         } }
     },
     {
@@ -354,7 +354,7 @@ const FASES = [
         fala: 'O povo me recebeu com muita alegria! Eles cantavam: "Hosana! Bendito o que vem em nome do Senhor!"',
         instrucao: 'Toque nos ramos para dizer Hosana!',
         cenario: 'jerusalem', interacao: 'clicar-multi',
-        dados: { alvos: ['palm1', 'palm2', 'palm3', 'palm4'], total: 4 },
+        dados: { alvos: ['palm1', 'palm2', 'palm3', 'palm4'], seguidor: 'jesus-on-donkey', soX: true },
         medalha: 'hosana',
         versiculo: 'Mateus 21:9 - "Hosana ao Filho de Davi! Bendito o que vem em nome do Senhor!"',
         licao: 'Eu recebo Jesus com alegria!',
@@ -362,20 +362,21 @@ const FASES = [
         som: 'Hosana! Hosana!',
         revisao: [{"pergunta": "Em que bichinho Jesus entrou na cidade?", "opcoes": [{"img": "jesus-on-donkey", "texto": "No jumentinho"}, {"img": "boat", "texto": "No barco"}, {"img": "dove", "texto": "Na pomba"}]}, {"pergunta": "O que o povo balançava?", "opcoes": [{"img": "palm1", "texto": "Ramos"}, {"img": "fogo1", "texto": "Fogo"}, {"img": "jarra1", "texto": "Jarras"}]}],
         imagens: { fundo: 'assets/backgrounds/jerusalem-bg.webp', fundoHistoria: null, mapa: {
-            'palm1': {src:'assets/personagens/palm1.svg',width:"80px",height:"80px",top:"35%",left:"20%",titulo:"Ramo 1"},
-            'palm2': {src:'assets/personagens/palm2.svg',width:"80px",height:"80px",top:"40%",left:"35%",titulo:"Ramo 2"},
-            'palm3': {src:'assets/personagens/palm3.svg',width:"80px",height:"80px",top:"38%",right:"35%",titulo:"Ramo 3"},
-            'palm4': {src:'assets/personagens/palm4.svg',width:"80px",height:"80px",top:"35%",right:"20%",titulo:"Ramo 4"},
-            'jesus-on-donkey': {src:'assets/personagens/jesus-on-donkey.svg',width:"150px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus no jumento"}
+            'jesus-on-donkey': {src:'assets/personagens/jesus-on-donkey.svg',width:"150px",height:"150px",bottom:"2%",left:"1%",titulo:"Jesus no jumentinho"},
+            'palm1': {src:'assets/personagens/palm1.svg',width:"80px",height:"80px",top:"8%",left:"22%",titulo:"Ramo"},
+            'palm2': {src:'assets/personagens/palm2.svg',width:"80px",height:"80px",top:"20%",left:"42%",titulo:"Ramo"},
+            'palm3': {src:'assets/personagens/palm3.svg',width:"80px",height:"80px",top:"8%",left:"62%",titulo:"Ramo"},
+            'palm4': {src:'assets/personagens/palm4.svg',width:"80px",height:"80px",top:"20%",right:"4%",titulo:"Ramo"},
+            'multidao': {src:'assets/personagens/multidao.svg',width:"140px",height:"140px",bottom:"2%",right:"2%",titulo:"Povo"}
         } }
     },
     {
         id: 'ceia', numero: 19, emoji: '🍞', titulo: 'A ÚLTIMA CEIA',
         historia: 'Jesus jantou com os seus amigos. Ele repartiu o pão e o cálice. E disse: "Façam isso para lembrar de mim."',
         fala: 'Eu reparti o pão com os meus amigos. Quero que você sempre lembre que eu te amo!',
-        instrucao: 'Toque no pão e no cálice!',
-        cenario: 'ceia', interacao: 'clicar-multi',
-        dados: { alvos: ['last-bread', 'last-wine'], total: 2 },
+        instrucao: 'Toque no pão para Jesus repartir com os amigos!',
+        cenario: 'ceia', interacao: 'repetir',
+        dados: { alvo: 'last-bread', vezes: 4, efeito: 'voar', voarImg: 'last-bread', voarPara: ['amigo-a', 'amigo-b', 'amigo-c', 'amigo-d'] },
         medalha: 'ceia',
         versiculo: 'Lucas 22:19 - "Façam isto em memória de mim."',
         licao: 'Eu sempre lembro do amor de Jesus!',
@@ -383,18 +384,22 @@ const FASES = [
         som: 'Eu lembro de você, Jesus!',
         revisao: [{"pergunta": "O que Jesus repartiu com os amigos?", "opcoes": [{"img": "last-bread", "texto": "O pão"}, {"img": "fruto6", "texto": "A banana"}, {"img": "stone", "texto": "A pedra"}]}, {"pergunta": "Por que Jesus repartiu o pão?", "opcoes": [{"img": "love-heart", "texto": "Para lembrar dele"}, {"img": "food-temptation", "texto": "Para guardar"}, {"img": "basket", "texto": "Para vender"}]}],
         imagens: { fundo: 'assets/backgrounds/ceia-bg.webp', fundoHistoria: null, mapa: {
-            'last-bread': {src:'assets/personagens/last-bread.svg',width:"90px",height:"90px",bottom:"25%",left:"30%",titulo:"Pão"},
-            'last-wine': {src:'assets/personagens/last-wine.svg',width:"90px",height:"90px",bottom:"25%",right:"30%",titulo:"Vinho"},
-            'jesus-at-table': {src:'assets/personagens/jesus-at-table.svg',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus"}
+            'jesus-at-table': {src:'assets/personagens/jesus-at-table.svg',width:"140px",height:"140px",bottom:"4%",left:"40%",titulo:"Jesus"},
+            'last-bread': {src:'assets/personagens/last-bread.svg',width:"90px",height:"90px",bottom:"30%",left:"24%",titulo:"Pão"},
+            'last-wine': {src:'assets/personagens/last-wine.svg',width:"70px",height:"70px",bottom:"6%",left:"30%",titulo:"Cálice"},
+            'amigo-a': {src:'assets/personagens/p1.svg',width:"100px",height:"100px",bottom:"2%",left:"2%",titulo:"Amigo"},
+            'amigo-b': {src:'assets/personagens/p2.svg',width:"100px",height:"100px",bottom:"2%",left:"16%",titulo:"Amigo"},
+            'amigo-c': {src:'assets/personagens/p3.svg',width:"100px",height:"100px",bottom:"2%",right:"16%",titulo:"Amigo"},
+            'amigo-d': {src:'assets/personagens/p4.svg',width:"100px",height:"100px",bottom:"2%",right:"2%",titulo:"Amigo"}
         } }
     },
     {
         id: 'getsemani', numero: 20, emoji: '🌙', titulo: 'JESUS NO GETSÊMANI',
         historia: 'Num jardim, Jesus orou ao Pai. Ele estava triste, mas confiou em Deus.',
         fala: 'Eu estava triste, e conversei com o meu Pai. Ele me deu força. Quando você estiver triste, pode orar também!',
-        instrucao: 'Toque nas gotinhas para orar com Jesus!',
-        cenario: 'getsemani', interacao: 'orar',
-        dados: { alvos: ['gota1', 'gota2', 'gota3', 'gota4', 'gota5'], total: 5 },
+        instrucao: 'Toque nas estrelinhas para orar com Jesus!',
+        cenario: 'getsemani', interacao: 'clicar-multi',
+        dados: { alvos: ['luz1', 'luz2', 'luz3', 'luz4'], virar: { luz1: 'love-heart', luz2: 'love-heart', luz3: 'love-heart', luz4: 'love-heart' } },
         medalha: 'oracao',
         versiculo: 'Lucas 22:42 - "Não seja como eu quero, mas como Tu queres."',
         licao: 'Quando estou triste, eu posso orar!',
@@ -402,21 +407,20 @@ const FASES = [
         som: 'Eu confio no Pai!',
         revisao: [{"pergunta": "O que Jesus fez no jardim?", "opcoes": [{"img": "jesus-praying", "texto": "Orou ao Pai"}, {"img": "cena-ferido", "texto": "Dormiu"}, {"img": "p1", "texto": "Pescou"}]}, {"pergunta": "Quando estou triste, eu posso…", "opcoes": [{"img": "child-prays", "texto": "Orar"}, {"img": "disciples-scared", "texto": "Fugir"}, {"img": "cena-sacerdote", "texto": "Brigar"}]}],
         imagens: { fundo: 'assets/backgrounds/getsemani-bg.webp', fundoHistoria: null, mapa: {
-            'gota1': {src:'assets/personagens/gota1.svg',width:"60px",height:"60px",top:"8%",left:"6%",titulo:"Oração 1"},
-            'gota2': {src:'assets/personagens/gota2.svg',width:"60px",height:"60px",top:"54%",left:"18%",titulo:"Oração 2"},
-            'gota3': {src:'assets/personagens/gota3.svg',width:"60px",height:"60px",top:"8%",left:"42%",titulo:"Oração 3"},
-            'gota4': {src:'assets/personagens/gota4.svg',width:"60px",height:"60px",top:"54%",right:"18%",titulo:"Oração 4"},
-            'gota5': {src:'assets/personagens/gota5.svg',width:"60px",height:"60px",top:"8%",right:"6%",titulo:"Oração 5"},
-            'jesus-praying': {src:'assets/personagens/jesus-praying.svg',width:"130px",height:"130px",bottom:"15%",left:"50%",titulo:"Jesus orando"}
+            'jesus-praying': {src:'assets/personagens/jesus-praying.svg',width:"140px",height:"140px",bottom:"2%",left:"40%",titulo:"Jesus orando"},
+            'luz1': {src:'assets/personagens/brilho1.svg',width:"70px",height:"70px",top:"8%",left:"8%",titulo:"Estrelinha"},
+            'luz2': {src:'assets/personagens/brilho2.svg',width:"70px",height:"70px",top:"40%",left:"20%",titulo:"Estrelinha"},
+            'luz3': {src:'assets/personagens/brilho3.svg',width:"70px",height:"70px",top:"8%",right:"18%",titulo:"Estrelinha"},
+            'luz4': {src:'assets/personagens/brilho1.svg',width:"70px",height:"70px",top:"40%",right:"6%",titulo:"Estrelinha"}
         } }
     },
     {
         id: 'cruz', numero: 21, emoji: '✝️', titulo: 'O AMOR MAIOR',
         historia: 'Jesus deu a vida na cruz, por amor a nós. Ele perdoou todo mundo. Esse é o maior amor de todos!',
         fala: 'Eu dei a minha vida porque amo você. E eu perdoei todo mundo. O meu amor é maior que tudo!',
-        instrucao: 'Toque no coração!',
-        cenario: 'cruz', interacao: 'clicar',
-        dados: { alvo: 'love-heart', emoji: '💜' },
+        instrucao: 'Toque nos corações para sentir o amor de Jesus!',
+        cenario: 'cruz', interacao: 'clicar-multi',
+        dados: { alvos: ['amor1', 'amor2', 'amor3'], juntarEm: 'cross-gentle', juntarCentro: true, virarNoFim: { 'cross-gentle': 'cruz-luz' } },
         medalha: 'amor_maior',
         versiculo: 'João 15:13 - "Ninguém tem maior amor do que dar a vida pelos amigos."',
         licao: 'Jesus me ama muito, muito!',
@@ -424,9 +428,11 @@ const FASES = [
         som: 'Jesus me ama!',
         revisao: [{"pergunta": "Por que Jesus deu a vida?", "opcoes": [{"img": "love-heart", "texto": "Por amor"}, {"img": "stone", "texto": "Por raiva"}, {"img": "basket", "texto": "Por dinheiro"}]}, {"pergunta": "Quem Jesus perdoou?", "opcoes": [{"img": "c1", "texto": "Todo mundo"}, {"img": "cena-sacerdote", "texto": "Ninguém"}, {"img": "zaqueu", "texto": "Só um"}]}],
         imagens: { fundo: 'assets/backgrounds/cruz-bg.webp', fundoHistoria: null, mapa: {
-            'love-heart': {src:'assets/personagens/love-heart.svg',width:"120px",height:"120px",top:"45%",left:"50%",titulo:"Coração do amor"},
-            'cross-gentle': {src:'assets/personagens/cross-gentle.svg',width:"110px",height:"180px",top:"25%",left:"50%",titulo:"Cruz"},
-            'child-prays': {src:'assets/personagens/child-prays.svg',width:"100px",height:"100px",bottom:"12%",right:"15%",titulo:"Criança orando"}
+            'cross-gentle': {src:'assets/personagens/cross-gentle.svg',width:"170px",height:"170px",bottom:"2%",left:"38%",titulo:"Cruz"},
+            'child-prays': {src:'assets/personagens/child-prays.svg',width:"100px",height:"100px",bottom:"2%",left:"6%",titulo:"Criança orando"},
+            'amor1': {src:'assets/personagens/love-heart.svg',width:"70px",height:"70px",top:"10%",left:"14%",titulo:"Coração"},
+            'amor2': {src:'assets/personagens/love-heart.svg',width:"70px",height:"70px",top:"10%",right:"14%",titulo:"Coração"},
+            'amor3': {src:'assets/personagens/love-heart.svg',width:"70px",height:"70px",bottom:"10%",right:"6%",titulo:"Coração"}
         } }
     },
     {
