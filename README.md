@@ -94,4 +94,4 @@ Acesse `http://localhost:8080`
   O robô roda sozinho em qualquer ramo que não seja o `main` quando os textos mudam. Frase sem gravação usa a voz do aparelho.
 - **Personagens:** `node scripts/gerar-personagens.js` gera os desenhos de `assets/personagens`.
 - **Sem internet:** `sw.js` guarda o jogo no aparelho na primeira visita. Ao mudar arquivos, aumente `VERSAO` no `sw.js`.
-- **Publicação:** `.github/workflows/pages.yml` publica no GitHub Pages a cada atualização do `main`.
+- **Publicação:** o GitHub Pages publica sozinho o ramo `main` (configuração do repositório: implantar a partir do ramo `main`, pasta raiz).

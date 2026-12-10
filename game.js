@@ -308,68 +308,62 @@ function iniciarRevisaoFase(fase) {
 }
 
 function mostrarQuizRevisao(fase) {
+    document.body.classList.add('quiz-revisao');
     var container = document.getElementById('phase-buttons');
     container.innerHTML = '';
-
     var perguntas = gerarPerguntasRevisao(fase);
     var perguntaIdx = 0;
     var acertos = 0;
 
+    function voltarParaRevisao() {
+        var btnBack = document.createElement('button');
+        btnBack.className = 'big-btn restart-btn';
+        btnBack.innerHTML = '<span class="btn-emoji">📚</span><span class="btn-text">VOLTAR</span>';
+        btnBack.addEventListener('click', function() {
+            if (falando) calarTudo();
+            document.body.classList.remove('quiz-revisao');
+            document.getElementById('game-screen').style.display = 'none';
+            mostrarTelaRevisao();
+        });
+        container.appendChild(btnBack);
+    }
+
     function mostrarPergunta() {
         if (perguntaIdx >= perguntas.length) {
-            container.innerHTML = ''
-                + '<div class="quiz-result">'
-                +   '<div class="quiz-result-score">' + acertos + ' de ' + perguntas.length + ' corretas!</div>'
-                +   '<div class="quiz-result-msg">' + (acertos === perguntas.length ? '🌟 Perfeito! Você lembrou de tudo!' : '👍 Muito bem! Continue praticando!') + '</div>'
-                + '</div>';
-            if (acertos === perguntas.length) {
-                soltarConfete(30);
-                guideCelebrar((estado.nome || '') + ', você acertou tudo! Que maravilha!');
-            }
-            falar(acertos + ' de ' + perguntas.length + ' corretas!');
-            var btnBack = document.createElement('button');
-            btnBack.className = 'big-btn restart-btn';
-            btnBack.innerHTML = '<span class="btn-emoji">📚</span><span class="btn-text">VOLTAR</span>';
-            btnBack.addEventListener('click', function() {
-                document.getElementById('game-screen').style.display = 'none';
-                mostrarTelaRevisao();
-            });
-            container.appendChild(btnBack);
+            var tudo = acertos === perguntas.length;
+            container.innerHTML = '<div class="quiz-result"><div class="quiz-result-score">'
+                + (tudo ? '🌟 Você acertou tudo!' : '👍 Muito bem!') + '</div></div>';
+            if (tudo) { soltarConfete(30); falar('Você acertou tudo! Parabéns!'); }
+            else falar('Muito bem! Você está aprendendo muito!');
+            voltarParaRevisao();
             return;
         }
-
         var p = perguntas[perguntaIdx];
-        container.innerHTML = ''
-            + '<div class="quiz-review-box">'
-            +   '<div class="quiz-review-question">' + (perguntaIdx + 1) + '. ' + p.pergunta + '</div>'
-            +   '<div class="quiz-review-options" id="quiz-review-options"></div>'
-            + '</div>';
-
-        var optsContainer = document.getElementById('quiz-review-options');
-        p.opcoes.forEach(function(opt, i) {
+        container.innerHTML = '<div class="quiz-review-box quiz-figuras">'
+            + '<div class="quiz-review-question">' + p.pergunta
+            + ' <button type="button" class="btn-ouvir-pergunta" aria-label="Ouvir de novo">🔊</button></div>'
+            + '<div class="quiz-review-options" id="quiz-review-options"></div></div>';
+        container.querySelector('.btn-ouvir-pergunta').addEventListener('click', function() { falar(p.pergunta); });
+        var opts = document.getElementById('quiz-review-options');
+        var respondeu = false;
+        p.opcoes.forEach(function(o) {
             var btn = document.createElement('button');
-            btn.className = 'quiz-option-btn';
-            btn.textContent = opt;
+            btn.type = 'button';
+            btn.className = 'quiz-figura';
+            btn.innerHTML = '<img src="assets/personagens/' + o.img + '.svg" alt="" draggable="false"><span>' + o.texto + '</span>';
             btn.addEventListener('click', function() {
-                var allBtns = optsContainer.querySelectorAll('.quiz-option-btn');
-                allBtns.forEach(function(b) { b.disabled = true; });
-                if (i === p.correta) {
-                    btn.classList.add('correct');
-                    acertos++;
-                    falar('Correto!');
-                } else {
-                    btn.classList.add('wrong');
-                    allBtns[p.correta].classList.add('correct');
-                    falar('A resposta certa é: ' + p.opcoes[p.correta]);
-                }
-                setTimeout(function() {
-                    perguntaIdx++;
-                    mostrarPergunta();
-                }, 1800);
+                if (respondeu) return;
+                respondeu = true;
+                if (falando) calarTudo();
+                var certo = opts.querySelectorAll('.quiz-figura')[p.opcoes.indexOf(p.opcoes.filter(function(x) { return x.certa; })[0])];
+                if (o.certa) { btn.classList.add('correct'); acertos++; soltarConfete(10); }
+                else { btn.classList.add('wrong'); certo.classList.add('correct'); }
+                var depois = function() { perguntaIdx++; mostrarPergunta(); };
+                if (o.certa) falar('Muito bem!', depois);
+                else falar('Quase! A certa é: ' + p.opcoes.filter(function(x) { return x.certa; })[0].texto, depois);
             });
-            optsContainer.appendChild(btn);
+            opts.appendChild(btn);
         });
-
         falar(p.pergunta);
     }
 
@@ -377,29 +371,12 @@ function mostrarQuizRevisao(fase) {
 }
 
 function gerarPerguntasRevisao(fase) {
-    var todas = [
-        {
-            pergunta: 'O que aprendemos na fase "' + fase.titulo + '"?',
-            opcoes: [fase.licao, 'Jesus não nos ama', 'Não precisamos orar', 'Deus não nos ouve'],
-            correta: 0
-        },
-        {
-            pergunta: 'Qual é o versículo da fase "' + fase.titulo + '"?',
-            opcoes: [fase.versiculo, 'João 3:16 - "Porque Deus amou o mundo"', 'Gênesis 1:1 - "No princípio criou Deus"', 'Salmos 23:1 - "O Senhor é meu pastor"'],
-            correta: 0
-        },
-        {
-            pergunta: 'Qual é a oração que aprendemos?',
-            opcoes: ['Pai nosso que estais nos céus', fase.oracao, 'Ave Maria cheia de graça', 'Glória ao Pai, ao Filho e ao Espírito Santo'],
-            correta: 1
-        },
-        {
-            pergunta: 'Qual emoji representa a fase "' + fase.titulo + '"?',
-            opcoes: [fase.emoji, '🦁', '🚀', '🎮'],
-            correta: 0
-        }
-    ];
-    return todas;
+    // perguntas de figuras (phases.js -> revisao); a resposta certa é sempre a primeira e as opções são embaralhadas
+    return (fase.revisao || []).map(function(q) {
+        var ops = q.opcoes.map(function(o, i) { return { img: o.img, texto: o.texto, certa: i === 0 }; });
+        for (var i = ops.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ops[i]; ops[i] = ops[j]; ops[j] = t; }
+        return { pergunta: q.pergunta, opcoes: ops };
+    });
 }
 
 // ============================================
@@ -428,6 +405,7 @@ function iniciarJogo(reiniciar) {
 // ATUALIZAR TELA
 // ============================================
 function atualizarTela() {
+    document.body.classList.remove('quiz-revisao');
     document.body.classList.remove('etapa-licao');
     if (typeof cancelarFalas === 'function') cancelarFalas();
     var fase = FASES[estado.faseIndex];

@@ -14,6 +14,7 @@ const FASES = [
         licao: 'Maria confiou em Deus. Eu também posso confiar!',
         oracao: 'Querido Deus, eu confio em você. Amém.',
         som: 'Alegria no céu!',
+        revisao: [{"pergunta": "Quem visitou Maria?", "opcoes": [{"img": "anjo-gabriel", "texto": "O anjo"}, {"img": "pastor2", "texto": "Um pastor"}, {"img": "jumento", "texto": "Um jumentinho"}]}, {"pergunta": "O que Maria fez?", "opcoes": [{"img": "mary-kneeling", "texto": "Confiou em Deus"}, {"img": "cena-ferido", "texto": "Dormiu"}, {"img": "blind-man", "texto": "Foi embora"}]}],
         imagens: { fundo: 'assets/backgrounds/anunciacao-bg.webp', fundoHistoria: null, mapa: {
             'mary-kneeling': {src:'assets/personagens/mary-kneeling.svg',width:"120px",height:"120px",bottom:"10%",left:"15%",titulo:"Maria"},
             'anjo-gabriel': {src:'assets/personagens/anjo-gabriel.svg',width:"130px",height:"130px",top:"20%",right:"20%",titulo:"Anjo Gabriel"},
@@ -32,6 +33,7 @@ const FASES = [
         licao: 'Jesus nasceu bem simples. O amor é o maior tesouro!',
         oracao: 'Obrigado, Jesus, por nascer por mim. Amém.',
         som: 'Brilha, brilha, estrelinha!',
+        revisao: [{"pergunta": "Onde Jesus dormiu?", "opcoes": [{"img": "baby-jesus", "texto": "Na manjedoura"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "O que brilhou no céu?", "opcoes": [{"img": "star-bethlehem", "texto": "Uma estrela"}, {"img": "fogo1", "texto": "Um fogo"}, {"img": "dove", "texto": "Uma pomba"}]}],
         imagens: { fundo: 'assets/backgrounds/nascimento-bg.webp', fundoHistoria: null, mapa: {
             'star-bethlehem': {src:'assets/personagens/star-bethlehem.svg',width:"100px",height:"100px",top:"15%",right:"20%",titulo:"Estrela de Belém"},
             'angel': {src:'assets/personagens/angel.svg',width:"120px",height:"120px",top:"18%",left:"15%",titulo:"Anjo"},
@@ -51,6 +53,7 @@ const FASES = [
         licao: 'Deus ama todo mundo!',
         oracao: 'Papai do Céu, me dá um coração simples. Amém.',
         som: 'Glória a Deus!',
+        revisao: [{"pergunta": "Quem foi visitar o bebê Jesus?", "opcoes": [{"img": "pastor1", "texto": "Os pastores"}, {"img": "cena-sacerdote", "texto": "Um sacerdote"}, {"img": "p2", "texto": "Um pescador"}]}, {"pergunta": "Quem cantou para os pastores?", "opcoes": [{"img": "angel", "texto": "Os anjos"}, {"img": "disciples-scared", "texto": "Os pescadores"}, {"img": "teachers", "texto": "Os mestres"}]}],
         imagens: { fundo: 'assets/backgrounds/pastores-bg.webp', fundoHistoria: null, mapa: {
             'pastor1': {src:'assets/personagens/pastor1.svg',width:"100px",height:"100px",top:"35%",left:"15%",titulo:"Pastor 1"},
             'pastor2': {src:'assets/personagens/pastor2.svg',width:"100px",height:"100px",top:"40%",right:"20%",titulo:"Pastor 2"},
@@ -69,6 +72,7 @@ const FASES = [
         licao: 'O melhor presente para Jesus é o meu coração!',
         oracao: 'Jesus, eu dou o meu coração para você. Amém.',
         som: 'Vamos seguir a estrela!',
+        revisao: [{"pergunta": "O que os reis magos seguiram?", "opcoes": [{"img": "big-star", "texto": "Uma estrela"}, {"img": "dove", "texto": "Uma pomba"}, {"img": "boat", "texto": "Um barco"}]}, {"pergunta": "Qual é o melhor presente para Jesus?", "opcoes": [{"img": "love-heart", "texto": "O meu coração"}, {"img": "stone", "texto": "Uma pedra"}, {"img": "mud", "texto": "Barro"}]}],
         imagens: { fundo: 'assets/backgrounds/reismagos-bg.webp', fundoHistoria: null, mapa: {
             'estrela1': {src:'assets/personagens/estrela1.svg',width:"70px",height:"70px",top:"20%",left:"15%",titulo:"Estrela 1"},
             'estrela2': {src:'assets/personagens/estrela2.svg',width:"70px",height:"70px",top:"30%",left:"35%",titulo:"Estrela 2"},
@@ -93,6 +97,7 @@ const FASES = [
         licao: 'Vale a pena esperar em Deus!',
         oracao: 'Deus, me ensina a esperar com paciência. Amém.',
         som: 'Eu vi o Salvador!',
+        revisao: [{"pergunta": "Quem pegou o bebê Jesus no colo?", "opcoes": [{"img": "simeao-old", "texto": "Simeão"}, {"img": "zaqueu", "texto": "Zaqueu"}, {"img": "farmer", "texto": "O semeador"}]}, {"pergunta": "Como Simeão ficou?", "opcoes": [{"img": "c1", "texto": "Muito feliz"}, {"img": "cena-ferido", "texto": "Com sono"}, {"img": "disciples-scared", "texto": "Com medo"}]}],
         imagens: { fundo: 'assets/backgrounds/templosimeao-bg.webp', fundoHistoria: null, mapa: {
             'simeao-old': {src:'assets/personagens/simeao-old.svg',width:"130px",height:"130px",bottom:"15%",right:"20%",titulo:"Simeão"},
             'baby-in-arms': {src:'assets/personagens/baby-in-arms.svg',width:"90px",height:"90px",bottom:"18%",left:"50%",titulo:"Jesus no colo"},
@@ -115,6 +120,7 @@ const FASES = [
         licao: 'Aprender sobre Deus é muito bom!',
         oracao: 'Jesus, eu quero aprender sobre você. Amém.',
         som: 'Eu amo aprender!',
+        revisao: [{"pergunta": "Com quem Jesus conversou no templo?", "opcoes": [{"img": "teachers", "texto": "Com os mestres"}, {"img": "pastor1", "texto": "Com os pastores"}, {"img": "p1", "texto": "Com os pescadores"}]}, {"pergunta": "O que Jesus gostava de aprender?", "opcoes": [{"img": "scroll", "texto": "Sobre Deus"}, {"img": "boat", "texto": "A pescar"}, {"img": "basket", "texto": "A cozinhar"}]}],
         imagens: { fundo: 'assets/backgrounds/templo12-bg.webp', fundoHistoria: null, mapa: {
             'jesus-boy': {src:'assets/personagens/jesus-boy.svg',width:"120px",height:"120px",bottom:"15%",left:"25%",titulo:"Jesus menino"},
             'teachers': {src:'assets/personagens/teachers.svg',width:"180px",height:"120px",bottom:"15%",right:"20%",titulo:"Mestres"},
@@ -133,6 +139,7 @@ const FASES = [
         licao: 'Deus ama Jesus. E Deus ama você também!',
         oracao: 'Papai do Céu, obrigado porque você me ama. Amém.',
         som: 'Este é o meu Filho amado!',
+        revisao: [{"pergunta": "Onde Jesus foi batizado?", "opcoes": [{"img": "jesus-river", "texto": "No rio"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}, {"pergunta": "Que bichinho desceu do céu?", "opcoes": [{"img": "dove", "texto": "A pomba"}, {"img": "fruto6", "texto": "Uma banana"}, {"img": "jumento", "texto": "O jumentinho"}]}],
         imagens: { fundo: 'assets/backgrounds/batismo-bg.webp', fundoHistoria: null, mapa: {
             'jesus-river': {src:'assets/personagens/jesus-river.svg',width:"140px",height:"140px",bottom:"18%",left:"50%",titulo:"Jesus no rio"},
             'dove': {src:'assets/personagens/dove.svg',width:"90px",height:"90px",top:"15%",left:"50%",titulo:"Pomba do Espírito Santo"},
@@ -154,6 +161,7 @@ const FASES = [
         licao: 'Eu escolho obedecer a Deus!',
         oracao: 'Deus, me ajuda a escolher o que é certo. Amém.',
         som: 'Eu escolho Deus!',
+        revisao: [{"pergunta": "O que Jesus escolheu?", "opcoes": [{"img": "bible", "texto": "A Palavra de Deus"}, {"img": "food-temptation", "texto": "O pão"}, {"img": "basket", "texto": "O cesto"}]}, {"pergunta": "Onde Jesus ficou com fome?", "opcoes": [{"img": "jesus-in-desert", "texto": "No deserto"}, {"img": "boat", "texto": "No barco"}, {"img": "wedding-table", "texto": "Na festa"}]}],
         imagens: { fundo: 'assets/backgrounds/deserto-bg.webp', fundoHistoria: null, mapa: {
             'jesus-in-desert': {src:'assets/personagens/jesus-in-desert.svg',width:"140px",height:"140px",bottom:"18%",left:"40%",titulo:"Jesus no deserto"},
             'food-temptation': {src:'assets/personagens/food-temptation.svg',width:"90px",height:"90px",bottom:"25%",right:"15%",titulo:"Comida"},
@@ -172,6 +180,7 @@ const FASES = [
         licao: 'Jesus me chama para ser amigo dele!',
         oracao: 'Jesus, eu quero seguir você. Amém.',
         som: 'Vamos seguir Jesus!',
+        revisao: [{"pergunta": "Quem Jesus chamou para seguir com ele?", "opcoes": [{"img": "p1", "texto": "Os pescadores"}, {"img": "cena-sacerdote", "texto": "Os sacerdotes"}, {"img": "pastor2", "texto": "Os pastores"}]}, {"pergunta": "Onde os pescadores trabalhavam?", "opcoes": [{"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}],
         imagens: { fundo: 'assets/backgrounds/discipulos-bg.webp', fundoHistoria: null, mapa: {
             'p1': {src:'assets/personagens/p1.svg',width:"100px",height:"100px",bottom:"6%",left:"4%",titulo:"Pescador 1"},
             'p2': {src:'assets/personagens/p2.svg',width:"100px",height:"100px",bottom:"42%",left:"26%",titulo:"Pescador 2"},
@@ -191,6 +200,7 @@ const FASES = [
         licao: 'Jesus cuida de tudo, até das coisas pequenas!',
         oracao: 'Jesus, obrigado porque você cuida de mim. Amém.',
         som: 'Jesus faz milagres!',
+        revisao: [{"pergunta": "O que tinha nas jarras?", "opcoes": [{"img": "jarra1", "texto": "Água"}, {"img": "basket", "texto": "Pão"}, {"img": "fruto1", "texto": "Maçã"}]}, {"pergunta": "A água virou o quê?", "opcoes": [{"img": "last-wine", "texto": "Vinho"}, {"img": "stone", "texto": "Pedra"}, {"img": "mud", "texto": "Barro"}]}],
         imagens: { fundo: 'assets/backgrounds/cana-bg.webp', fundoHistoria: null, mapa: {
             'jarra1': {src:'assets/personagens/jarra1.svg',width:"80px",height:"100px",top:"25%",left:"20%",titulo:"Jarra 1"},
             'jarra2': {src:'assets/personagens/jarra2.svg',width:"80px",height:"100px",top:"30%",left:"35%",titulo:"Jarra 2"},
@@ -214,6 +224,7 @@ const FASES = [
         licao: 'Quem ama a Deus e ama as pessoas é feliz!',
         oracao: 'Jesus, me dá um coração bondoso. Amém.',
         som: 'Eu sou feliz com Jesus!',
+        revisao: [{"pergunta": "Onde Jesus ensinou o povo?", "opcoes": [{"img": "jesus-on-mountain", "texto": "No monte"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "Quem é feliz?", "opcoes": [{"img": "c2", "texto": "Quem ama as pessoas"}, {"img": "disciples-scared", "texto": "Quem tem medo"}, {"img": "cena-sacerdote", "texto": "Quem não ajuda"}]}],
         imagens: { fundo: 'assets/backgrounds/bemaventurancas-bg.webp', fundoHistoria: null, mapa: {
             'jesus-on-mountain': {src:'assets/personagens/jesus-on-mountain.svg',width:"130px",height:"130px",top:"25%",left:"50%",titulo:"Jesus no monte"},
             'c1': {src:'assets/personagens/c1.svg',width:"80px",height:"80px",top:"45%",left:"38%",titulo:"Criança 1"},
@@ -233,6 +244,7 @@ const FASES = [
         licao: 'Jesus cuida de quem está doente!',
         oracao: 'Jesus, cuida de quem está doentinho. Amém.',
         som: 'Agora eu vejo!',
+        revisao: [{"pergunta": "O que o homem não conseguia fazer?", "opcoes": [{"img": "blind-man", "texto": "Enxergar"}, {"img": "cena-ferido", "texto": "Dormir"}, {"img": "p1", "texto": "Pescar"}]}, {"pergunta": "O que Jesus passou nos olhos dele?", "opcoes": [{"img": "mud", "texto": "Lama"}, {"img": "jarra1", "texto": "Água"}, {"img": "fruto5", "texto": "Morango"}]}],
         imagens: { fundo: 'assets/backgrounds/curaciego-bg.webp', fundoHistoria: null, mapa: {
             'blind-man': {src:'assets/personagens/blind-man.svg',width:"120px",height:"120px",bottom:"15%",left:"55%",titulo:"Cego"},
             'jesus-healer': {src:'assets/personagens/jesus-healer.svg',width:"130px",height:"130px",bottom:"15%",left:"20%",titulo:"Jesus"},
@@ -256,6 +268,7 @@ const FASES = [
         licao: 'Quando eu reparto, Deus multiplica!',
         oracao: 'Deus, me ensina a repartir. Amém.',
         som: 'Obrigado, Jesus!',
+        revisao: [{"pergunta": "O que Jesus repartiu?", "opcoes": [{"img": "food-items", "texto": "Pães e peixes"}, {"img": "fruto3", "texto": "Laranjas"}, {"img": "fruto2", "texto": "Uvas"}]}, {"pergunta": "Quantos pães o menino tinha?", "opcoes": [{"img": "basket", "texto": "Cinco"}, {"img": "last-bread", "texto": "Um"}, {"img": "food-items", "texto": "Cem"}]}],
         imagens: { fundo: 'assets/backgrounds/paes-bg.webp', fundoHistoria: null, mapa: {
             'basket': {src:'assets/personagens/basket.svg',width:"100px",height:"100px",bottom:"20%",left:"35%",titulo:"Cesta"},
             'food-items': {src:'assets/personagens/food-items.svg',width:"120px",height:"90px",bottom:"30%",left:"50%",titulo:"Pães e peixes"},
@@ -274,6 +287,7 @@ const FASES = [
         licao: 'Com Jesus, eu não preciso ter medo!',
         oracao: 'Jesus, quando eu tiver medo, fica comigo. Amém.',
         som: 'Coragem! Jesus está aqui!',
+        revisao: [{"pergunta": "Onde Jesus andou?", "opcoes": [{"img": "jesus-walking", "texto": "Sobre a água"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}, {"pergunta": "O que Jesus disse aos amigos?", "opcoes": [{"img": "jesus-healer", "texto": "Não tenham medo!"}, {"img": "disciples-scared", "texto": "Corram!"}, {"img": "cena-ferido", "texto": "Vão dormir!"}]}],
         imagens: { fundo: 'assets/backgrounds/aguas-bg.webp', fundoHistoria: null, mapa: {
             'jesus-walking': {src:'assets/personagens/jesus-walking.svg',width:"130px",height:"130px",top:"45%",left:"55%",titulo:"Jesus sobre a água"},
             'boat-storm': {src:'assets/personagens/boat-storm.svg',width:"180px",height:"120px",top:"40%",left:"20%",titulo:"Barco na tempestade"},
@@ -292,6 +306,7 @@ const FASES = [
         licao: 'Eu escuto a Palavra de Deus, e ela cresce em mim!',
         oracao: 'Jesus, faz a sua Palavra crescer no meu coração. Amém.',
         som: 'A semente cresceu!',
+        revisao: [{"pergunta": "O que o homem plantou?", "opcoes": [{"img": "semente1", "texto": "Sementes"}, {"img": "stone", "texto": "Pedras"}, {"img": "jarra2", "texto": "Jarras"}]}, {"pergunta": "Onde a semente cresceu?", "opcoes": [{"img": "boa-terra", "texto": "Na terra boa"}, {"img": "stone", "texto": "Na pedra"}, {"img": "boat", "texto": "No barco"}]}],
         imagens: { fundo: 'assets/backgrounds/semeador-bg.webp', fundoHistoria: null, mapa: {
             'semente1': {src:'assets/personagens/semente1.svg',width:"70px",height:"70px",top:"8%",left:"8%",titulo:"Semente 1"},
             'semente2': {src:'assets/personagens/semente2.svg',width:"70px",height:"70px",top:"8%",left:"36%",titulo:"Semente 2"},
@@ -312,6 +327,7 @@ const FASES = [
         licao: 'Jesus sempre me dá uma nova chance!',
         oracao: 'Jesus, vem morar no meu coração. Amém.',
         som: 'Jesus vem na minha casa!',
+        revisao: [{"pergunta": "Onde Zaqueu subiu?", "opcoes": [{"img": "tree", "texto": "Na árvore"}, {"img": "boat", "texto": "No barco"}, {"img": "jumento", "texto": "No jumentinho"}]}, {"pergunta": "Jesus foi na casa de quem?", "opcoes": [{"img": "zaqueu", "texto": "Do Zaqueu"}, {"img": "simeao-old", "texto": "Do Simeão"}, {"img": "farmer", "texto": "Do semeador"}]}],
         imagens: { fundo: 'assets/backgrounds/zaqueu-bg.webp', fundoHistoria: null, mapa: {
             'tree': {src:'assets/personagens/tree.svg',width:"160px",height:"220px",bottom:"10%",left:"50%",titulo:"Árvore de Zaqueu"},
             'zaqueu': {src:'assets/personagens/zaqueu.svg',width:"100px",height:"100px",top:"6%",left:"50%",titulo:"Zaqueu"},
@@ -330,6 +346,7 @@ const FASES = [
         licao: 'Eu posso ajudar quem precisa!',
         oracao: 'Deus, me ajuda a ajudar as pessoas. Amém.',
         som: 'Eu vou ajudar!',
+        revisao: [{"pergunta": "Quem parou para ajudar?", "opcoes": [{"img": "cena-samaritano", "texto": "O samaritano"}, {"img": "cena-sacerdote", "texto": "O sacerdote"}, {"img": "pastor2", "texto": "Ninguém"}]}, {"pergunta": "O que eu posso fazer?", "opcoes": [{"img": "cena-cuidado", "texto": "Ajudar quem precisa"}, {"img": "cena-sacerdote", "texto": "Passar longe"}, {"img": "cena-ferido", "texto": "Dormir"}]}],
         imagens: { fundo: 'assets/backgrounds/bomsamaritano-bg.webp', fundoHistoria: null, mapa: {
             'cena-ferido': {src:'assets/personagens/cena-ferido.svg',width:"100px",height:"100px",bottom:"15%",left:"10%",titulo:"Homem ferido"},
             'cena-sacerdote': {src:'assets/personagens/cena-sacerdote.svg',width:"100px",height:"100px",bottom:"15%",left:"35%",titulo:"Sacerdote"},
@@ -349,6 +366,7 @@ const FASES = [
         licao: 'Eu recebo Jesus com alegria!',
         oracao: 'Jesus, você é o meu Rei. Hosana! Amém.',
         som: 'Hosana! Hosana!',
+        revisao: [{"pergunta": "Em que bichinho Jesus entrou na cidade?", "opcoes": [{"img": "jesus-on-donkey", "texto": "No jumentinho"}, {"img": "boat", "texto": "No barco"}, {"img": "dove", "texto": "Na pomba"}]}, {"pergunta": "O que o povo balançava?", "opcoes": [{"img": "palm1", "texto": "Ramos"}, {"img": "fogo1", "texto": "Fogo"}, {"img": "jarra1", "texto": "Jarras"}]}],
         imagens: { fundo: 'assets/backgrounds/jerusalem-bg.webp', fundoHistoria: null, mapa: {
             'palm1': {src:'assets/personagens/palm1.svg',width:"80px",height:"80px",top:"35%",left:"20%",titulo:"Ramo 1"},
             'palm2': {src:'assets/personagens/palm2.svg',width:"80px",height:"80px",top:"40%",left:"35%",titulo:"Ramo 2"},
@@ -369,6 +387,7 @@ const FASES = [
         licao: 'Eu sempre lembro do amor de Jesus!',
         oracao: 'Jesus, eu quero lembrar sempre de você. Amém.',
         som: 'Eu lembro de você, Jesus!',
+        revisao: [{"pergunta": "O que Jesus repartiu com os amigos?", "opcoes": [{"img": "last-bread", "texto": "O pão"}, {"img": "fruto6", "texto": "A banana"}, {"img": "stone", "texto": "A pedra"}]}, {"pergunta": "Por que Jesus repartiu o pão?", "opcoes": [{"img": "love-heart", "texto": "Para lembrar dele"}, {"img": "food-temptation", "texto": "Para guardar"}, {"img": "basket", "texto": "Para vender"}]}],
         imagens: { fundo: 'assets/backgrounds/ceia-bg.webp', fundoHistoria: null, mapa: {
             'last-bread': {src:'assets/personagens/last-bread.svg',width:"90px",height:"90px",bottom:"25%",left:"30%",titulo:"Pão"},
             'last-wine': {src:'assets/personagens/last-wine.svg',width:"90px",height:"90px",bottom:"25%",right:"30%",titulo:"Vinho"},
@@ -387,6 +406,7 @@ const FASES = [
         licao: 'Quando estou triste, eu posso orar!',
         oracao: 'Papai do Céu, quando eu ficar triste, fica comigo. Amém.',
         som: 'Eu confio no Pai!',
+        revisao: [{"pergunta": "O que Jesus fez no jardim?", "opcoes": [{"img": "jesus-praying", "texto": "Orou ao Pai"}, {"img": "cena-ferido", "texto": "Dormiu"}, {"img": "p1", "texto": "Pescou"}]}, {"pergunta": "Quando estou triste, eu posso…", "opcoes": [{"img": "child-prays", "texto": "Orar"}, {"img": "disciples-scared", "texto": "Fugir"}, {"img": "cena-sacerdote", "texto": "Brigar"}]}],
         imagens: { fundo: 'assets/backgrounds/getsemani-bg.webp', fundoHistoria: null, mapa: {
             'gota1': {src:'assets/personagens/gota1.svg',width:"60px",height:"60px",top:"8%",left:"6%",titulo:"Oração 1"},
             'gota2': {src:'assets/personagens/gota2.svg',width:"60px",height:"60px",top:"54%",left:"18%",titulo:"Oração 2"},
@@ -408,6 +428,7 @@ const FASES = [
         licao: 'Jesus me ama muito, muito!',
         oracao: 'Jesus, obrigado por me amar tanto. Eu também te amo. Amém.',
         som: 'Jesus me ama!',
+        revisao: [{"pergunta": "Por que Jesus deu a vida?", "opcoes": [{"img": "love-heart", "texto": "Por amor"}, {"img": "stone", "texto": "Por raiva"}, {"img": "basket", "texto": "Por dinheiro"}]}, {"pergunta": "Quem Jesus perdoou?", "opcoes": [{"img": "c1", "texto": "Todo mundo"}, {"img": "cena-sacerdote", "texto": "Ninguém"}, {"img": "zaqueu", "texto": "Só um"}]}],
         imagens: { fundo: 'assets/backgrounds/cruz-bg.webp', fundoHistoria: null, mapa: {
             'love-heart': {src:'assets/personagens/love-heart.svg',width:"120px",height:"120px",top:"45%",left:"50%",titulo:"Coração do amor"},
             'cross-gentle': {src:'assets/personagens/cross-gentle.svg',width:"110px",height:"180px",top:"25%",left:"50%",titulo:"Cruz"},
@@ -426,6 +447,7 @@ const FASES = [
         licao: 'Jesus está vivo para sempre!',
         oracao: 'Jesus, que alegria! Você está vivo! Aleluia! Amém.',
         som: 'Jesus vive! Aleluia!',
+        revisao: [{"pergunta": "Jesus está vivo?", "opcoes": [{"img": "jesus-risen", "texto": "Sim, Jesus vive!"}, {"img": "stone", "texto": "Não"}]}, {"pergunta": "O que saiu da frente do túmulo?", "opcoes": [{"img": "stone", "texto": "A pedra"}, {"img": "tree", "texto": "A árvore"}, {"img": "boat", "texto": "O barco"}]}],
         imagens: { fundo: 'assets/backgrounds/ressurreicao-bg.webp', fundoHistoria: null, mapa: {
             'stone': {src:'assets/personagens/stone.svg',width:"100px",height:"90px",bottom:"15%",left:"40%",titulo:"Pedra da tumba"},
             'jesus-risen': {src:'assets/personagens/jesus-risen.svg',width:"130px",height:"130px",top:"30%",right:"20%",titulo:"Jesus ressuscitado",depois:true}
@@ -443,6 +465,7 @@ const FASES = [
         licao: 'Jesus está sempre comigo!',
         oracao: 'Jesus, obrigado porque você está sempre comigo. Amém.',
         som: 'Jesus está sempre comigo!',
+        revisao: [{"pergunta": "Para onde Jesus subiu?", "opcoes": [{"img": "jesus-ascend", "texto": "Para o céu"}, {"img": "tree", "texto": "Para a árvore"}, {"img": "boat", "texto": "Para o barco"}]}, {"pergunta": "Jesus está com a gente quando?", "opcoes": [{"img": "jesus-guia", "texto": "Todos os dias"}, {"img": "stone", "texto": "Nunca"}, {"img": "cena-ferido", "texto": "Só de noite"}]}],
         imagens: { fundo: 'assets/backgrounds/ascensao-bg.webp', fundoHistoria: null, mapa: {
             'jesus-ascend': {src:'assets/personagens/jesus-ascend.svg',width:"130px",height:"130px",top:"4%",left:"50%",titulo:"Jesus ascende"},
             'disciples-watching': {src:'assets/personagens/disciples-watching.svg',width:"200px",height:"120px",bottom:"0%",left:"6%",titulo:"Discípulos"}
@@ -460,6 +483,7 @@ const FASES = [
         licao: 'Jesus cumpre o que promete!',
         oracao: 'Jesus, obrigado pelo Espírito Santo. Amém.',
         som: 'Jesus cumpre as promessas!',
+        revisao: [{"pergunta": "Quem Jesus prometeu mandar?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "jumento", "texto": "Um jumentinho"}, {"img": "pastor1", "texto": "Um pastor"}]}, {"pergunta": "Jesus cumpre o que promete?", "opcoes": [{"img": "jesus-promessa", "texto": "Sim, sempre!"}, {"img": "stone", "texto": "Não"}]}],
         imagens: { fundo: 'assets/backgrounds/promessa-bg.webp', fundoHistoria: null, mapa: {
             'jesus-promessa': {src:'assets/personagens/jesus-promessa.svg',width:"130px",height:"130px",top:"40%",left:"50%",titulo:"Jesus"}
         } }
@@ -475,7 +499,8 @@ const FASES = [
         versiculo: 'Atos 1:14 - "Todos eles se reuniam sempre em oração, junto com as mulheres."',
         licao: 'É bom orar junto com os amigos!',
         oracao: 'Querido Deus, eu gosto de orar com você. Amém.',
-        som: 'Vamos orar juntos!' ,
+        som: 'Vamos orar juntos!',
+        revisao: [{"pergunta": "O que os amigos de Jesus faziam juntos?", "opcoes": [{"img": "amigo1", "texto": "Oravam"}, {"img": "cena-ferido", "texto": "Dormiam"}, {"img": "disciples-scared", "texto": "Brigavam"}]}, {"pergunta": "É bom orar com quem?", "opcoes": [{"img": "amigo2", "texto": "Com os amigos"}, {"img": "stone", "texto": "Com a pedra"}, {"img": "boat", "texto": "Com o barco"}]}],
         imagens: { fundo: 'assets/backgrounds/espera-bg.webp', fundoHistoria: null, mapa: {
             'amigo1': {src:'assets/personagens/amigo1.svg',width:"90px",height:"90px",bottom:"15%",left:"15%",titulo:"Amigo orando 1"},
             'amigo2': {src:'assets/personagens/amigo2.svg',width:"90px",height:"90px",bottom:"20%",left:"35%",titulo:"Amigo orando 2"},
@@ -494,7 +519,8 @@ const FASES = [
         versiculo: 'Atos 2:4 - "Todos ficaram cheios do Espírito Santo e começaram a falar."',
         licao: 'O Espírito Santo enche o coração de alegria!',
         oracao: 'Espírito Santo, enche o meu coração. Amém.',
-        som: 'O Espírito Santo chegou!' ,
+        som: 'O Espírito Santo chegou!',
+        revisao: [{"pergunta": "O que apareceu sobre os amigos de Jesus?", "opcoes": [{"img": "fogo1", "texto": "Chamas de fogo"}, {"img": "fruto2", "texto": "Uvas"}, {"img": "star-bethlehem", "texto": "Estrelas"}]}, {"pergunta": "Quem chegou no Pentecostes?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "jumento", "texto": "Um jumentinho"}, {"img": "pastor2", "texto": "Um pastor"}]}],
         imagens: { fundo: 'assets/backgrounds/pentecostes-bg.webp', fundoHistoria: null, mapa: {
             'fogo1': {src:'assets/personagens/fogo1.svg',width:"70px",height:"80px",top:"8%",left:"4%",titulo:"Fogo 1"},
             'fogo2': {src:'assets/personagens/fogo2.svg',width:"70px",height:"80px",top:"48%",left:"22%",titulo:"Fogo 2"},
@@ -515,6 +541,7 @@ const FASES = [
         licao: 'O Espírito Santo mora no meu coração!',
         oracao: 'Espírito Santo, obrigado por morar no meu coração. Amém.',
         som: 'Ele mora em mim!',
+        revisao: [{"pergunta": "Onde o Espírito Santo mora?", "opcoes": [{"img": "coracao-consolador", "texto": "No meu coração"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "Quando estou triste, quem me consola?", "opcoes": [{"img": "dove", "texto": "O Espírito Santo"}, {"img": "stone", "texto": "A pedra"}, {"img": "jarra1", "texto": "A jarra"}]}],
         imagens: { fundo: 'assets/backgrounds/consolador-bg.webp', fundoHistoria: null, mapa: {
             'coracao-consolador': {src:'assets/personagens/coracao-consolador.svg',width:"160px",height:"160px",top:"30%",left:"50%",titulo:"Coração com o Consolador"}
         } }
@@ -531,6 +558,7 @@ const FASES = [
         licao: 'O Espírito Santo faz crescer amor e alegria em mim!',
         oracao: 'Espírito Santo, faz crescer em mim amor, alegria e paz. Amém.',
         som: 'Que frutos bonitos!',
+        revisao: [{"pergunta": "Qual destes é um fruto do Espírito?", "opcoes": [{"img": "love-heart", "texto": "Amor"}, {"img": "stone", "texto": "Briga"}, {"img": "mud", "texto": "Preguiça"}]}, {"pergunta": "O Espírito Santo faz crescer em mim…", "opcoes": [{"img": "fruto1", "texto": "Alegria"}, {"img": "disciples-scared", "texto": "Medo"}, {"img": "cena-ferido", "texto": "Tristeza"}]}],
         imagens: { fundo: 'assets/backgrounds/frutos-bg.webp', fundoHistoria: null, mapa: {
             'fruto1': {src:'assets/personagens/fruto1.svg',width:"70px",height:"70px",top:"18%",left:"6%",titulo:"Fruto 1"},
             'fruto2': {src:'assets/personagens/fruto2.svg',width:"70px",height:"70px",top:"46%",left:"22%",titulo:"Fruto 2"},
