@@ -282,6 +282,11 @@ D['blind-man-curado'] = brilho() + pessoa({ pele: PELES[2], tunica: '#9E9E9E', c
 D['onda'] = `<path d="M10 150 Q40 60 90 90 Q70 110 100 120 Q140 60 190 110 L190 170 L10 170 Z" ${st('#0288D1')}/><path d="M30 120 Q50 100 70 108 M120 100 Q140 86 160 96" stroke="#E1F5FE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
 D['onda-calma'] = `<path d="M10 150 Q55 136 100 150 T190 150 L190 170 L10 170 Z" ${st('#4FC3F7')}/>`;
 D['multidao'] = [0, 1, 2].map(i => g(crianca(i, { pose: i % 2 ? 'aceno' : 'normal' }), -22 + i * 56, 36, .64)).join('');
+D['broto'] = `<path d="M100 180 Q98 130 100 96" stroke="#43A047" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M100 120 Q60 90 50 110 Q70 130 100 120 Z" ${st('#66BB6A')}/><path d="M100 104 Q140 70 154 92 Q132 116 100 104 Z" ${st('#81C784')}/><ellipse cx="100" cy="182" rx="40" ry="10" fill="#6D4C41"/>`;
+D['curativo'] = `<circle cx="100" cy="100" r="78" fill="#FFF9C4" opacity=".6"/><rect x="34" y="78" width="132" height="44" rx="22" ${st('#FFCC80')} transform="rotate(-25 100 100)"/><rect x="78" y="80" width="44" height="40" rx="6" ${st('#FFF3E0')} transform="rotate(-25 100 100)"/><path d="M92 96 L108 96 M100 88 L100 104" stroke="#E53935" stroke-width="5" stroke-linecap="round" transform="rotate(-25 100 100)"/>`;
+D['ferido-curado'] = pessoa({ pele: PELES[1], tunica: '#BDBDBD', cabelo: '#5D4037', pose: 'abraco', faixaCabeca: '#FFF3E0' });
+D['cruz-luz'] = [0,1,2,3,4,5,6,7].map(i => `<path d="M100 100 L${100 + 96 * Math.cos(i * Math.PI / 4)} ${100 + 96 * Math.sin(i * Math.PI / 4)}" stroke="#FFE082" stroke-width="10" stroke-linecap="round" opacity=".8"/>`).join('') + cruz() + coracao('#EC407A').replace('<circle cx="100" cy="104" r="84" fill="#F8BBD0" opacity=".35"/>', '').replace(/<path d="M100 172/, '<path transform="translate(70 40) scale(.3)" d="M100 172');
+D['agua-odre'] = jarra('#90CAF9');
 D['pao-peixe'] = g(pao(), 0, -10, .6) + peixe(10, 50, '#64B5F6');
 
 let n = 0;

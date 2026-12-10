@@ -81,6 +81,7 @@ function bindRepetir(d, fase) {
             el.classList.remove('toque-pulo'); void el.offsetWidth; el.classList.add('toque-pulo');
             el.style.setProperty('--progresso', estadoInteracao.progresso / d.vezes);
             if (d.efeito === 'voar') voarComida(el, d);
+            if (d.aproximarDe) aproximar(el, d.aproximarDe, estadoInteracao.progresso / d.vezes);
             atualizarProgressoInteracao();
             if (estadoInteracao.progresso >= d.vezes) {
                 virarDesenho(el);
@@ -91,6 +92,20 @@ function bindRepetir(d, fase) {
             }
         });
     }, 100);
+}
+
+// Aproximar: a cada toque o alvo anda um pedaço até outro personagem (ex.: Zaqueu desce até Jesus)
+function aproximar(el, destinoId, fracao) {
+    var destino = elDaCena(destinoId), content = document.getElementById('scene-content');
+    if (!destino || !content) return;
+    if (!el._origem) { var r0 = el.getBoundingClientRect(); el._origem = { x: r0.left, y: r0.top }; }
+    var c = content.getBoundingClientRect(), t = destino.getBoundingClientRect(), e = el.getBoundingClientRect();
+    var fimX = t.right - e.width * 0.3, fimY = t.bottom - e.height;
+    var x = el._origem.x + (fimX - el._origem.x) * fracao, y = el._origem.y + (fimY - el._origem.y) * fracao;
+    el.style.transition = 'left .7s ease-in-out, top .7s ease-in-out';
+    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.marginLeft = '0';
+    el.style.left = Math.max(0, Math.min(c.width - e.width, x - c.left)) + 'px';
+    el.style.top = Math.max(0, Math.min(c.height - e.height, y - c.top)) + 'px';
 }
 
 // Comida que sai do cesto e voa até o povo
@@ -129,11 +144,16 @@ function juntarPerto(el) {
     el.classList.add('juntou');
     var c = content.getBoundingClientRect(), t = destino.getBoundingClientRect(), e = el.getBoundingClientRect();
     var x = t.right - c.left - e.width * 0.35 + n * e.width * 0.45;
-    x = Math.min(c.width - e.width, x);
+    var yFim = t.bottom - c.top - e.height;
+    if (d.juntarCentro) {   // vai para o meio do destino (ex.: corações que se juntam na cruz)
+        x = t.left - c.left + t.width / 2 - e.width / 2 + (n - 1) * e.width * 0.3;
+        yFim = t.top - c.top + t.height * 0.25 - e.height / 2 + (n % 2) * 12;
+    }
+    x = Math.max(0, Math.min(c.width - e.width, x));
     el.style.transition = 'left 1s ease-in-out, top 1s ease-in-out, transform .3s';
     el.style.right = 'auto'; el.style.marginLeft = '0'; el.style.bottom = 'auto';
     el.style.left = x + 'px';
-    el.style.top = (t.bottom - c.top - e.height) + 'px';
+    el.style.top = Math.max(0, yFim) + 'px';
     el.classList.remove('andando'); void el.offsetWidth; el.classList.add('andando');
 }
 
@@ -142,6 +162,7 @@ function juntarPerto(el) {
     window.animarClicarMulti = function(el) {
         var d = (faseAtual() || {}).dados || {};
         if (d.juntarEm) juntarPerto(el);
+        else if (d.seguidor) moverSeguidor(el);
         else if (typeof multiOriginal === 'function') multiOriginal(el);
         virarDesenho(el);
     };
@@ -153,7 +174,8 @@ function juntarPerto(el) {
 })();
 
 ['anunciacao', 'nascimento', 'reismagos', 'templo', 'templo12', 'batismo',
- 'deserto', 'pescadores', 'cana', 'monte', 'curaciego', 'paes', 'aguas'].forEach(function(c) {
+ 'deserto', 'pescadores', 'cana', 'monte', 'curaciego', 'paes', 'aguas',
+ 'semeador', 'zaqueu', 'bomsamaritano', 'jerusalem', 'ceia', 'getsemani', 'cruz'].forEach(function(c) {
     CENARIO_RENDERERS[c] = renderMinijogo;
 });
 
@@ -229,6 +251,14 @@ function atualizarNarrador(fase) {
     var executarOriginal = window.executarInteracao;
     window.executarInteracao = function(fase) {
         executarOriginal(fase);
+        var fim = (fase.dados || {}).virarNoFim || {};
+        Object.keys(fim).forEach(function(id) {
+            var alvo = elDaCena(id), img = alvo && alvo.querySelector('img');
+            if (!img) return;
+            img.classList.add('virando');
+            setTimeout(function() { img.src = 'assets/personagens/' + fim[id] + '.svg'; }, 180);
+            setTimeout(function() { img.classList.remove('virando'); }, 420);
+        });
         var el = document.getElementById('jesus-narrador');
         if (el) { el.classList.remove('comemora'); void el.offsetWidth; el.classList.add('comemora'); }
     };
