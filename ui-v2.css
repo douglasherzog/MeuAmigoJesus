@@ -180,3 +180,45 @@ body.em-jogo.quiz-revisao .speech-bubble,
 body.em-jogo.quiz-revisao .phase-area { display: none !important; }
 body.em-jogo.quiz-revisao .scene-card { flex: 0 0 auto; height: 24vh; min-height: 120px; }
 body.em-jogo.quiz-revisao .phase-buttons { flex: 1 1 auto; align-items: center; justify-content: center; }
+
+/* ================= Personagens vivos ================= */
+/* respiração suave de todos os personagens da cena */
+.sprite-decoracao img[src$=".svg"], .ator img[src$=".svg"], .destino-arrastar img[src$=".svg"] {
+    transform-origin: 50% 100%; animation: respirar 3.4s ease-in-out infinite;
+}
+.sprite-decoracao:nth-child(2n) img { animation-duration: 3.9s; animation-delay: -1.2s; }
+@keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.035); } }
+/* personagem que anda (seguidor) dá pulinhos */
+.ator.andando img { animation: andar .28s ease-in-out 4; }
+@keyframes andar { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+.ator { z-index: 3; pointer-events: none; }
+/* comemoração: todos pulam de alegria quando a criança completa */
+.fase-concluida .sprite-decoracao img, .fase-concluida .ator img, .fase-concluida .destino-arrastar img {
+    animation: pular-alegria .5s ease-in-out 3 !important;
+}
+@keyframes pular-alegria { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px) scale(1.04); } }
+
+/* Jesus narrador: ao lado do balão de fala, acena enquanto fala e comemora */
+.fala-linha { display: flex; align-items: center; gap: 8px; }
+.fala-linha .speech-bubble { flex: 1 1 auto; min-width: 0; }
+#jesus-narrador { flex: 0 0 auto; width: clamp(48px, 9vh, 84px); display: none; pointer-events: none; }
+#jesus-narrador.visivel { display: block; }
+#jesus-narrador img { width: 100%; display: block; transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+#jesus-narrador.chegando img { animation: narrador-chega .9s ease-out; }
+body.tts-falando #jesus-narrador.visivel img { animation: narrador-fala .9s ease-in-out infinite; }
+#jesus-narrador.comemora img { animation: pular-alegria .5s ease-in-out 4 !important; }
+@keyframes narrador-chega { 0% { transform: scale(.4) rotate(-10deg); } 70% { transform: scale(1.1) rotate(3deg); } 100% { transform: scale(1); } }
+@keyframes narrador-fala { 0%, 100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-3deg) scale(1.03); } 70% { transform: rotate(3deg) scale(1.03); } }
+body.em-jogo .fala-linha { margin-bottom: 6px; }
+body.em-jogo .fala-linha .speech-bubble { margin-bottom: 0; }
+body.em-jogo.etapa-licao .fala-linha, body.em-jogo.quiz-revisao .fala-linha { display: none !important; }
+body.etapa-licao #jesus-narrador, body.quiz-revisao #jesus-narrador { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .sprite-decoracao img, .ator img, #jesus-narrador img { animation: none !important; }
+}
+/* alvos já tocados: sem o quadrado do estilo antigo; ficam com brilho suave */
+.imagem-overlay-container.done, .imagem-overlay-container.found, .imagem-overlay-container.dropped {
+    background: transparent !important; box-shadow: none !important; border: none !important; opacity: 1 !important; filter: none !important; }
+.imagem-overlay-container.done img, .imagem-overlay-container.found img {
+    filter: drop-shadow(0 0 6px #FFF59D) drop-shadow(0 0 14px #FFD54F) !important; animation: none !important; }

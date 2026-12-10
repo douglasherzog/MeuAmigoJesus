@@ -6,9 +6,9 @@ const FASES = [
         id: 'anunciacao', numero: 1, emoji: '👼', titulo: 'A ANUNCIAÇÃO',
         historia: 'O anjo Gabriel visitou Maria. Ele disse: "Não tenha medo! Você vai ser a mãe de Jesus!"',
         fala: 'Antes de eu nascer, Deus mandou um anjo falar com a minha mãe, Maria. Ela confiou em Deus. E disse: "Sim, eu quero!"',
-        instrucao: 'Toque no anjo Gabriel!',
-        cenario: 'anunciacao', interacao: 'clicar',
-        dados: { alvo: 'anjo-gabriel', emoji: '👼' },
+        instrucao: 'Toque nos brilhos para levar o anjo até Maria!',
+        cenario: 'anunciacao', interacao: 'sequencia',
+        dados: { sequencia: ['brilho1', 'brilho2', 'brilho3'], seguidor: 'anjo-gabriel' },
         medalha: 'anunciacao',
         versiculo: 'Lucas 1:38 - "Eu sou a serva do Senhor!"',
         licao: 'Maria confiou em Deus. Eu também posso confiar!',
@@ -16,18 +16,21 @@ const FASES = [
         som: 'Alegria no céu!',
         revisao: [{"pergunta": "Quem visitou Maria?", "opcoes": [{"img": "anjo-gabriel", "texto": "O anjo"}, {"img": "pastor2", "texto": "Um pastor"}, {"img": "jumento", "texto": "Um jumentinho"}]}, {"pergunta": "O que Maria fez?", "opcoes": [{"img": "mary-kneeling", "texto": "Confiou em Deus"}, {"img": "cena-ferido", "texto": "Dormiu"}, {"img": "blind-man", "texto": "Foi embora"}]}],
         imagens: { fundo: 'assets/backgrounds/anunciacao-bg.webp', fundoHistoria: null, mapa: {
-            'mary-kneeling': {src:'assets/personagens/mary-kneeling.svg',width:"120px",height:"120px",bottom:"10%",left:"15%",titulo:"Maria"},
-            'anjo-gabriel': {src:'assets/personagens/anjo-gabriel.svg',width:"130px",height:"130px",top:"20%",right:"20%",titulo:"Anjo Gabriel"},
-            'lily-flower': {src:'assets/personagens/lily-flower.svg',width:"70px",height:"70px",bottom:"8%",left:"45%",titulo:"Flor de lírio"}
+            'mary-kneeling': {src:'assets/personagens/mary-kneeling.svg',width:"120px",height:"120px",bottom:"4%",left:"6%",titulo:"Maria"},
+            'anjo-gabriel': {src:'assets/personagens/anjo-gabriel.svg',width:"130px",height:"130px",top:"6%",right:"4%",titulo:"Anjo Gabriel"},
+            'brilho1': {src:'assets/personagens/brilho1.svg',width:"70px",height:"70px",top:"14%",left:"56%",titulo:"Brilho 1"},
+            'brilho2': {src:'assets/personagens/brilho2.svg',width:"70px",height:"70px",top:"36%",left:"40%",titulo:"Brilho 2"},
+            'brilho3': {src:'assets/personagens/brilho3.svg',width:"70px",height:"70px",top:"30%",left:"20%",titulo:"Brilho 3"},
+            'lily-flower': {src:'assets/personagens/lily-flower.svg',width:"70px",height:"70px",bottom:"4%",left:"46%",titulo:"Flor de lírio"}
         } }
     },
     {
         id: 'nascimento', numero: 2, emoji: '⭐', titulo: 'JESUS NASCE',
         historia: 'Jesus nasceu em Belém. Ele dormiu numa manjedoura, a caminha dos animais. Uma estrela brilhou no céu!',
         fala: 'Eu nasci num lugar bem simples. Mas lá tinha muito amor! O amor é o maior tesouro, meu amigo.',
-        instrucao: 'Toque na estrela!',
-        cenario: 'nascimento', interacao: 'clicar',
-        dados: { alvo: 'star-bethlehem', emoji: '⭐' },
+        instrucao: 'Leve a estrela até o menino Jesus!',
+        cenario: 'nascimento', interacao: 'arrastar',
+        dados: { alvos: ['star-bethlehem'], destino: 'baby-jesus' },
         medalha: 'amigo_jesus',
         versiculo: 'Lucas 2:7 - "Ela o enrolou em panos e o colocou numa manjedoura."',
         licao: 'Jesus nasceu bem simples. O amor é o maior tesouro!',
@@ -35,10 +38,10 @@ const FASES = [
         som: 'Brilha, brilha, estrelinha!',
         revisao: [{"pergunta": "Onde Jesus dormiu?", "opcoes": [{"img": "baby-jesus", "texto": "Na manjedoura"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "O que brilhou no céu?", "opcoes": [{"img": "star-bethlehem", "texto": "Uma estrela"}, {"img": "fogo1", "texto": "Um fogo"}, {"img": "dove", "texto": "Uma pomba"}]}],
         imagens: { fundo: 'assets/backgrounds/nascimento-bg.webp', fundoHistoria: null, mapa: {
-            'star-bethlehem': {src:'assets/personagens/star-bethlehem.svg',width:"100px",height:"100px",top:"15%",right:"20%",titulo:"Estrela de Belém"},
-            'angel': {src:'assets/personagens/angel.svg',width:"120px",height:"120px",top:"18%",left:"15%",titulo:"Anjo"},
-            'baby-jesus': {src:'assets/personagens/baby-jesus.svg',width:"90px",height:"90px",bottom:"12%",left:"50%",titulo:"Menino Jesus"},
-            'mary-jose': {src:'assets/personagens/mary-jose.svg',width:"160px",height:"130px",bottom:"10%",right:"15%",titulo:"Maria e José"}
+            'star-bethlehem': {src:'assets/personagens/star-bethlehem.svg',width:"100px",height:"100px",top:"6%",left:"6%",titulo:"Estrela de Belém"},
+            'angel': {src:'assets/personagens/angel.svg',width:"110px",height:"110px",top:"6%",right:"24%",titulo:"Anjo"},
+            'baby-jesus': {src:'assets/personagens/baby-manger.svg',width:"110px",height:"110px",bottom:"4%",left:"40%",titulo:"Menino Jesus"},
+            'mary-jose': {src:'assets/personagens/mary-jose.svg',width:"150px",height:"150px",bottom:"2%",right:"4%",titulo:"Maria e José"}
         } }
     },
     {
@@ -57,16 +60,19 @@ const FASES = [
         imagens: { fundo: 'assets/backgrounds/pastores-bg.webp', fundoHistoria: null, mapa: {
             'pastor1': {src:'assets/personagens/pastor1.svg',width:"100px",height:"100px",top:"35%",left:"15%",titulo:"Pastor 1"},
             'pastor2': {src:'assets/personagens/pastor2.svg',width:"100px",height:"100px",top:"40%",right:"20%",titulo:"Pastor 2"},
-            'pastor3': {src:'assets/personagens/pastor3.svg',width:"100px",height:"100px",top:"30%",left:"50%",titulo:"Pastor 3"}
+            'pastor3': {src:'assets/personagens/pastor3.svg',width:"100px",height:"100px",top:"30%",left:"50%",titulo:"Pastor 3"},
+            'ovelha1': {src:'assets/personagens/ovelha.svg',width:"70px",height:"70px",bottom:"3%",left:"6%",titulo:"Ovelha"},
+            'ovelha2': {src:'assets/personagens/ovelha.svg',width:"60px",height:"60px",bottom:"6%",left:"38%",titulo:"Ovelha"},
+            'ovelha3': {src:'assets/personagens/ovelha.svg',width:"70px",height:"70px",bottom:"2%",right:"8%",titulo:"Ovelha"}
         } }
     },
     {
         id: 'reismagos', numero: 4, emoji: '👑', titulo: 'OS REIS MAGOS',
         historia: 'Os reis magos seguiram uma estrela, por muitos dias. Eles trouxeram presentes para Jesus.',
         fala: 'Os reis magos me trouxeram presentes. Sabe qual é o presente que eu mais gosto? O seu coração!',
-        instrucao: 'Toque nas estrelas, uma de cada vez!',
+        instrucao: 'Toque nas estrelas para guiar os reis magos!',
         cenario: 'reismagos', interacao: 'sequencia',
-        dados: { sequencia: ['estrela1', 'estrela2', 'estrela3', 'estrela4'] },
+        dados: { sequencia: ['estrela1', 'estrela2', 'estrela3', 'estrela4'], seguidor: 'reis-magos', soX: true },
         medalha: 'reismagos',
         versiculo: 'Mateus 2:11 - "Abriram seus tesouros e lhe ofereceram presentes."',
         licao: 'O melhor presente para Jesus é o meu coração!',
@@ -74,24 +80,21 @@ const FASES = [
         som: 'Vamos seguir a estrela!',
         revisao: [{"pergunta": "O que os reis magos seguiram?", "opcoes": [{"img": "big-star", "texto": "Uma estrela"}, {"img": "dove", "texto": "Uma pomba"}, {"img": "boat", "texto": "Um barco"}]}, {"pergunta": "Qual é o melhor presente para Jesus?", "opcoes": [{"img": "love-heart", "texto": "O meu coração"}, {"img": "stone", "texto": "Uma pedra"}, {"img": "mud", "texto": "Barro"}]}],
         imagens: { fundo: 'assets/backgrounds/reismagos-bg.webp', fundoHistoria: null, mapa: {
-            'estrela1': {src:'assets/personagens/estrela1.svg',width:"70px",height:"70px",top:"20%",left:"15%",titulo:"Estrela 1"},
-            'estrela2': {src:'assets/personagens/estrela2.svg',width:"70px",height:"70px",top:"30%",left:"35%",titulo:"Estrela 2"},
-            'estrela3': {src:'assets/personagens/estrela3.svg',width:"70px",height:"70px",top:"25%",left:"55%",titulo:"Estrela 3"},
-            'estrela4': {src:'assets/personagens/estrela4.svg',width:"70px",height:"70px",top:"35%",left:"75%",titulo:"Estrela 4"},
-            'big-star': {src:'assets/personagens/big-star.svg',width:"90px",height:"90px",top:"10%",left:"50%",titulo:"Estrela guia"}
+            'reis-magos': {src:'assets/personagens/reis-magos.svg',width:"140px",height:"140px",bottom:"2%",left:"1%",titulo:"Reis magos"},
+            'estrela1': {src:'assets/personagens/estrela1.svg',width:"70px",height:"70px",top:"10%",left:"18%",titulo:"Estrela 1"},
+            'estrela2': {src:'assets/personagens/estrela2.svg',width:"70px",height:"70px",top:"22%",left:"38%",titulo:"Estrela 2"},
+            'estrela3': {src:'assets/personagens/estrela3.svg',width:"70px",height:"70px",top:"10%",left:"56%",titulo:"Estrela 3"},
+            'estrela4': {src:'assets/personagens/estrela4.svg',width:"70px",height:"70px",top:"22%",left:"72%",titulo:"Estrela 4"},
+            'baby-manger': {src:'assets/personagens/baby-manger.svg',width:"100px",height:"100px",bottom:"3%",right:"2%",titulo:"Menino Jesus"}
         } }
     },
     {
         id: 'templosimeao', numero: 5, emoji: '🏛️', titulo: 'SIMEÃO NO TEMPLO',
         historia: 'Maria e José levaram o bebê Jesus ao templo. O velhinho Simeão pegou Jesus no colo e ficou muito feliz!',
         fala: 'Simeão esperou a vida toda para me ver. Quando me pegou no colo, ele chorou de alegria! Vale a pena esperar em Deus.',
-        instrucao: 'Quem pegou Jesus no colo?',
-        cenario: 'templo', interacao: 'quiz',
-        dados: {
-            pergunta: 'Quem pegou o bebê Jesus no colo?',
-            opcoes: ['Simeão', 'Um rei', 'Um soldado'],
-            correta: 0
-        },
+        instrucao: 'Leve o bebê Jesus até o colo de Simeão!',
+        cenario: 'templo', interacao: 'arrastar',
+        dados: { alvos: ['baby-in-arms'], destino: 'simeao-old' },
         medalha: 'simeao',
         versiculo: 'Lucas 2:30 - "Meus olhos viram a tua salvação!"',
         licao: 'Vale a pena esperar em Deus!',
@@ -99,22 +102,18 @@ const FASES = [
         som: 'Eu vi o Salvador!',
         revisao: [{"pergunta": "Quem pegou o bebê Jesus no colo?", "opcoes": [{"img": "simeao-old", "texto": "Simeão"}, {"img": "zaqueu", "texto": "Zaqueu"}, {"img": "farmer", "texto": "O semeador"}]}, {"pergunta": "Como Simeão ficou?", "opcoes": [{"img": "c1", "texto": "Muito feliz"}, {"img": "cena-ferido", "texto": "Com sono"}, {"img": "disciples-scared", "texto": "Com medo"}]}],
         imagens: { fundo: 'assets/backgrounds/templosimeao-bg.webp', fundoHistoria: null, mapa: {
-            'simeao-old': {src:'assets/personagens/simeao-old.svg',width:"130px",height:"130px",bottom:"15%",right:"20%",titulo:"Simeão"},
-            'baby-in-arms': {src:'assets/personagens/baby-in-arms.svg',width:"90px",height:"90px",bottom:"18%",left:"50%",titulo:"Jesus no colo"},
-            'mary-jose-temple': {src:'assets/personagens/mary-jose-temple.svg',width:"160px",height:"130px",bottom:"10%",left:"15%",titulo:"Maria e José"}
+            'mary-jose-temple': {src:'assets/personagens/mary-jose-temple.svg',width:"150px",height:"150px",bottom:"2%",left:"2%",titulo:"Maria e José"},
+            'baby-in-arms': {src:'assets/personagens/baby-in-arms.svg',width:"90px",height:"90px",bottom:"18%",left:"6%",titulo:"Bebê Jesus"},
+            'simeao-old': {src:'assets/personagens/simeao-old.svg',width:"140px",height:"140px",bottom:"2%",right:"6%",titulo:"Simeão"}
         } }
     },
     {
         id: 'templo12', numero: 6, emoji: '📖', titulo: 'JESUS AOS 12 ANOS',
         historia: 'Quando tinha 12 anos, Jesus ficou no templo conversando com os mestres. Todos ficaram admirados!',
         fala: 'Eu gostava muito de aprender sobre o meu Pai, Deus. Você também pode aprender sobre Ele!',
-        instrucao: 'Onde Maria e José acharam Jesus?',
-        cenario: 'templo12', interacao: 'quiz',
-        dados: {
-            pergunta: 'Onde Maria e José acharam Jesus?',
-            opcoes: ['No mercado', 'No templo', 'Na praia'],
-            correta: 1
-        },
+        instrucao: 'Maria e José procuram Jesus. Encontre Jesus!',
+        cenario: 'templo12', interacao: 'encontrar',
+        dados: { alvos: ['jesus-boy'], total: 1 },
         medalha: 'sabedoria',
         versiculo: 'Lucas 2:49 - "Não sabiam que eu devia estar na casa de meu Pai?"',
         licao: 'Aprender sobre Deus é muito bom!',
@@ -122,18 +121,19 @@ const FASES = [
         som: 'Eu amo aprender!',
         revisao: [{"pergunta": "Com quem Jesus conversou no templo?", "opcoes": [{"img": "teachers", "texto": "Com os mestres"}, {"img": "pastor1", "texto": "Com os pastores"}, {"img": "p1", "texto": "Com os pescadores"}]}, {"pergunta": "O que Jesus gostava de aprender?", "opcoes": [{"img": "scroll", "texto": "Sobre Deus"}, {"img": "boat", "texto": "A pescar"}, {"img": "basket", "texto": "A cozinhar"}]}],
         imagens: { fundo: 'assets/backgrounds/templo12-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-boy': {src:'assets/personagens/jesus-boy.svg',width:"120px",height:"120px",bottom:"15%",left:"25%",titulo:"Jesus menino"},
-            'teachers': {src:'assets/personagens/teachers.svg',width:"180px",height:"120px",bottom:"15%",right:"20%",titulo:"Mestres"},
-            'scroll': {src:'assets/personagens/scroll.svg',width:"90px",height:"70px",top:"30%",left:"50%",titulo:"Rolos de Torah"}
+            'mary-jose-temple': {src:'assets/personagens/mary-jose-temple.svg',width:"140px",height:"140px",bottom:"2%",left:"2%",titulo:"Maria e José"},
+            'teachers': {src:'assets/personagens/teachers.svg',width:"140px",height:"140px",bottom:"2%",left:"38%",titulo:"Mestres"},
+            'scroll': {src:'assets/personagens/scroll.svg',width:"60px",height:"60px",bottom:"4%",left:"30%",titulo:"Pergaminho"},
+            'jesus-boy': {src:'assets/personagens/jesus-boy.svg',width:"110px",height:"110px",bottom:"6%",right:"6%",titulo:"Menino Jesus"}
         } }
     },
     {
         id: 'batismo', numero: 7, emoji: '💧', titulo: 'O BATISMO',
         historia: 'João batizou Jesus no rio. Uma pomba desceu do céu. E Deus disse: "Este é o meu Filho amado!"',
         fala: 'João me batizou no rio Jordão. O Espírito Santo veio como uma pomba. E o meu Pai disse que me ama!',
-        instrucao: 'Toque em Jesus no rio!',
-        cenario: 'batismo', interacao: 'clicar',
-        dados: { alvo: 'jesus-river', emoji: '🙏' },
+        instrucao: 'Leve a pomba até Jesus!',
+        cenario: 'batismo', interacao: 'arrastar',
+        dados: { alvos: ['dove'], destino: 'jesus-river' },
         medalha: 'batismo',
         versiculo: 'Mateus 3:17 - "Este é o meu Filho amado em quem me alegro!"',
         licao: 'Deus ama Jesus. E Deus ama você também!',
@@ -141,9 +141,9 @@ const FASES = [
         som: 'Este é o meu Filho amado!',
         revisao: [{"pergunta": "Onde Jesus foi batizado?", "opcoes": [{"img": "jesus-river", "texto": "No rio"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}, {"pergunta": "Que bichinho desceu do céu?", "opcoes": [{"img": "dove", "texto": "A pomba"}, {"img": "fruto6", "texto": "Uma banana"}, {"img": "jumento", "texto": "O jumentinho"}]}],
         imagens: { fundo: 'assets/backgrounds/batismo-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-river': {src:'assets/personagens/jesus-river.svg',width:"140px",height:"140px",bottom:"18%",left:"50%",titulo:"Jesus no rio"},
-            'dove': {src:'assets/personagens/dove.svg',width:"90px",height:"90px",top:"15%",left:"50%",titulo:"Pomba do Espírito Santo"},
-            'joao-batista': {src:'assets/personagens/joao-batista.svg',width:"120px",height:"120px",bottom:"20%",left:"20%",titulo:"João Batista"}
+            'dove': {src:'assets/personagens/dove.svg',width:"90px",height:"90px",top:"4%",left:"8%",titulo:"Pomba"},
+            'jesus-river': {src:'assets/personagens/jesus-river.svg',width:"140px",height:"140px",bottom:"2%",left:"40%",titulo:"Jesus no rio"},
+            'joao-batista': {src:'assets/personagens/joao-batista.svg',width:"130px",height:"130px",bottom:"2%",right:"6%",titulo:"João Batista"}
         } }
     },
     {

@@ -424,7 +424,7 @@ body {
     display: none !important;
 }
 
-.scene-background.imagem-fundo ~ .scene-content > :not(.interactive-element):not(.draggable):not(.sprite-decoracao):not(.drop-alvo):not(.quiz-container):not(.escolha-container):not(.completar-container):not(:has(.interactive-element, .draggable, button, input)) {
+.scene-background.imagem-fundo ~ .scene-content > :not(.interactive-element):not(.draggable):not(.sprite-decoracao):not(.drop-alvo):not(.ator):not(.quiz-container):not(.escolha-container):not(.completar-container):not(:has(.interactive-element, .draggable, button, input)) {
     display: none !important;
 }
 

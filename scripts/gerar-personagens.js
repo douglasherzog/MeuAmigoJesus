@@ -78,7 +78,7 @@ function pessoa(o = {}) {
     } else if (ol === 'venda') {
         s += `<path d="M72 48 Q100 44 128 48 L128 58 Q100 54 72 58 Z" ${st('#ECEFF1')}/>`;
     } else {
-        s += `<ellipse cx="89" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><ellipse cx="111" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><circle cx="90.5" cy="50" r="1.8" fill="#fff"/><circle cx="112.5" cy="50" r="1.8" fill="#fff"/>`;
+        s += `<g class="olhos"><ellipse cx="89" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><ellipse cx="111" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><circle cx="90.5" cy="50" r="1.8" fill="#fff"/><circle cx="112.5" cy="50" r="1.8" fill="#fff"/></g>`;
     }
     s += `<circle cx="80" cy="63" r="5" fill="#FF8A80" opacity=".5"/><circle cx="120" cy="63" r="5" fill="#FF8A80" opacity=".5"/>`;
     if (!o.barba) s += `<path d="M92 66 Q100 73 108 66" stroke="${LINHA}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
@@ -269,10 +269,20 @@ const D = {
 // Jesus como "guia" (usado na tela de nome e na cena final)
 D['jesus-guia'] = jesus('abraco');
 D['jumento'] = jumento();
+D['brilho1'] = D['brilho2'] = D['brilho3'] = `<circle cx="100" cy="100" r="70" fill="#FFF59D" opacity=".5"/><path d="M100 20 Q108 92 180 100 Q108 108 100 180 Q92 108 20 100 Q92 92 100 20 Z" ${st('#FFE082')}/><circle cx="100" cy="100" r="16" fill="#FFFDE7"/>`;
+const camelo = () => `<path d="M30 120 Q40 80 70 96 Q86 60 106 92 Q120 70 136 96 L150 96 Q170 60 182 70 Q190 80 176 92 L168 124 Q150 140 120 138 L60 138 Q34 136 30 120 Z" ${st('#D7A15E')}/><path d="M56 136 L52 192 M78 138 L78 192 M128 138 L130 192 M150 132 L156 192" stroke="${LINHA}" stroke-width="11" stroke-linecap="round"/><path d="M56 136 L52 192 M78 138 L78 192 M128 138 L130 192 M150 132 L156 192" stroke="#D7A15E" stroke-width="6" stroke-linecap="round"/><circle cx="178" cy="78" r="3.5" fill="#3b2a1e"/>`;
+D['reis-magos'] = g(camelo(), 70, 30, .65) + [0, 1, 2].map(i => g(pessoa({ pele: PELES[[1, 3, 2][i]], tunica: reiCores[i], coroa: true, barba: i !== 1, cabelo: ['#9E9E9E', '#212121', '#5D4037'][i], pose: 'frente', item: presente(['#FFD54F', '#E91E63', '#4FC3F7'][i]) }), -4 + i * 46, 88, .54)).join('');
+D['ovelha'] = `<ellipse cx="100" cy="120" rx="66" ry="44" ${st('#FFFFFF')}/>` + [[50,96],[80,82],[112,80],[144,94],[60,140],[140,140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" ${st('#FFFFFF')}/>`).join('') + `<path d="M64 156 L62 190 M92 160 L92 190 M112 160 L112 190 M138 156 L140 190" stroke="${LINHA}" stroke-width="8" stroke-linecap="round"/><ellipse cx="166" cy="104" rx="26" ry="22" ${st('#5D4037')}/><g class="olhos"><circle cx="160" cy="100" r="4" fill="#fff"/><circle cx="176" cy="100" r="4" fill="#fff"/><circle cx="161" cy="101" r="2" fill="#000"/><circle cx="177" cy="101" r="2" fill="#000"/></g>`;
+D['baby-manger'] = manjedoura();
 
 let n = 0;
 for (const [k, corpo] of Object.entries(D)) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${corpo}</svg>`;
+    let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 997;
+    const atraso = (h % 40) / 10;   // cada personagem pisca num tempo diferente
+    const estilo = corpo.includes('class="olhos"')
+        ? `<style>.olhos{transform-box:fill-box;transform-origin:center;animation:piscar 4.6s ${atraso}s infinite}@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}</style>`
+        : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${estilo}${corpo}</svg>`;
     fs.writeFileSync(path.join(OUT, k + '.svg'), svg);
     n++;
 }
