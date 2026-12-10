@@ -36,7 +36,7 @@ for (const genero of ['masculino', 'feminino']) {
     ctx.FASES.forEach(f => {
         ['historia', 'fala', 'instrucao', 'licao', 'oracao', 'som', 'versiculo', 'titulo'].forEach(k => add(g(f[k])));
         const d = f.dados || {};
-        add(d.pergunta); add(d.frase);
+        add(d.pergunta); add(d.frase); add(g(d.dica));
         (d.opcoes || []).forEach(o => { add(o); add('A resposta certa é: ' + o); });
         (f.revisao || []).forEach(q => {
             add(q.pergunta);
@@ -53,6 +53,7 @@ for (const arq of ['game.js', 'interactions.js']) {
     for (const m of ler(arq).matchAll(/falar\('((?:[^'\\]|\\.)*)'\)/g)) add(m[1].replace(/\\'/g, "'"));
 }
 
+['Um!', 'Dois!', 'Três!', 'Quatro!', 'Cinco!', 'Seis!'].forEach(add);
 const frases = new Set();
 textos.forEach(t => dividirFrases(t).forEach(f => frases.add(f)));
 const lista = [...frases].sort((a, b) => a.localeCompare(b, 'pt'));

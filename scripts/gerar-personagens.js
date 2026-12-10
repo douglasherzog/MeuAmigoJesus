@@ -81,7 +81,8 @@ function pessoa(o = {}) {
         s += `<g class="olhos"><ellipse cx="89" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><ellipse cx="111" cy="52" rx="4.5" ry="6" fill="#3b2a1e"/><circle cx="90.5" cy="50" r="1.8" fill="#fff"/><circle cx="112.5" cy="50" r="1.8" fill="#fff"/></g>`;
     }
     s += `<circle cx="80" cy="63" r="5" fill="#FF8A80" opacity=".5"/><circle cx="120" cy="63" r="5" fill="#FF8A80" opacity=".5"/>`;
-    if (!o.barba) s += `<path d="M92 66 Q100 73 108 66" stroke="${LINHA}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (!o.barba && o.boca === 'triste') s += `<path d="M92 71 Q100 64 108 71" stroke="${LINHA}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M83 60 Q80 66 83 68" stroke="#64B5F6" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    else if (!o.barba) s += `<path d="M92 66 Q100 73 108 66" stroke="${LINHA}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     else s += `<path d="M93 67 Q100 73 107 67" stroke="${LINHA}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
 
     if (o.asas) s = asas() + s;
@@ -274,6 +275,14 @@ const camelo = () => `<path d="M30 120 Q40 80 70 96 Q86 60 106 92 Q120 70 136 96
 D['reis-magos'] = g(camelo(), 70, 30, .65) + [0, 1, 2].map(i => g(pessoa({ pele: PELES[[1, 3, 2][i]], tunica: reiCores[i], coroa: true, barba: i !== 1, cabelo: ['#9E9E9E', '#212121', '#5D4037'][i], pose: 'frente', item: presente(['#FFD54F', '#E91E63', '#4FC3F7'][i]) }), -4 + i * 46, 88, .54)).join('');
 D['ovelha'] = `<ellipse cx="100" cy="120" rx="66" ry="44" ${st('#FFFFFF')}/>` + [[50,96],[80,82],[112,80],[144,94],[60,140],[140,140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" ${st('#FFFFFF')}/>`).join('') + `<path d="M64 156 L62 190 M92 160 L92 190 M112 160 L112 190 M138 156 L140 190" stroke="${LINHA}" stroke-width="8" stroke-linecap="round"/><ellipse cx="166" cy="104" rx="26" ry="22" ${st('#5D4037')}/><g class="olhos"><circle cx="160" cy="100" r="4" fill="#fff"/><circle cx="176" cy="100" r="4" fill="#fff"/><circle cx="161" cy="101" r="2" fill="#000"/><circle cx="177" cy="101" r="2" fill="#000"/></g>`;
 D['baby-manger'] = manjedoura();
+D['jesus-chama'] = jesus('aceno');
+D['jarra-vinho'] = jarra('#B5651D', `<path d="M72 62 Q100 74 128 62 L126 76 Q100 88 74 76 Z" fill="#8E24AA"/>`) + `<circle cx="150" cy="40" r="10" fill="#FFF59D"/><circle cx="40" cy="60" r="7" fill="#FFF59D"/>`;
+['c1', 'c2', 'c3'].forEach((k, i) => { D[k + '-triste'] = crianca(i, { pose: 'normal', boca: 'triste' }); });
+D['blind-man-curado'] = brilho() + pessoa({ pele: PELES[2], tunica: '#9E9E9E', cabelo: '#424242', barba: true, pose: 'abraco' });
+D['onda'] = `<path d="M10 150 Q40 60 90 90 Q70 110 100 120 Q140 60 190 110 L190 170 L10 170 Z" ${st('#0288D1')}/><path d="M30 120 Q50 100 70 108 M120 100 Q140 86 160 96" stroke="#E1F5FE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+D['onda-calma'] = `<path d="M10 150 Q55 136 100 150 T190 150 L190 170 L10 170 Z" ${st('#4FC3F7')}/>`;
+D['multidao'] = [0, 1, 2].map(i => g(crianca(i, { pose: i % 2 ? 'aceno' : 'normal' }), -22 + i * 56, 36, .64)).join('');
+D['pao-peixe'] = g(pao(), 0, -10, .6) + peixe(10, 50, '#64B5F6');
 
 let n = 0;
 for (const [k, corpo] of Object.entries(D)) {

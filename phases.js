@@ -150,12 +150,9 @@ const FASES = [
         id: 'deserto', numero: 8, emoji: '🪨', titulo: 'A TENTAÇÃO',
         historia: 'Jesus ficou muitos dias no deserto, sem comer. Ele teve fome. Mas escolheu obedecer a Deus.',
         fala: 'No deserto, eu tive muita fome. Mas eu escolhi a Palavra de Deus. Ela alimenta o coração!',
-        instrucao: 'O que Jesus escolheu: a comida ou a Palavra de Deus?',
-        cenario: 'deserto', interacao: 'escolha',
-        dados: {
-            opcaoCerta: { emoji: '📖', texto: 'PALAVRA DE DEUS' },
-            opcaoErrada: { emoji: '🍞', texto: 'COMIDA' }
-        },
+        instrucao: 'O que Jesus escolheu: o pão ou a Palavra de Deus?',
+        cenario: 'deserto', interacao: 'escolher',
+        dados: { certo: 'bible', errados: ['food-temptation'], dica: 'Jesus escolheu a Palavra de Deus! Tente de novo!' },
         medalha: 'obediente',
         versiculo: 'Mateus 4:4 - "Não só de pão viverá o homem, mas de toda palavra de Deus."',
         licao: 'Eu escolho obedecer a Deus!',
@@ -163,18 +160,18 @@ const FASES = [
         som: 'Eu escolho Deus!',
         revisao: [{"pergunta": "O que Jesus escolheu?", "opcoes": [{"img": "bible", "texto": "A Palavra de Deus"}, {"img": "food-temptation", "texto": "O pão"}, {"img": "basket", "texto": "O cesto"}]}, {"pergunta": "Onde Jesus ficou com fome?", "opcoes": [{"img": "jesus-in-desert", "texto": "No deserto"}, {"img": "boat", "texto": "No barco"}, {"img": "wedding-table", "texto": "Na festa"}]}],
         imagens: { fundo: 'assets/backgrounds/deserto-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-in-desert': {src:'assets/personagens/jesus-in-desert.svg',width:"140px",height:"140px",bottom:"18%",left:"40%",titulo:"Jesus no deserto"},
-            'food-temptation': {src:'assets/personagens/food-temptation.svg',width:"90px",height:"90px",bottom:"25%",right:"15%",titulo:"Comida"},
-            'bible': {src:'assets/personagens/bible.svg',width:"90px",height:"90px",bottom:"25%",left:"15%",titulo:"Palavra de Deus"}
+            'jesus-in-desert': {src:'assets/personagens/jesus-in-desert.svg',width:"140px",height:"140px",bottom:"2%",left:"40%",titulo:"Jesus no deserto"},
+            'food-temptation': {src:'assets/personagens/food-temptation.svg',width:"100px",height:"100px",top:"18%",left:"8%",titulo:"Pão"},
+            'bible': {src:'assets/personagens/bible.svg',width:"110px",height:"110px",top:"14%",right:"8%",titulo:"Palavra de Deus"}
         } }
     },
     {
         id: 'discipulos', numero: 9, emoji: '🎣', titulo: 'PESCADORES DE HOMENS',
         historia: 'Jesus chamou quatro pescadores: Pedro, André, Tiago e João. Ele disse: "Venham comigo!"',
         fala: 'Eu chamei os pescadores, e eles vieram comigo! Eu chamo você também. Você é meu amigo!',
-        instrucao: 'Toque nos 4 pescadores!',
+        instrucao: 'Toque nos pescadores para eles seguirem Jesus!',
         cenario: 'pescadores', interacao: 'clicar-multi',
-        dados: { alvos: ['p1', 'p2', 'p3', 'p4'], total: 4 },
+        dados: { alvos: ['p1', 'p2', 'p3', 'p4'], juntarEm: 'jesus-chama' },
         medalha: 'discipulo',
         versiculo: 'Mateus 4:19 - "Sigam-me, e eu os farei pescadores de homens."',
         licao: 'Jesus me chama para ser amigo dele!',
@@ -182,10 +179,11 @@ const FASES = [
         som: 'Vamos seguir Jesus!',
         revisao: [{"pergunta": "Quem Jesus chamou para seguir com ele?", "opcoes": [{"img": "p1", "texto": "Os pescadores"}, {"img": "cena-sacerdote", "texto": "Os sacerdotes"}, {"img": "pastor2", "texto": "Os pastores"}]}, {"pergunta": "Onde os pescadores trabalhavam?", "opcoes": [{"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}],
         imagens: { fundo: 'assets/backgrounds/discipulos-bg.webp', fundoHistoria: null, mapa: {
-            'p1': {src:'assets/personagens/p1.svg',width:"100px",height:"100px",bottom:"6%",left:"4%",titulo:"Pescador 1"},
-            'p2': {src:'assets/personagens/p2.svg',width:"100px",height:"100px",bottom:"42%",left:"26%",titulo:"Pescador 2"},
-            'p3': {src:'assets/personagens/p3.svg',width:"100px",height:"100px",bottom:"6%",left:"48%",titulo:"Pescador 3"},
-            'p4': {src:'assets/personagens/p4.svg',width:"100px",height:"100px",bottom:"42%",right:"4%",titulo:"Pescador 4"}
+            'jesus-chama': {src:'assets/personagens/jesus-chama.svg',width:"130px",height:"130px",bottom:"2%",left:"3%",titulo:"Jesus"},
+            'p1': {src:'assets/personagens/p1.svg',width:"100px",height:"100px",bottom:"4%",left:"36%",titulo:"Pedro"},
+            'p2': {src:'assets/personagens/p2.svg',width:"100px",height:"100px",bottom:"40%",left:"52%",titulo:"André"},
+            'p3': {src:'assets/personagens/p3.svg',width:"100px",height:"100px",bottom:"4%",left:"66%",titulo:"Tiago"},
+            'p4': {src:'assets/personagens/p4.svg',width:"100px",height:"100px",bottom:"40%",right:"3%",titulo:"João"}
         } }
     },
     {
@@ -194,7 +192,7 @@ const FASES = [
         fala: 'A minha mãe Maria me pediu ajuda. E eu fiz o meu primeiro milagre! Deus cuida até das coisas pequenas.',
         instrucao: 'Leve as jarras até Jesus!',
         cenario: 'cana', interacao: 'arrastar',
-        dados: { alvos: ['jarra1', 'jarra2', 'jarra3'], destino: 'jesus-cana' },
+        dados: { alvos: ['jarra1', 'jarra2', 'jarra3'], destino: 'jesus-cana', virar: { jarra1: 'jarra-vinho', jarra2: 'jarra-vinho', jarra3: 'jarra-vinho' } },
         medalha: 'milagre_cana',
         versiculo: 'João 2:11 - "Revelou assim sua glória, e os discípulos creram nele."',
         licao: 'Jesus cuida de tudo, até das coisas pequenas!',
@@ -212,13 +210,9 @@ const FASES = [
         id: 'bemaventurancas', numero: 11, emoji: '😊', titulo: 'AS BEM-AVENTURANÇAS',
         historia: 'Jesus subiu num monte e ensinou o povo. Ele disse: "Felizes os humildes! Felizes os que fazem a paz!"',
         fala: 'Eu ensinei o povo no monte. Feliz é quem ama a Deus e ama as pessoas. Feliz é quem faz a paz!',
-        instrucao: 'Complete a frase!',
-        cenario: 'monte', interacao: 'completar',
-        dados: {
-            frase: 'Felizes os ___, porque deles é o Reino de Deus!',
-            opcoes: ['humildes', 'ricos', 'fortes'],
-            correta: 0
-        },
+        instrucao: 'Toque nas crianças tristes para levar alegria!',
+        cenario: 'monte', interacao: 'clicar-multi',
+        dados: { alvos: ['c1', 'c2', 'c3'], virar: { c1: 'c1', c2: 'c2', c3: 'c3' } },
         medalha: 'abençoada',
         versiculo: 'Mateus 5:3 - "Felizes os humildes em espírito, porque deles é o Reino dos céus."',
         licao: 'Quem ama a Deus e ama as pessoas é feliz!',
@@ -226,19 +220,19 @@ const FASES = [
         som: 'Eu sou feliz com Jesus!',
         revisao: [{"pergunta": "Onde Jesus ensinou o povo?", "opcoes": [{"img": "jesus-on-mountain", "texto": "No monte"}, {"img": "boat", "texto": "No barco"}, {"img": "tree", "texto": "Na árvore"}]}, {"pergunta": "Quem é feliz?", "opcoes": [{"img": "c2", "texto": "Quem ama as pessoas"}, {"img": "disciples-scared", "texto": "Quem tem medo"}, {"img": "cena-sacerdote", "texto": "Quem não ajuda"}]}],
         imagens: { fundo: 'assets/backgrounds/bemaventurancas-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-on-mountain': {src:'assets/personagens/jesus-on-mountain.svg',width:"130px",height:"130px",top:"25%",left:"50%",titulo:"Jesus no monte"},
-            'c1': {src:'assets/personagens/c1.svg',width:"80px",height:"80px",top:"45%",left:"38%",titulo:"Criança 1"},
-            'c2': {src:'assets/personagens/c2.svg',width:"80px",height:"80px",top:"45%",left:"48%",titulo:"Criança 2"},
-            'c3': {src:'assets/personagens/c3.svg',width:"80px",height:"80px",top:"45%",left:"58%",titulo:"Criança 3"}
+            'jesus-on-mountain': {src:'assets/personagens/jesus-on-mountain.svg',width:"140px",height:"140px",bottom:"2%",left:"40%",titulo:"Jesus no monte"},
+            'c1': {src:'assets/personagens/c1-triste.svg',width:"100px",height:"100px",bottom:"4%",left:"6%",titulo:"Criança"},
+            'c2': {src:'assets/personagens/c2-triste.svg',width:"100px",height:"100px",bottom:"36%",left:"22%",titulo:"Criança"},
+            'c3': {src:'assets/personagens/c3-triste.svg',width:"100px",height:"100px",bottom:"4%",right:"8%",titulo:"Criança"}
         } }
     },
     {
         id: 'curaciego', numero: 12, emoji: '👁️', titulo: 'JESUS CURA O CEGO',
         historia: 'Um homem não conseguia enxergar. Jesus passou lama nos olhos dele. E ele começou a ver!',
         fala: 'Aquele homem nunca tinha visto nada. Eu curei os olhos dele com muito amor! Que alegria!',
-        instrucao: 'Toque no homem para Jesus curar!',
-        cenario: 'curaciego', interacao: 'clicar',
-        dados: { alvo: 'blind-man', emoji: '🧑‍🦯' },
+        instrucao: 'Toque 3 vezes no homem para Jesus curar!',
+        cenario: 'curaciego', interacao: 'repetir',
+        dados: { alvo: 'blind-man', vezes: 3, virar: { 'blind-man': 'blind-man-curado' } },
         medalha: 'milagre',
         versiculo: 'João 9:11 - "Fui, lavei-me e agora vejo!"',
         licao: 'Jesus cuida de quem está doente!',
@@ -246,23 +240,19 @@ const FASES = [
         som: 'Agora eu vejo!',
         revisao: [{"pergunta": "O que o homem não conseguia fazer?", "opcoes": [{"img": "blind-man", "texto": "Enxergar"}, {"img": "cena-ferido", "texto": "Dormir"}, {"img": "p1", "texto": "Pescar"}]}, {"pergunta": "O que Jesus passou nos olhos dele?", "opcoes": [{"img": "mud", "texto": "Lama"}, {"img": "jarra1", "texto": "Água"}, {"img": "fruto5", "texto": "Morango"}]}],
         imagens: { fundo: 'assets/backgrounds/curaciego-bg.webp', fundoHistoria: null, mapa: {
-            'blind-man': {src:'assets/personagens/blind-man.svg',width:"120px",height:"120px",bottom:"15%",left:"55%",titulo:"Cego"},
-            'jesus-healer': {src:'assets/personagens/jesus-healer.svg',width:"130px",height:"130px",bottom:"15%",left:"20%",titulo:"Jesus"},
-            'mud': {src:'assets/personagens/mud.svg',width:"70px",height:"70px",bottom:"18%",left:"42%",titulo:"Lama"},
-            'healed-eyes': {src:'assets/personagens/healed-eyes.svg',width:"80px",height:"70px",top:"20%",right:"20%",titulo:"Olhos curados",depois:true}
+            'jesus-healer': {src:'assets/personagens/jesus-healer.svg',width:"140px",height:"140px",bottom:"2%",left:"10%",titulo:"Jesus"},
+            'blind-man': {src:'assets/personagens/blind-man.svg',width:"140px",height:"140px",bottom:"2%",left:"50%",titulo:"Homem cego"},
+            'mud': {src:'assets/personagens/mud.svg',width:"60px",height:"60px",bottom:"4%",left:"36%",titulo:"Lama"},
+            'healed-eyes': {src:'assets/personagens/healed-eyes.svg',width:"90px",height:"90px",top:"6%",right:"8%",titulo:"Olhos curados",depois:true}
         } }
     },
     {
         id: 'paes', numero: 13, emoji: '🍞', titulo: 'MULTIPLICAÇÃO DOS PÃES',
         historia: 'Muita gente estava com fome. Um menino tinha 5 pães e 2 peixinhos. Jesus repartiu, e deu para todo mundo!',
         fala: 'Eu agradeci a Deus pelos pães e pelos peixes. Todo mundo comeu, e ainda sobrou! Quando a gente reparte, Deus multiplica.',
-        instrucao: 'Quantos pães o menino tinha?',
-        cenario: 'paes', interacao: 'contar',
-        dados: {
-            pergunta: 'Quantos pães o menino tinha?',
-            opcoes: ['5 pães', '50 pães', '500 pães'],
-            correta: 0
-        },
+        instrucao: 'Toque no cesto para repartir a comida!',
+        cenario: 'paes', interacao: 'repetir',
+        dados: { alvo: 'basket', vezes: 5, contar: true, efeito: 'voar', voarImg: 'pao-peixe', voarPara: ['multidao1', 'multidao2'] },
         medalha: 'compaixao',
         versiculo: 'João 6:11 - "Então Jesus tomou os pães e os distribuiu."',
         licao: 'Quando eu reparto, Deus multiplica!',
@@ -270,18 +260,19 @@ const FASES = [
         som: 'Obrigado, Jesus!',
         revisao: [{"pergunta": "O que Jesus repartiu?", "opcoes": [{"img": "food-items", "texto": "Pães e peixes"}, {"img": "fruto3", "texto": "Laranjas"}, {"img": "fruto2", "texto": "Uvas"}]}, {"pergunta": "Quantos pães o menino tinha?", "opcoes": [{"img": "basket", "texto": "Cinco"}, {"img": "last-bread", "texto": "Um"}, {"img": "food-items", "texto": "Cem"}]}],
         imagens: { fundo: 'assets/backgrounds/paes-bg.webp', fundoHistoria: null, mapa: {
-            'basket': {src:'assets/personagens/basket.svg',width:"100px",height:"100px",bottom:"20%",left:"35%",titulo:"Cesta"},
-            'food-items': {src:'assets/personagens/food-items.svg',width:"120px",height:"90px",bottom:"30%",left:"50%",titulo:"Pães e peixes"},
-            'jesus-bread': {src:'assets/personagens/jesus-bread.svg',width:"130px",height:"130px",bottom:"15%",right:"15%",titulo:"Jesus"}
+            'jesus-bread': {src:'assets/personagens/jesus-bread.svg',width:"130px",height:"130px",bottom:"2%",left:"2%",titulo:"Jesus"},
+            'basket': {src:'assets/personagens/basket.svg',width:"110px",height:"110px",bottom:"4%",left:"30%",titulo:"Cesto"},
+            'multidao1': {src:'assets/personagens/multidao.svg',width:"150px",height:"150px",bottom:"2%",left:"52%",titulo:"Povo"},
+            'multidao2': {src:'assets/personagens/multidao.svg',width:"130px",height:"130px",top:"8%",right:"4%",titulo:"Povo"}
         } }
     },
     {
         id: 'aguas', numero: 14, emoji: '🌊', titulo: 'JESUS ANDA SOBRE A ÁGUA',
         historia: 'Os amigos de Jesus estavam no barco, com medo da tempestade. Jesus veio andando sobre a água!',
         fala: 'Eu disse aos meus amigos: "Coragem! Sou eu. Não tenham medo!" Quando eu estou junto, não precisa ter medo.',
-        instrucao: 'Toque em Jesus!',
-        cenario: 'aguas', interacao: 'clicar',
-        dados: { alvo: 'jesus-walking', emoji: '🙏' },
+        instrucao: 'Toque nas ondas para acalmar o mar!',
+        cenario: 'aguas', interacao: 'clicar-multi',
+        dados: { alvos: ['onda1', 'onda2', 'onda3', 'onda4'], virar: { onda1: 'onda-calma', onda2: 'onda-calma', onda3: 'onda-calma', onda4: 'onda-calma' } },
         medalha: 'fe',
         versiculo: 'Mateus 14:27 - "Tenham coragem! Sou eu. Não tenham medo!"',
         licao: 'Com Jesus, eu não preciso ter medo!',
@@ -289,9 +280,12 @@ const FASES = [
         som: 'Coragem! Jesus está aqui!',
         revisao: [{"pergunta": "Onde Jesus andou?", "opcoes": [{"img": "jesus-walking", "texto": "Sobre a água"}, {"img": "tree", "texto": "Na árvore"}, {"img": "stable", "texto": "No estábulo"}]}, {"pergunta": "O que Jesus disse aos amigos?", "opcoes": [{"img": "jesus-healer", "texto": "Não tenham medo!"}, {"img": "disciples-scared", "texto": "Corram!"}, {"img": "cena-ferido", "texto": "Vão dormir!"}]}],
         imagens: { fundo: 'assets/backgrounds/aguas-bg.webp', fundoHistoria: null, mapa: {
-            'jesus-walking': {src:'assets/personagens/jesus-walking.svg',width:"130px",height:"130px",top:"45%",left:"55%",titulo:"Jesus sobre a água"},
-            'boat-storm': {src:'assets/personagens/boat-storm.svg',width:"180px",height:"120px",top:"40%",left:"20%",titulo:"Barco na tempestade"},
-            'disciples-scared': {src:'assets/personagens/disciples-scared.svg',width:"140px",height:"90px",top:"50%",left:"20%",titulo:"Discípulos"}
+            'boat-storm': {src:'assets/personagens/boat-storm.svg',width:"150px",height:"150px",top:"6%",left:"6%",titulo:"Barco"},
+            'jesus-walking': {src:'assets/personagens/jesus-walking.svg',width:"130px",height:"130px",bottom:"6%",left:"40%",titulo:"Jesus"},
+            'onda1': {src:'assets/personagens/onda.svg',width:"90px",height:"90px",bottom:"2%",left:"2%",titulo:"Onda"},
+            'onda2': {src:'assets/personagens/onda.svg',width:"90px",height:"90px",bottom:"30%",left:"24%",titulo:"Onda"},
+            'onda3': {src:'assets/personagens/onda.svg',width:"90px",height:"90px",bottom:"2%",right:"18%",titulo:"Onda"},
+            'onda4': {src:'assets/personagens/onda.svg',width:"90px",height:"90px",top:"12%",right:"4%",titulo:"Onda"}
         } }
     },
     {
