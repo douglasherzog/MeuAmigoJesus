@@ -17,11 +17,8 @@
 "Não seja como eu quero, mas como Tu queres."
 "Não só de pão viverá o homem, mas de toda palavra de Deus."
 "Ninguém tem maior amor do que dar a vida pelos amigos."
-"No princípio criou Deus"
 "O Consolador, o Espírito Santo, ensinará a vocês todas as coisas."
 "O fruto do Espírito é amor, alegria, paz, paciência, bondade, fidelidade."
-"O Senhor é meu pastor"
-"Porque Deus amou o mundo"
 "Revelou assim sua glória, e os discípulos creram nele."
 "Sigam-me, e eu os farei pescadores de homens."
 "Tenham coragem!
@@ -29,131 +26,157 @@
 "Todos ficaram cheios do Espírito Santo e começaram a falar."
 "Vai e faz o mesmo."
 "Zaqueu, desce depressa.
-1 de 10 corretas!
-10 de 10 corretas!
-2 de 10 corretas!
-3 de 10 corretas!
-4 de 10 corretas!
-5 de 10 corretas!
 5 pães
 50 pães
 500 pães
-6 de 10 corretas!
-7 de 10 corretas!
-8 de 10 corretas!
-9 de 10 corretas!
+A água virou o quê?
 A ANUNCIAÇÃO
 A ASCENSÃO AO CÉU
+A certa é: A árvore
+A certa é: A banana
+A certa é: A cozinhar
+A certa é: A jarra
+A certa é: A Palavra de Deus
+A certa é: A pedra
+A certa é: A pescar
+A certa é: A pomba
+A certa é: Água
+A certa é: Ajudar quem precisa
+A certa é: Alegria
+A certa é: Amor
+A certa é: Barro
+A certa é: Briga
+A certa é: Brigar
+A certa é: Brigavam
+A certa é: Cem
+A certa é: Chamas de fogo
+A certa é: Cinco
+A certa é: Com a pedra
+A certa é: Com medo
+A certa é: Com o barco
+A certa é: Com os amigos
+A certa é: Com os mestres
+A certa é: Com os pastores
+A certa é: Com os pescadores
+A certa é: Com sono
+A certa é: Confiou em Deus
+A certa é: Corram!
+A certa é: Do semeador
+A certa é: Do Simeão
+A certa é: Do Zaqueu
+A certa é: Dormiam
+A certa é: Dormir
+A certa é: Dormiu
+A certa é: Enxergar
+A certa é: Estrelas
+A certa é: Fogo
+A certa é: Foi embora
+A certa é: Fugir
+A certa é: Jarras
+A certa é: Lama
+A certa é: Laranjas
+A certa é: Maçã
+A certa é: Medo
+A certa é: Morango
+A certa é: Muito feliz
+A certa é: Na árvore
+A certa é: Na festa
+A certa é: Na manjedoura
+A certa é: Na pedra
+A certa é: Na pomba
+A certa é: Na terra boa
+A certa é: Não
+A certa é: Não tenham medo!
+A certa é: Ninguém
+A certa é: No barco
+A certa é: No deserto
+A certa é: No estábulo
+A certa é: No jumentinho
+A certa é: No meu coração
+A certa é: No monte
+A certa é: No rio
+A certa é: Nunca
+A certa é: O anjo
+A certa é: O barco
+A certa é: O cesto
+A certa é: O Espírito Santo
+A certa é: O jumentinho
+A certa é: O meu coração
+A certa é: O pão
+A certa é: O sacerdote
+A certa é: O samaritano
+A certa é: O semeador
+A certa é: Orar
+A certa é: Oravam
+A certa é: Orou ao Pai
+A certa é: Os anjos
+A certa é: Os mestres
+A certa é: Os pastores
+A certa é: Os pescadores
+A certa é: Os sacerdotes
+A certa é: Pães e peixes
+A certa é: Pão
+A certa é: Para a árvore
+A certa é: Para guardar
+A certa é: Para lembrar dele
+A certa é: Para o barco
+A certa é: Para o céu
+A certa é: Para vender
+A certa é: Passar longe
+A certa é: Pedra
+A certa é: Pedras
+A certa é: Pescar
+A certa é: Pescou
+A certa é: Por amor
+A certa é: Por dinheiro
+A certa é: Por raiva
+A certa é: Preguiça
+A certa é: Quem ama as pessoas
+A certa é: Quem não ajuda
+A certa é: Quem tem medo
+A certa é: Ramos
+A certa é: Sementes
+A certa é: Sim, Jesus vive!
+A certa é: Sim, sempre!
+A certa é: Simeão
+A certa é: Só de noite
+A certa é: Só um
+A certa é: Sobre a água
+A certa é: Sobre Deus
+A certa é: Todo mundo
+A certa é: Todos os dias
+A certa é: Tristeza
+A certa é: Um
+A certa é: Um barco
+A certa é: Um fogo
+A certa é: Um jumentinho
+A certa é: Um pastor
+A certa é: Um pescador
+A certa é: Um sacerdote
+A certa é: Uma banana
+A certa é: Uma estrela
+A certa é: Uma pedra
+A certa é: Uma pomba
+A certa é: Uvas
+A certa é: Vão dormir!
+A certa é: Vinho
+A certa é: Zaqueu
 A minha mãe Maria me pediu ajuda.
 A Palavra de Deus é como uma semente.
 A PARÁBOLA DO SEMEADOR
 A PROMESSA DO CONSOLADOR
-A resposta certa é:
 A resposta certa é: 5 pães
 A resposta certa é: 50 pães
 A resposta certa é: 500 pães
-A resposta certa é: Aprender sobre Deus é muito bom!
-A resposta certa é: Atos capítulo 1, versículo 14.
-A resposta certa é: Atos capítulo 2, versículo 4.
-A resposta certa é: Ave Maria cheia de graça
-A resposta certa é: Com Jesus, eu não preciso ter medo!
-A resposta certa é: Deus ama Jesus.
-A resposta certa é: Deus ama todo mundo!
-A resposta certa é: Deus não nos ouve
-A resposta certa é: Deus, me ajuda a ajudar as pessoas.
-A resposta certa é: Deus, me ajuda a escolher o que é certo.
-A resposta certa é: Deus, me ensina a esperar com paciência.
-A resposta certa é: Deus, me ensina a repartir.
-A resposta certa é: É bom orar junto com os amigos!
-A resposta certa é: Espírito Santo, enche o meu coração.
-A resposta certa é: Espírito Santo, faz crescer em mim amor, alegria e paz.
-A resposta certa é: Espírito Santo, obrigado por morar no meu coração.
-A resposta certa é: Eu escolho obedecer a Deus!
-A resposta certa é: Eu escuto a Palavra de Deus, e ela cresce em mim!
-A resposta certa é: Eu posso ajudar quem precisa!
-A resposta certa é: Eu recebo Jesus com alegria!
-A resposta certa é: Eu sempre lembro do amor de Jesus!
 A resposta certa é: fortes
-A resposta certa é: Gálatas capítulo 5, versículo 22.
-A resposta certa é: Gênesis capítulo 1, versículo 1.
-A resposta certa é: Glória ao Pai, ao Filho e ao Espírito Santo
 A resposta certa é: humildes
-A resposta certa é: Jesus cuida de quem está doente!
-A resposta certa é: Jesus cuida de tudo, até das coisas pequenas!
-A resposta certa é: Jesus cumpre o que promete!
-A resposta certa é: Jesus está sempre comigo!
-A resposta certa é: Jesus está vivo para sempre!
-A resposta certa é: Jesus me ama muito, muito!
-A resposta certa é: Jesus me chama para ser amigo dele!
-A resposta certa é: Jesus não nos ama
-A resposta certa é: Jesus nasceu bem simples.
-A resposta certa é: Jesus sempre me dá uma nova chance!
-A resposta certa é: Jesus, cuida de quem está doentinho.
-A resposta certa é: Jesus, eu dou o meu coração para você.
-A resposta certa é: Jesus, eu quero aprender sobre você.
-A resposta certa é: Jesus, eu quero lembrar sempre de você.
-A resposta certa é: Jesus, eu quero seguir você.
-A resposta certa é: Jesus, faz a sua Palavra crescer no meu coração.
-A resposta certa é: Jesus, me dá um coração bondoso.
-A resposta certa é: Jesus, obrigado pelo Espírito Santo.
-A resposta certa é: Jesus, obrigado por me amar tanto.
-A resposta certa é: Jesus, obrigado porque você cuida de mim.
-A resposta certa é: Jesus, obrigado porque você está sempre comigo.
-A resposta certa é: Jesus, quando eu tiver medo, fica comigo.
-A resposta certa é: Jesus, que alegria!
-A resposta certa é: Jesus, vem morar no meu coração.
-A resposta certa é: Jesus, você é o meu Rei.
-A resposta certa é: João capítulo 14, versículo 16.
-A resposta certa é: João capítulo 14, versículo 26.
-A resposta certa é: João capítulo 15, versículo 13.
-A resposta certa é: João capítulo 2, versículo 11.
-A resposta certa é: João capítulo 3, versículo 16.
-A resposta certa é: João capítulo 6, versículo 11.
-A resposta certa é: João capítulo 9, versículo 11.
-A resposta certa é: Lucas capítulo 1, versículo 38.
-A resposta certa é: Lucas capítulo 10, versículo 37.
-A resposta certa é: Lucas capítulo 19, versículo 5.
-A resposta certa é: Lucas capítulo 2, versículo 16.
-A resposta certa é: Lucas capítulo 2, versículo 30.
-A resposta certa é: Lucas capítulo 2, versículo 49.
-A resposta certa é: Lucas capítulo 2, versículo 7.
-A resposta certa é: Lucas capítulo 22, versículo 19.
-A resposta certa é: Lucas capítulo 22, versículo 42.
-A resposta certa é: Maria confiou em Deus.
-A resposta certa é: Mateus capítulo 13, versículo 23.
-A resposta certa é: Mateus capítulo 14, versículo 27.
-A resposta certa é: Mateus capítulo 2, versículo 11.
-A resposta certa é: Mateus capítulo 21, versículo 9.
-A resposta certa é: Mateus capítulo 28, versículo 20.
-A resposta certa é: Mateus capítulo 28, versículo 6.
-A resposta certa é: Mateus capítulo 3, versículo 17.
-A resposta certa é: Mateus capítulo 4, versículo 19.
-A resposta certa é: Mateus capítulo 4, versículo 4.
-A resposta certa é: Mateus capítulo 5, versículo 3.
 A resposta certa é: Na praia
-A resposta certa é: Não precisamos orar
 A resposta certa é: No mercado
 A resposta certa é: No templo
-A resposta certa é: O Espírito Santo enche o coração de alegria!
-A resposta certa é: O Espírito Santo faz crescer amor e alegria em mim!
-A resposta certa é: O Espírito Santo mora no meu coração!
-A resposta certa é: O melhor presente para Jesus é o meu coração!
-A resposta certa é: Obrigado, Jesus, por nascer por mim.
-A resposta certa é: Pai nosso que estais nos céus
-A resposta certa é: Papai do Céu, me dá um coração simples.
-A resposta certa é: Papai do Céu, obrigado porque você me ama.
-A resposta certa é: Papai do Céu, quando eu ficar triste, fica comigo.
-A resposta certa é: Quando estou triste, eu posso orar!
-A resposta certa é: Quando eu reparto, Deus multiplica!
-A resposta certa é: Quem ama a Deus e ama as pessoas é feliz!
-A resposta certa é: Querido Deus, eu confio em você.
-A resposta certa é: Querido Deus, eu gosto de orar com você.
 A resposta certa é: ricos
-A resposta certa é: Salmos capítulo 23, versículo 1.
 A resposta certa é: Simeão
 A resposta certa é: Um rei
 A resposta certa é: Um soldado
-A resposta certa é: Vale a pena esperar em Deus!
 A semente cresceu!
 A TENTAÇÃO
 A ÚLTIMA CEIA
@@ -188,6 +211,8 @@ CEIA
 CÉU ESTRELADO!
 CINCO ESTRELAS!
 Com Jesus, eu não preciso ter medo!
+Com quem Jesus conversou no templo?
+Como Simeão ficou?
 COMPAIXÃO
 Complete a frase!
 Completou toda a jornada de Jesus!
@@ -199,7 +224,6 @@ Conte os pães!
 Conte para todo mundo que eu te amo.
 CORAÇÃO CHEIO!
 Coragem!
-Correto!
 CRIANÇA QUE ORA!
 Deus ama as pessoas simples.
 Deus ama Jesus.
@@ -213,6 +237,7 @@ DEZ ESTRELAS!
 DISCÍPULO
 DISCÍPULO DEDICADO!
 E a água virou vinho!
+É bom orar com quem?
 É bom orar junto com os amigos!
 E Deus ama você também!
 E Deus disse: "Este é o meu Filho amado!"
@@ -246,6 +271,7 @@ Eles cantavam: "Hosana!
 Eles foram os primeiros a me visitar!
 Eles sabiam que eu cumpro as minhas promessas!
 Eles trouxeram presentes para Jesus.
+Em que bichinho Jesus entrou na cidade?
 Encontre os 3 pastores!
 ENTRADA EM JERUSALÉM
 Escolha a Palavra de Deus!
@@ -314,16 +340,20 @@ Jesus cuida de quem está doente!
 Jesus cuida de tudo, até das coisas pequenas!
 Jesus cumpre as promessas!
 Jesus cumpre o que promete!
+Jesus cumpre o que promete?
 JESUS CURA O CEGO
 Jesus deu a vida na cruz, por amor a nós.
 Jesus disse: "Zaqueu, hoje eu vou na sua casa!"
 Jesus entrou em Jerusalém montado num jumentinho.
 Jesus está aqui!
+Jesus está com a gente quando?
 Jesus está sempre comigo!
 Jesus está vivo para sempre!
 Jesus está vivo!
+Jesus está vivo?
 Jesus faz milagres!
 Jesus ficou muitos dias no deserto, sem comer.
+Jesus foi na casa de quem?
 Jesus jantou com os seus amigos.
 Jesus me ama muito, muito!
 Jesus me ama!
@@ -409,6 +439,7 @@ METADE DO CAMINHO!
 MILAGRE
 Muita gente estava com fome.
 Muita gente passou e não ajudou.
+Muito bem!
 MULTIPLICAÇÃO DOS PÃES
 Na praia
 Não tenham medo!"
@@ -453,11 +484,11 @@ O BATISMO
 O BOM SAMARITANO
 O CONSOLADOR NO CORAÇÃO
 O ESPÍRITO DESCE!
-O ESPÍRITO DESCE!"
 O Espírito Santo chegou, como vento e fogo!
 O Espírito Santo chegou!
 O Espírito Santo enche o coração de alegria!
 O Espírito Santo faz crescer amor e alegria em mim!
+O Espírito Santo faz crescer em mim…
 O Espírito Santo mora no meu coração!
 O Espírito Santo mora no nosso coração.
 O Espírito Santo mora no seu coração!
@@ -466,35 +497,25 @@ O melhor presente para Jesus é o meu coração!
 O meu amor é maior que tudo!
 O povo balançava ramos e cantava: "Hosana!"
 O povo me recebeu com muita alegria!
-O que aprendemos na fase "A ANUNCIAÇÃO"?
-O que aprendemos na fase "A ASCENSÃO AO CÉU"?
-O que aprendemos na fase "A PARÁBOLA DO SEMEADOR"?
-O que aprendemos na fase "A PROMESSA DO CONSOLADOR"?
-O que aprendemos na fase "A TENTAÇÃO"?
-O que aprendemos na fase "A ÚLTIMA CEIA"?
-O que aprendemos na fase "AS BEM-AVENTURANÇAS"?
-O que aprendemos na fase "BODAS DE CANÁ"?
-O que aprendemos na fase "ENTRADA EM JERUSALÉM"?
-O que aprendemos na fase "ESPERANDO EM ORAÇÃO"?
-O que aprendemos na fase "JESUS ANDA SOBRE A ÁGUA"?
-O que aprendemos na fase "JESUS AOS 12 ANOS"?
-O que aprendemos na fase "JESUS CURA O CEGO"?
-O que aprendemos na fase "JESUS NASCE"?
-O que aprendemos na fase "JESUS NO GETSÊMANI"?
-O que aprendemos na fase "JESUS RESSUSCITOU"?
-O que aprendemos na fase "MULTIPLICAÇÃO DOS PÃES"?
-O que aprendemos na fase "O AMOR MAIOR"?
-O que aprendemos na fase "O BATISMO"?
-O que aprendemos na fase "O BOM SAMARITANO"?
-O que aprendemos na fase "O CONSOLADOR NO CORAÇÃO"?
-O que aprendemos na fase "OS FRUTOS DO ESPÍRITO"?
-O que aprendemos na fase "OS PASTORES"?
-O que aprendemos na fase "OS REIS MAGOS"?
-O que aprendemos na fase "PENTECOSTES.
-O que aprendemos na fase "PESCADORES DE HOMENS"?
-O que aprendemos na fase "SIMEÃO NO TEMPLO"?
-O que aprendemos na fase "ZAQUEU NA ÁRVORE"?
+O que apareceu sobre os amigos de Jesus?
+O que brilhou no céu?
+O que eu posso fazer?
+O que Jesus disse aos amigos?
 O que Jesus escolheu: a comida ou a Palavra de Deus?
+O que Jesus escolheu?
+O que Jesus fez no jardim?
+O que Jesus gostava de aprender?
+O que Jesus passou nos olhos dele?
+O que Jesus repartiu com os amigos?
+O que Jesus repartiu?
+O que Maria fez?
+O que o homem não conseguia fazer?
+O que o homem plantou?
+O que o povo balançava?
+O que os amigos de Jesus faziam juntos?
+O que os reis magos seguiram?
+O que saiu da frente do túmulo?
+O que tinha nas jarras?
 O seu coração!
 O túmulo estava vazio.
 O velhinho Simeão pegou Jesus no colo e ficou muito feliz!
@@ -502,7 +523,16 @@ OBEDIENTE
 Obrigado, Jesus, por nascer por mim.
 Obrigado, Jesus!
 Olá, amigo(a) de Jesus!
+Onde a semente cresceu?
+Onde Jesus andou?
+Onde Jesus dormiu?
+Onde Jesus ensinou o povo?
+Onde Jesus ficou com fome?
+Onde Jesus foi batizado?
 Onde Maria e José acharam Jesus?
+Onde o Espírito Santo mora?
+Onde os pescadores trabalhavam?
+Onde Zaqueu subiu?
 Ops!
 ORAÇÃO
 Os amigos de Jesus estavam no barco, com medo da tempestade.
@@ -518,74 +548,25 @@ Os reis magos seguiram uma estrela, por muitos dias.
 Papai do Céu, me dá um coração simples.
 Papai do Céu, obrigado porque você me ama.
 Papai do Céu, quando eu ficar triste, fica comigo.
+Para onde Jesus subiu?
+Parabéns!
 PASTOR
 PENTECOSTES
 PENTECOSTES.
 PESCADORES DE HOMENS
+Por que Jesus deu a vida?
+Por que Jesus repartiu o pão?
 PRIMEIRA ESTRELA!
 PRIMEIRA MEDALHA!
 PRIMEIRO VERSÍCULO!
 PROMESSA
-Qual é a oração que aprendemos?
-Qual é o versículo da fase "A ANUNCIAÇÃO"?
-Qual é o versículo da fase "A ASCENSÃO AO CÉU"?
-Qual é o versículo da fase "A PARÁBOLA DO SEMEADOR"?
-Qual é o versículo da fase "A PROMESSA DO CONSOLADOR"?
-Qual é o versículo da fase "A TENTAÇÃO"?
-Qual é o versículo da fase "A ÚLTIMA CEIA"?
-Qual é o versículo da fase "AS BEM-AVENTURANÇAS"?
-Qual é o versículo da fase "BODAS DE CANÁ"?
-Qual é o versículo da fase "ENTRADA EM JERUSALÉM"?
-Qual é o versículo da fase "ESPERANDO EM ORAÇÃO"?
-Qual é o versículo da fase "JESUS ANDA SOBRE A ÁGUA"?
-Qual é o versículo da fase "JESUS AOS 12 ANOS"?
-Qual é o versículo da fase "JESUS CURA O CEGO"?
-Qual é o versículo da fase "JESUS NASCE"?
-Qual é o versículo da fase "JESUS NO GETSÊMANI"?
-Qual é o versículo da fase "JESUS RESSUSCITOU"?
-Qual é o versículo da fase "MULTIPLICAÇÃO DOS PÃES"?
-Qual é o versículo da fase "O AMOR MAIOR"?
-Qual é o versículo da fase "O BATISMO"?
-Qual é o versículo da fase "O BOM SAMARITANO"?
-Qual é o versículo da fase "O CONSOLADOR NO CORAÇÃO"?
-Qual é o versículo da fase "OS FRUTOS DO ESPÍRITO"?
-Qual é o versículo da fase "OS PASTORES"?
-Qual é o versículo da fase "OS REIS MAGOS"?
-Qual é o versículo da fase "PENTECOSTES.
-Qual é o versículo da fase "PESCADORES DE HOMENS"?
-Qual é o versículo da fase "SIMEÃO NO TEMPLO"?
-Qual é o versículo da fase "ZAQUEU NA ÁRVORE"?
-Qual emoji representa a fase "A ANUNCIAÇÃO"?
-Qual emoji representa a fase "A ASCENSÃO AO CÉU"?
-Qual emoji representa a fase "A PARÁBOLA DO SEMEADOR"?
-Qual emoji representa a fase "A PROMESSA DO CONSOLADOR"?
-Qual emoji representa a fase "A TENTAÇÃO"?
-Qual emoji representa a fase "A ÚLTIMA CEIA"?
-Qual emoji representa a fase "AS BEM-AVENTURANÇAS"?
-Qual emoji representa a fase "BODAS DE CANÁ"?
-Qual emoji representa a fase "ENTRADA EM JERUSALÉM"?
-Qual emoji representa a fase "ESPERANDO EM ORAÇÃO"?
-Qual emoji representa a fase "JESUS ANDA SOBRE A ÁGUA"?
-Qual emoji representa a fase "JESUS AOS 12 ANOS"?
-Qual emoji representa a fase "JESUS CURA O CEGO"?
-Qual emoji representa a fase "JESUS NASCE"?
-Qual emoji representa a fase "JESUS NO GETSÊMANI"?
-Qual emoji representa a fase "JESUS RESSUSCITOU"?
-Qual emoji representa a fase "MULTIPLICAÇÃO DOS PÃES"?
-Qual emoji representa a fase "O AMOR MAIOR"?
-Qual emoji representa a fase "O BATISMO"?
-Qual emoji representa a fase "O BOM SAMARITANO"?
-Qual emoji representa a fase "O CONSOLADOR NO CORAÇÃO"?
-Qual emoji representa a fase "OS FRUTOS DO ESPÍRITO"?
-Qual emoji representa a fase "OS PASTORES"?
-Qual emoji representa a fase "OS REIS MAGOS"?
-Qual emoji representa a fase "PENTECOSTES.
-Qual emoji representa a fase "PESCADORES DE HOMENS"?
-Qual emoji representa a fase "SIMEÃO NO TEMPLO"?
-Qual emoji representa a fase "ZAQUEU NA ÁRVORE"?
+Qual destes é um fruto do Espírito?
+Qual é o melhor presente para Jesus?
 Quando a gente escuta e obedece, ela cresce no coração!
 Quando a gente reparte, Deus multiplica.
 Quando estou triste, eu posso orar!
+Quando estou triste, eu posso…
+Quando estou triste, quem me consola?
 Quando eu estou junto, não precisa ter medo.
 Quando eu reparto, Deus multiplica!
 Quando me pegou no colo, ele chorou de alegria!
@@ -594,11 +575,22 @@ Quando tinha 12 anos, Jesus ficou no templo conversando com os mestres.
 Quando você estiver triste, Ele consola você.
 Quando você estiver triste, pode orar também!
 Quantos pães o menino tinha?
+Quase!
 Que alegria!
+Que bichinho desceu do céu?
 Que frutos bonitos!
 Quem ama a Deus e ama as pessoas é feliz!
+Quem cantou para os pastores?
+Quem chegou no Pentecostes?
+Quem é feliz?
+Quem foi visitar o bebê Jesus?
+Quem Jesus chamou para seguir com ele?
+Quem Jesus perdoou?
+Quem Jesus prometeu mandar?
+Quem parou para ajudar?
 Quem pegou Jesus no colo?
 Quem pegou o bebê Jesus no colo?
+Quem visitou Maria?
 Querido Deus, eu confio em você.
 Querido Deus, eu gosto de orar com você.
 Quero que você sempre lembre que eu te amo!
@@ -656,9 +648,11 @@ Vamos seguir a estrela!
 Vamos seguir Jesus!
 Veio um barulho do céu, como um vento forte.
 VISÃO
+Você acertou tudo!
 Você é menino ou menina?
 Você é meu amigo!
 Você é minha amiga!
+Você está aprendendo muito!
 Você está vivo!
 Você nunca fica sozinho!
 Você pode falar com Ele sempre!

@@ -268,6 +268,7 @@ const D = {
 
 // Jesus como "guia" (usado na tela de nome e na cena final)
 D['jesus-guia'] = jesus('abraco');
+D['jumento'] = jumento();
 
 let n = 0;
 for (const [k, corpo] of Object.entries(D)) {

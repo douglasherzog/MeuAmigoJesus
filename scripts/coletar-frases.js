@@ -23,7 +23,7 @@ function extrairFuncao(src, nome) {
     return '';
 }
 const game = ler('game.js');
-vm.runInContext(extrairFuncao(game, 'adaptarGenero') + '\n' + extrairFuncao(game, 'embaralhar') + '\n' + extrairFuncao(game, 'gerarPerguntasRevisao'), ctx);
+vm.runInContext(extrairFuncao(game, 'adaptarGenero'), ctx);
 const conquistas = (game.match(/var CONQUISTAS_EXTRAS = \[[\s\S]*?\n\];/) || [''])[0];
 vm.runInContext(conquistas.replace('var ', 'this.'), ctx);
 
@@ -38,13 +38,10 @@ for (const genero of ['masculino', 'feminino']) {
         const d = f.dados || {};
         add(d.pergunta); add(d.frase);
         (d.opcoes || []).forEach(o => { add(o); add('A resposta certa é: ' + o); });
-        if (typeof ctx.gerarPerguntasRevisao === 'function') {
-            try {
-                ctx.__f = f;
-                const ps = vm.runInContext('gerarPerguntasRevisao(__f)', ctx) || [];
-                ps.forEach(p => { add(p.pergunta); (p.opcoes || []).forEach(o => add('A resposta certa é: ' + o)); });
-            } catch (e) {}
-        }
+        (f.revisao || []).forEach(q => {
+            add(q.pergunta);
+            q.opcoes.forEach(o => add('Quase! A certa é: ' + o.texto));
+        });
     });
     add(g('Olá, amigo(a) de Jesus! Vamos começar nossa aventura!'));
 }
@@ -55,7 +52,6 @@ ctx.MEDALHAS.forEach(m => { add(m.nome); add('Nova medalha: ' + m.nome); });
 for (const arq of ['game.js', 'interactions.js']) {
     for (const m of ler(arq).matchAll(/falar\('((?:[^'\\]|\\.)*)'\)/g)) add(m[1].replace(/\\'/g, "'"));
 }
-for (let i = 1; i <= 10; i++) add(i + ' de ' + 10 + ' corretas!');
 
 const frases = new Set();
 textos.forEach(t => dividirFrases(t).forEach(f => frases.add(f)));
