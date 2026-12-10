@@ -238,3 +238,42 @@ body.etapa-licao #jesus-narrador, body.quiz-revisao #jesus-narrador { display: n
 #stone img { transform: rotate(calc(var(--progresso, 0) * 300deg)) !important; transition: transform .7s ease-in-out; }
 /* frutos pequenos dentro da cesta */
 .juntou img { transition: transform .5s; }
+
+/* ================= Mapa da jornada e álbum ================= */
+.tela-jornada { max-width: 760px; margin: 0 auto; padding-bottom: 20px; }
+.tela-jornada-topo { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 5;
+    background: rgba(26,35,126,.92); padding: 8px; border-radius: 0 0 16px 16px; }
+.tela-jornada-topo h2 { color: #FFD54F; margin: 0; font-size: 1.4rem; }
+.mapa-dica { color: #fff; text-align: center; font-size: 1.15rem; font-weight: bold; margin: 10px 0; }
+.mapa-svg { width: 100%; height: auto; display: block; border-radius: 20px; border: 4px solid #FFD54F; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.parada { cursor: pointer; }
+.parada.trancada { cursor: default; opacity: .75; }
+.parada.atual circle { animation: parada-pulsa 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes parada-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.mapa-btn { background: linear-gradient(135deg, #43A047, #2E7D32) !important; }
+.album-btn { background: linear-gradient(135deg, #FB8C00, #EF6C00) !important; }
+.album-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 4px; }
+.figurinha { background: #fff; border: 4px dashed #BDBDBD; border-radius: 18px; padding: 8px 6px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 150px; }
+.figurinha img { width: 100px; height: 100px; object-fit: contain; filter: brightness(0) opacity(.15); pointer-events: none; }
+.figurinha span { font-weight: bold; color: #9E9E9E; font-size: .9rem; text-align: center; line-height: 1.1; }
+.figurinha.tem { border: 4px solid #FFD54F; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.figurinha.tem img { filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
+.figurinha.tem span { color: #4E342E; }
+.figurinha.pulo { animation: figura-certa .6s; }
+.nova-figurinha { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; animation: aparecer .3s; }
+.nova-figurinha.saindo { opacity: 0; transition: opacity .4s; }
+.nova-figurinha-cartao { background: #fff; border: 6px solid #FFD54F; border-radius: 28px; padding: 18px 26px; text-align: center; animation: figurinha-entra .7s cubic-bezier(.34,1.56,.64,1); }
+.nova-figurinha-cartao img { width: min(220px, 50vw); height: auto; }
+.nova-figurinha-titulo { font-size: 1.5rem; font-weight: bold; color: #EF6C00; }
+.nova-figurinha-nome { font-size: 1.2rem; font-weight: bold; color: #4E342E; }
+@keyframes figurinha-entra { 0% { transform: scale(.2) rotate(-20deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.festa-figurinhas { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; padding: 6px; z-index: 4; pointer-events: none; }
+.festa-figurinhas img { width: clamp(34px, 7vw, 64px); height: auto; animation: pular-alegria .6s ease-in-out infinite alternate; }
+.festa-figurinhas .festa-jesus { width: clamp(70px, 14vw, 120px); order: -1; flex-basis: 100%; max-width: 120px; margin: 0 calc(50% - 60px); }
+.mapa-svg { max-width: 520px; margin: 0 auto; }
+.festa-figurinhas { align-content: flex-start; padding-top: 4px; }
+.festa-figurinhas img { width: calc(100% / 7 - 4px); max-width: 60px; }
+.festa-figurinhas .festa-jesus { width: 22%; max-width: 100px; flex-basis: auto; margin: 0 39% 2px; }
+body.em-jogo .festa-figurinhas img { min-width: 0 !important; min-height: 0 !important; }
